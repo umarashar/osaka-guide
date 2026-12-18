@@ -315,6 +315,8 @@ body.kidmode .fab,body.kidmode nav{display:none}
 .kmanage{grid-column:1/-1;justify-self:center;border:0;background:none;color:#6e6e73;font:500 14px -apple-system,system-ui,sans-serif;text-decoration:underline;padding:10px;cursor:pointer}
 .kfull.dark .kx{top:calc(14px + env(safe-area-inset-top,0px))}
 .kfull.dark video{max-height:calc(100% - 90px)}
+.upd{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:58;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:500 15px -apple-system,system-ui,sans-serif;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+.upd[hidden]{display:none}
 /* Welcome */
 #welcome{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .35s}
 #welcome.out{opacity:0;pointer-events:none}
@@ -384,6 +386,7 @@ body.kidmode .fab,body.kidmode nav{display:none}
 
 <datalist id="placeList"></datalist><datalist id="prayPlaceList"></datalist>
 <button class="fab" id="fab" aria-label="Currency converter">¥</button>
+<button id="upd" class="upd" hidden>✨ New version ready · <b>Tap to update</b></button>
 <div id="scrim"></div>
 <div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
 
@@ -1491,6 +1494,23 @@ fillLists(); renderStrip(); renderDay(); renderCheck(); renderNotes(); startLogW
 document.getElementById("fab").onclick = openConv; loadRate();
 addEventListener("online", function(){ loadRate(true); });
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) loadRate(); });
+/* New-version check */
+var APP_VERSION = "2026-12-19.1";
+function checkUpdate(){
+  if(!navigator.onLine || location.protocol === "file:") return;
+  fetch("./index.html?check=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
+    var m = t.match(/var APP_VERSION = "([^"]+)"/);
+    if(m && m[1] !== APP_VERSION && ME !== KID) document.getElementById("upd").hidden = false;
+  }).catch(function(){});
+}
+document.getElementById("upd").onclick = function(){
+  this.textContent = "Updating…";
+  var go = function(){ location.reload(); };
+  if(navigator.serviceWorker && navigator.serviceWorker.getRegistration){ navigator.serviceWorker.getRegistration().then(function(r){ return r && r.update(); }).then(go, go); } else go();
+};
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) checkUpdate(); });
+addEventListener("online", checkUpdate);
+setTimeout(checkUpdate, 4000); setInterval(checkUpdate, 30 * 60e3);
 if("serviceWorker" in navigator && location.protocol === "https:"){ navigator.serviceWorker.register("./sw.js").catch(function(){}); }
 loadWeather(); setInterval(loadWeather, 3 * 3600e3); initSync();
 </script>
