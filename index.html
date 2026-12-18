@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Osaka Family Guide</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.09);--acc:#0071e3;--soft:rgba(0,0,0,.05);--bar:rgba(255,255,255,.8);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:rgba(255,255,255,.14);--acc:#2997ff;--soft:rgba(255,255,255,.09);--bar:rgba(28,28,30,.82)}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:rgba(255,255,255,.14);--acc:#2997ff;--soft:rgba(255,255,255,.09);--bar:rgba(28,28,30,.82)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:100px}
+header{max-width:560px;margin:0 auto;padding:30px 20px 4px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.07em;color:var(--mut)}
+h1{font-size:46px;line-height:1.05;margin:4px 0 2px;letter-spacing:-.03em}
+.lead{color:var(--mut);margin:0 0 12px;font-size:19px}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+main{max-width:560px;margin:0 auto;padding:0 16px}
+.sec{display:none}.sec.on{display:block}
+.st{font-size:30px;letter-spacing:-.02em;margin:18px 4px 2px}
+.sub{color:var(--mut);margin:0 4px 16px;font-size:15px}
+.strip{display:flex;gap:4px;overflow-x:auto;margin:14px -16px;padding:0 12px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.dc{flex:0 0 auto;width:52px;border:0;background:none;color:var(--mut);font:500 12px -apple-system,system-ui,sans-serif;text-align:center;padding:0}
+.dc b{display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin:4px auto 0;border-radius:50%;font-size:19px;font-weight:600;color:var(--ink)}
+.dc.on b{background:var(--ink);color:var(--bg)}
+.dc.td b{box-shadow:inset 0 0 0 2px var(--acc)}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:20px;min-height:240px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 14px rgba(0,0,0,.28)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.4),transparent 46%)}
+.hero>*{position:relative}
+.hero>.art{position:absolute;right:12px;top:6px;font-size:108px;line-height:1;text-shadow:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.2))}
+.hero h2{font-size:31px;line-height:1.1;margin:10px 0 6px;letter-spacing:-.02em;max-width:82%}
+.hero p{margin:0;font-size:15px;opacity:.95}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:rgba(255,255,255,.26);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;text-shadow:none}
+.cta{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;border-radius:14px;padding:15px;margin:14px 0 10px}
+.cta.red{background:#ff3b30}
+.cta.g{background:var(--soft);color:var(--acc)}
+.links{display:flex;gap:20px;justify-content:center;font-size:16px}
+.links a{color:var(--acc);text-decoration:none}
+.cap{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:24px 8px 8px}
+.card,.grp{background:var(--card);border-radius:20px;overflow:hidden}
+.card{padding:2px 16px}
+ol.tl{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.tl li{counter-increment:s;display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+ol.tl li:first-child{border-top:0}
+ol.tl li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--soft);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;color:var(--mut);margin-top:1px}
+details{background:var(--card);border-radius:16px;margin:10px 0;padding:0 16px}
+summary{list-style:none;padding:14px 0;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"\203A";color:var(--mut);font-size:24px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+.in{padding:0 0 14px;color:var(--mut);font-size:15px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 a{background:var(--soft);color:var(--ink);text-decoration:none;border-radius:999px;padding:8px 14px;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px}
+.row:first-child{border-top:0}
+a.row::after{content:"\203A";color:var(--mut);font-size:24px;line-height:1}
+.row small{display:block;color:var(--mut);font-size:13px}
+.row .jp{font-size:18px;text-align:right}
+.row.txt{display:block;color:var(--mut);font-size:15px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border-radius:20px;padding:18px 14px;text-decoration:none;color:var(--ink);display:block}
+.tile i{font-style:normal;font-size:34px;display:block;margin-bottom:10px}
+.tile b{display:block;font-size:16px}
+.tile span{color:var(--mut);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .cta{margin:0}
+label.row{justify-content:flex-start;gap:14px}
+input.c{-webkit-appearance:none;appearance:none;flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--mut);margin:0;background:none}
+input.c:checked{background:var(--acc);border-color:var(--acc)}
+input.c:checked::after{content:"\2713";color:#fff;display:block;text-align:center;font-size:14px;line-height:22px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:500 11px -apple-system,system-ui,sans-serif;padding:4px 0}
+nav button i{display:block;font-style:normal;font-size:22px;margin-bottom:1px}
+nav button.on{color:var(--acc)}
+.home{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--bar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+
+button.cta{width:100%;border:0;font-size:17px;font-family:inherit;cursor:pointer}
+.ed label{display:block;font-size:13px;color:var(--mut);margin:14px 0 4px}
+.ed label:first-child{margin-top:12px}
+.ed input,.ed textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit;background:var(--bg);color:var(--ink)}
+.ed{padding-bottom:16px}
+.x{margin-left:auto;background:none;border:0;color:#ff3b30;font-size:17px;font-family:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">23–30 DECEMBER 2026</div>
+<h1>Osaka</h1>
+<p class="lead">Family guide</p>
+<span class="pill">🏠 Home by 8 pm</span> <button class="pill" id="theme" style="border:0;margin-left:6px;color:var(--ink);font:500 14px -apple-system,system-ui,sans-serif;cursor:pointer">🌙 Dark</button> <button class="pill" id="editBtn" style="border:0;margin-left:6px;color:var(--ink);font:500 14px -apple-system,system-ui,sans-serif;cursor:pointer">✏️ Edit</button> <span class="pill" id="stat" style="margin-left:6px">Connecting…</span>
+</header>
+<main>
+<section id="plan" class="sec on">
+<div class="strip" id="strip"></div>
+<div id="day"></div>
+</section>
+
+<section id="near" class="sec">
+<h2 class="st">Nearby</h2>
+<p class="sub">Opens Maps around your current location.</p>
+<div class="tiles" id="tiles"></div>
+<h3 class="cap">Good to know</h3>
+<div class="grp">
+<div class="row txt">Department stores and malls have nursing rooms. Ask at the information desk.</div>
+<div class="row txt">Station and konbini restrooms often have a fold-down baby seat.</div>
+<div class="row txt">Supermarkets and drugstores stock nappies, formula and baby food.</div>
+</div>
+</section>
+
+<section id="eats" class="sec">
+<h2 class="st">Eats and shops</h2>
+<p class="sub">Tap a place to open it in Maps. Bring your passport for tax-free shopping.</p>
+<div id="eatsList"></div>
+</section>
+
+<section id="tools" class="sec">
+<h2 class="st">Toolkit</h2>
+<h3 class="cap">Getting around</h3>
+<div class="grp">
+<div class="row txt">Trains are easiest with a stroller. Use the lifts and avoid 7:30–9:30am and 5–7pm.</div>
+<div class="row txt">Get an IC card (ICOCA or Suica). Children under 6 ride free.</div>
+<div class="row txt">Pack a baby carrier too. Some stations have only stairs.</div>
+<a class="row" target="_blank" rel="noopener" href="https://www.google.com/search?q=osaka+weather+forecast">Osaka weather</a>
+</div>
+<h3 class="cap">Useful phrases</h3>
+<div class="grp">
+<div class="row"><div>Nursing room?<small>Nyūshitsu wa doko desu ka</small></div><div class="jp">授乳室はどこですか</div></div>
+<div class="row"><div>Diaper changing<small>Omutsu-gae</small></div><div class="jp">おむつ替え</div></div>
+<div class="row"><div>Hot water please<small>Oyu o kudasai</small></div><div class="jp">お湯をください</div></div>
+<div class="row"><div>Baby chair please<small>Bebī chea o kudasai</small></div><div class="jp">ベビーチェアをください</div></div>
+<div class="row"><div>Stroller OK?<small>Bebīkā de ii desu ka</small></div><div class="jp">ベビーカーで大丈夫ですか</div></div>
+</div>
+<h3 class="cap">Emergency</h3>
+<div class="two"><a class="cta red" href="tel:119">Call 119</a><a class="cta g" href="tel:110">Call 110</a></div>
+<p class="sub" style="margin-top:8px">119 for ambulance and fire. 110 for police.</p>
+<h3 class="cap">Packing</h3>
+<div class="grp" id="check"></div>
+<h3 class="cap">Year-end</h3>
+<div class="grp">
+<div class="row txt">Kids Plaza Osaka is closed 28 Dec–2 Jan.</div>
+<div class="row txt">Tennoji Zoo closes Mondays and may break for the year-end. Check before 26 Dec.</div>
+<div class="row txt">Many shops close from 30 Dec. Konbini stay open. Kuromon and Shinsekai get packed, so go at opening.</div>
+<div class="row txt">Hours change. Check each official site the day before.</div>
+</div>
+</section>
+</main>
+
+<a class="home" id="home" target="_blank" rel="noopener" href="#">🏠 Home</a>
+<nav>
+<button data-t="plan" class="on"><i>🗓</i>Plan</button>
+<button data-t="near"><i>📍</i>Nearby</button>
+<button data-t="eats"><i>🍙</i>Eats</button>
+<button data-t="tools"><i>🧰</i>Toolkit</button>
+</nav>
+
+<script>
+var HOME = "Yata, Higashisumiyoshi Ward, Osaka, 546-0023, Japan", enc = encodeURIComponent;
+function dir(d, o){ var u = "https://www.google.com/maps/dir/?api=1&destination=" + enc(d) + "&travelmode=transit"; if(o) u += "&origin=" + enc(o); return u; }
+function srch(q){ return "https://www.google.com/maps/search/?api=1&query=" + enc(q); }
+function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+document.getElementById("home").href = dir(HOME);
+
+var DAYS = [
+ {d:23,w:"Wed",t:"Arrival day",e:"🧳",g:["#f6a35a","#e8557a"],k:"in",q:HOME,hrs:"A light day",
+  s:["Settle in and rest the kids.","Supermarket run for nappies, milk and snacks.","Start the onigiri hunt with konbini rice balls. Try 2 or 3 flavours.","Early night to beat jet lag."],
+  tip:"Ask your host about the nearest nursing room and supermarket."},
+ {d:24,w:"Thu",t:"Kids Plaza Osaka",e:"🧸",g:["#4f8cff","#7a5cff"],k:"in",q:"Kids Plaza Osaka",hrs:"9:30–17:00",
+  s:["Arrive at opening for the quietest hour.","Padded toddler zones and a climbing castle.","Nursing room is on the 4th floor, Peek-a-boo area.","Lunch: onigiri at Onigiri Gorichan, Nakazakicho. Expect a queue, so go early.","Leave by 3:30pm."],
+  tip:"Weekdays are quieter. Closed 28 Dec–2 Jan."},
+ {d:25,w:"Fri",t:"Kaiyukan Aquarium",e:"🐠",g:["#0ea5c6","#2563eb"],k:"in",q:"Osaka Aquarium Kaiyukan",hrs:"Check the official site",
+  s:["Go early, before the crowds.","Spiral walk down the giant tank with the stroller or carrier.","Lunch at Naniwa Kuishinbo Yokocho, the retro food alley in Tempozan Marketplace. Try takoyaki.","Browse the Marketplace shops. Optional Ferris wheel at dusk."],
+  tip:"Check Kaiyukan’s calendar for maintenance closures."},
+ {d:26,w:"Sat",t:"Tennoji Zoo",e:"🦒",g:["#2e9d63","#6cb43a"],k:"out",q:"Tennoji Zoo",hrs:"9:30–17:00, closed Mondays",
+  s:["Zoo in the morning. Preschoolers are free.","Leave by the Shinsekai gate for takoyaki and street snacks.","Afternoon shopping and a warm-up at Abeno Harukas."],
+  r:"Rain or very cold: skip the zoo and spend the day at Abeno Harukas.",rq:"Abeno Harukas",tip:"Dress the kids in layers and bring the stroller rain cover."},
+ {d:27,w:"Sun",t:"Osaka Castle Park",e:"🏯",g:["#e0605a","#f0a04b"],k:"out",q:"Osaka Castle Park",hrs:"Park open all day",
+  s:["Slow stroller walk around the moat.","Plenty of space for your toddler to run.","Picnic with konbini onigiri and bento.","Early finish and home for the nap."],
+  r:"Rain: go to Grand Front Osaka in Umeda. Check that its kids’ play centre is open.",rq:"Grand Front Osaka",tip:"The castle tower may close for the year-end soon."},
+ {d:28,w:"Mon",t:"USJ, or food and shopping",e:"🎢",g:["#7c4dff","#ec4899"],k:"out",q:"Universal Studios Japan",hrs:"Decide by 20 Dec",
+  s:["Pick using the forecast and ticket price. Studio Passes need a visit date when you buy.","Children aged 3 and under are free. Adults from ¥8,400, up to about ¥11,900 on peak dates.","Do Universal Wonderland only. Find the Baby Center on the park map.","Leave by 4:00pm. You’ll miss the evening Christmas shows because of the 8pm rule."],
+  r:"Plan B if cold, wet or too crowded: Kuromon Market at opening for food, then the Doguyasuji kitchenware arcade, then Namba Parks and Takashimaya. Takoyaki at Aizuya.",rq:"Kuromon Ichiba Market",tip:"Park hours vary by day. Check the park calendar.",l:"https://www.usj.co.jp/web/en/us",lt:"USJ site"},
+ {d:29,w:"Tue",t:"Mochi, Dotonbori and Shinsaibashi",e:"🍡",g:["#ec6f8a","#f59e6b"],k:"in",q:"Mochi Pounding Experience Osaka Oh Mochi, 2-4-11 Dotonbori, Chuo Ward, Osaka",hrs:"Class at 11:30am",b:"Booked ✓",
+  s:["Arrive in Namba by 11:00 and keep your booking confirmation handy.","Oh Mochi is a 3–4 minute walk. The entrance is on the riverside, at basement level (B1F).","11:30 class, about an hour. Mochi is a choking risk, so keep it away from the baby and ask staff what your toddler can taste. Pack a small onigiri from Musubi Zushi (Nankai Namba) as a back-up.","Takoyaki snack on the canal walk (Wanaka, Kukuru or Aizuya).","Stroll north via Ebisubashi-suji into the covered Shinsaibashi-suji arcade for shopping.","Finish at Shinsaibashi station and head home by 5:00pm."],
+  r:"Shinsaibashi-suji is covered, so light rain is fine. Very cold: Daimaru Shinsaibashi.",rq:"Daimaru Shinsaibashi",tip:"Ask Daimaru Shinsaibashi about its nursing room."},
+ {d:30,w:"Wed",t:"Departure day",e:"✈️",g:["#64748b","#334155"],k:"in",q:HOME,hrs:"Adjust to your flight",
+  s:["Pack and check out.","Last souvenir and snack run near the Airbnb. Grab onigiri for the trip.","Leave early for the airport with two little ones."],
+  tip:"Many shops start year-end breaks around now."}
+];
+
+var TRIP = "osaka-3d7c210301f0a7c47762462f";
+var CFG = {apiKey:"AIzaSyDXlIOOvcFfiX_SgLvI7OtheKNWfpQcfhg",authDomain:"osaka-travel-guide.firebaseapp.com",projectId:"osaka-travel-guide",storageBucket:"osaka-travel-guide.firebasestorage.app",messagingSenderId:"790760514108",appId:"1:790760514108:web:8ecc774d32fe2fda455939"};
+var ITEMS = ["Passports and visas","Travel insurance details","Warm layers, hats and gloves","Stroller, rain cover and baby carrier","Nappies, wipes and changing mat","Formula, bottles and sterilising kit","Baby food and toddler snacks","Medicines the kids need","Power bank and Japan plug adapter","Pocket Wi-Fi or eSIM","Spare outfits and zip bags","Yen for small shops","Offline map of Osaka"];
+var S = {d:{}, checked:{}, custom:{}, hidden:{}}, editing = false, db = null, ref = null, fs = null, LOCK = "osaka-local-v3";
+try{ var L = JSON.parse(localStorage.getItem(LOCK) || "{}"); if(L.checked) S.checked = L.checked; }catch(e){}
+function persist(){ try{ localStorage.setItem(LOCK, JSON.stringify({checked:S.checked})); }catch(e){} }
+function setStat(t, c){ var e = document.getElementById("stat"); e.textContent = t; e.style.color = c || "inherit"; }
+function put(u){
+  if(db){ fs.updateDoc(ref, u).catch(function(){ setStat("Sync error", "#ff3b30"); }); }
+  else { Object.keys(u).forEach(function(k){ if(k.indexOf("checked.") === 0) S.checked[k.slice(8)] = u[k]; }); persist(); }
+}
+var strip = document.getElementById("strip"), dayEl = document.getElementById("day"), sel = 0, now = new Date(), td = -1;
+if(now.getFullYear() === 2026 && now.getMonth() === 11){ DAYS.forEach(function(x, i){ if(x.d === now.getDate()) td = i; }); }
+if(td >= 0) sel = td;
+function getDay(i){ var b = DAYS[i], o = S.d[b.d]; return o ? Object.assign({}, b, o) : b; }
+function ev(s){ return esc(s || "").replace(/"/g, "&quot;"); }
+function val(id){ return document.getElementById(id).value; }
+
+function renderStrip(){
+  strip.innerHTML = "";
+  DAYS.forEach(function(x, i){
+    var b = document.createElement("button");
+    b.className = "dc" + (i === sel ? " on" : "") + (i === td ? " td" : "");
+    b.innerHTML = x.w + "<b>" + x.d + "</b>";
+    b.onclick = function(){ sel = i; renderStrip(); renderDay(); };
+    strip.appendChild(b);
+  });
+}
+
+function editForm(x){
+  return '<div class="card ed"><label>Title</label><input id="e_t" value="' + ev(x.t) + '"><label>Time or note</label><input id="e_h" value="' + ev(x.hrs) + '"><label>Steps, one per line</label><textarea id="e_s" rows="8">' + esc((x.s || []).join("\n")) + '</textarea><label>Weather plan B</label><textarea id="e_r" rows="3">' + esc(x.r || "") + '</textarea><label>Good to know</label><textarea id="e_tip" rows="3">' + esc(x.tip || "") + '</textarea></div><button class="cta" id="save">Save changes</button><button class="cta g" id="rst">Reset day to original</button>';
+}
+
+function renderDay(){
+  var x = getDay(sel);
+  var h = '<article class="hero" style="background:linear-gradient(145deg,' + x.g[0] + ',' + x.g[1] + ')"><div class="art">' + x.e + '</div>';
+  h += '<div class="tags"><span class="tag">' + (x.k === "in" ? "Indoor" : "Outdoor") + '</span>' + (x.b ? '<span class="tag">' + esc(x.b) + '</span>' : '') + '</div>';
+  h += '<h2>' + esc(x.t) + '</h2><p>' + x.w + ' ' + x.d + ' Dec · ' + esc(x.hrs) + '</p></article>';
+  h += '<a class="cta" target="_blank" rel="noopener" href="' + dir(x.q) + '">Get directions</a>';
+  h += '<div class="links"><a target="_blank" rel="noopener" href="' + dir(x.q, HOME) + '">From Airbnb</a><a target="_blank" rel="noopener" href="' + srch(x.q) + '">Open map</a>';
+  if(x.l) h += '<a target="_blank" rel="noopener" href="' + x.l + '">' + esc(x.lt) + '</a>';
+  h += '</div>';
+  if(editing){
+    h += editForm(x);
+  } else {
+    h += '<h3 class="cap">The day</h3><div class="card"><ol class="tl">' + x.s.map(function(s){ return "<li><span>" + esc(s) + "</span></li>"; }).join("") + '</ol></div>';
+    if(x.r){
+      h += '<details><summary>Weather plan B</summary><div class="in">' + esc(x.r);
+      if(x.rq) h += '<div class="chips2" style="margin-top:10px"><a target="_blank" rel="noopener" href="' + dir(x.rq) + '">Directions to backup</a></div>';
+      h += '</div></details>';
+    }
+    if(x.tip) h += '<details><summary>Good to know</summary><div class="in">' + esc(x.tip) + '</div></details>';
+    h += '<details><summary>Near here</summary><div class="in"><div class="chips2">';
+    [["Nursing room", "nursing room near " + x.q], ["Restaurants", "family restaurant near " + x.q], ["Konbini", "convenience store near " + x.q], ["Restrooms", "family restroom near " + x.q]].forEach(function(p){
+      h += '<a target="_blank" rel="noopener" href="' + srch(p[1]) + '">' + p[0] + '</a>';
+    });
+    h += '</div></div></details>';
+  }
+  dayEl.innerHTML = h;
+  if(editing){
+    document.getElementById("save").onclick = function(){
+      var v = {t:val("e_t"), hrs:val("e_h"), s:val("e_s").split("\n").map(function(z){ return z.trim(); }).filter(Boolean), r:val("e_r").trim(), tip:val("e_tip").trim()};
+      S.d[x.d] = v; put({["d" + x.d]: JSON.stringify(v)}); exitEdit();
+    };
+    document.getElementById("rst").onclick = function(){
+      delete S.d[x.d]; put({["d" + x.d]: fs.deleteField()}); exitEdit();
+    };
+  }
+}
+function exitEdit(){ editing = false; document.getElementById("editBtn").textContent = "✏️ Edit"; renderDay(); renderCheck(); }
+
+function delItem(id){
+  if(!db){ setStat("Needs a connection", "#ff3b30"); return; }
+  if(id.charAt(0) === "c"){ S.hidden[id] = true; put({["hidden." + id]: true}); }
+  else { delete S.custom[id]; put({["custom." + id]: fs.deleteField()}); }
+  renderCheck();
+}
+function renderCheck(){
+  var c = document.getElementById("check"); c.innerHTML = "";
+  var list = [];
+  ITEMS.forEach(function(t, i){ var id = "c" + i; if(!S.hidden[id]) list.push([id, t]); });
+  Object.keys(S.custom).forEach(function(id){ list.push([id, S.custom[id]]); });
+  list.forEach(function(p){
+    var l = document.createElement("label"); l.className = "row";
+    var i = document.createElement("input"); i.type = "checkbox"; i.className = "c"; i.checked = !!S.checked[p[0]];
+    i.onchange = function(){ S.checked[p[0]] = i.checked; persist(); put({["checked." + p[0]]: i.checked}); };
+    var s = document.createElement("span"); s.textContent = p[1];
+    l.appendChild(i); l.appendChild(s);
+    if(editing){ var b = document.createElement("button"); b.className = "x"; b.textContent = "✕"; b.onclick = function(e){ e.preventDefault(); delItem(p[0]); }; l.appendChild(b); }
+    c.appendChild(l);
+  });
+  var a = document.createElement("div"); a.className = "row";
+  a.innerHTML = '<input id="newItem" placeholder="Add an item" style="flex:1;border:0;background:none;color:var(--ink);font-size:16px;font-family:inherit;outline:none"><button class="x" id="addBtn" style="color:var(--acc)">Add</button>';
+  c.appendChild(a);
+  function add(){
+    var inp = document.getElementById("newItem"), t = inp.value.trim();
+    if(!t) return;
+    if(!db){ setStat("Needs a connection", "#ff3b30"); return; }
+    var id = "u" + Date.now().toString(36); S.custom[id] = t; put({["custom." + id]: t}); renderCheck();
+  }
+  document.getElementById("addBtn").onclick = add;
+  document.getElementById("newItem").onkeydown = function(e){ if(e.key === "Enter") add(); };
+}
+
+function onSnap(s){
+  var d = s.exists() ? s.data() : {}, m = s.metadata;
+  if(!s.exists() && !m.fromCache){ fs.setDoc(ref, {created: Date.now()}, {merge:true}); }
+  S.checked = d.checked || {}; S.custom = d.custom || {}; S.hidden = d.hidden || {}; S.d = {};
+  DAYS.forEach(function(x){ var v = d["d" + x.d]; if(v){ try{ S.d[x.d] = JSON.parse(v); }catch(e){} } });
+  if(!navigator.onLine || m.fromCache) setStat("Offline. Will sync");
+  else if(m.hasPendingWrites) setStat("Syncing…");
+  else setStat("Live", "#34c759");
+  if(!editing) renderDay();
+  var f = document.activeElement;
+  if(!(f && f.id === "newItem")) renderCheck();
+}
+async function initSync(){
+  try{
+    var A = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+    fs = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+    var app = A.initializeApp(CFG);
+    db = fs.initializeFirestore(app, {localCache: fs.persistentLocalCache({tabManager: fs.persistentMultipleTabManager()})});
+    ref = fs.doc(db, "trips", TRIP);
+    fs.onSnapshot(ref, {includeMetadataChanges:true}, onSnap, function(){ setStat("Can’t sync. Check rules", "#ff3b30"); });
+  }catch(e){ db = null; setStat("Offline mode"); }
+}
+document.getElementById("editBtn").onclick = function(){
+  if(!db){ setStat("Needs a connection", "#ff3b30"); return; }
+  editing = !editing; this.textContent = editing ? "✓ Done" : "✏️ Edit"; renderDay(); renderCheck();
+};
+var NEAR = [["🍼","Nursing room","授乳室","nursing room"],["🧷","Diaper change","おむつ替え","diaper changing room"],["🚻","Family restroom","多目的トイレ","family restroom"],["💊","Pharmacy","薬局","pharmacy drugstore"],["🛒","Supermarket","スーパー","supermarket"],["🏪","Konbini","コンビニ","convenience store"],["🍜","Family dining","ファミレス","family restaurant"],["🏥","Hospital","病院","hospital"]];
+var tl = document.getElementById("tiles");
+NEAR.forEach(function(n){
+  var a = document.createElement("a");
+  a.className = "tile"; a.target = "_blank"; a.rel = "noopener"; a.href = srch(n[3] + " near me");
+  a.innerHTML = "<i>" + n[0] + "</i><b>" + n[1] + "</b><span>" + n[2] + "</span>";
+  tl.appendChild(a);
+});
+
+var EATS = [
+ {h:"Onigiri",i:[["Onigiri Gorichan","Onigiri Gorichan"],["Musubi Zushi, Nankai Namba","Musubi Zushi Nankai Namba"],["Onigiri-ya Hitotsubu, Namba Walk","Onigiri-ya Hitotsubu Namba Walk"],["Konbini near me","convenience store near me"]]},
+ {h:"Takoyaki. Cool it and cut it small for your toddler.",i:[["Aizuya, Namba","Aizuya Namba"],["Takoyaki Doraku Wanaka, Dotonbori","Takoyaki Doraku Wanaka Dotonbori"],["Takoya Dotonbori Kukuru","Takoya Dotonbori Kukuru Honten"],["Honke Otako, Hozenji","Honke Otako Hozenji"],["Takoriki, Amerikamura","Takoriki Amerikamura"]]},
+ {h:"Markets and street food",i:[["Kuromon Ichiba Market","Kuromon Ichiba Market"],["Naniwa Kuishinbo Yokocho, Tempozan","Naniwa Kuishinbo Yokocho Tempozan Marketplace"],["Shinsekai","Shinsekai Osaka"]]},
+ {h:"Shopping",i:[["Shinsaibashi-suji arcade","Shinsaibashi-suji"],["Daimaru Shinsaibashi","Daimaru Shinsaibashi"],["Don Quijote Dotonbori","Don Quijote Dotonbori"],["Doguyasuji kitchenware arcade","Doguyasuji Arcade"],["Namba Parks","Namba Parks"],["Abeno Harukas","Abeno Harukas"],["Akachan Honpo baby goods","Akachan Honpo"]]}
+];
+var el = document.getElementById("eatsList");
+EATS.forEach(function(g){
+  var h = '<h3 class="cap">' + esc(g.h) + '</h3><div class="grp">';
+  g.i.forEach(function(p){ h += '<a class="row" target="_blank" rel="noopener" href="' + srch(p[1]) + '">' + esc(p[0]) + '</a>'; });
+  el.insertAdjacentHTML("beforeend", h + "</div>");
+});
+
+document.querySelectorAll("nav button").forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll("nav button").forEach(function(x){ x.classList.toggle("on", x === b); });
+    document.querySelectorAll(".sec").forEach(function(s){ s.classList.toggle("on", s.id === b.getAttribute("data-t")); });
+    window.scrollTo(0, 0);
+  };
+});
+var root = document.documentElement, tb = document.getElementById("theme");
+function setTheme(t){ root.setAttribute("data-theme", t); tb.textContent = t === "dark" ? "☀️ Light" : "🌙 Dark"; try{ localStorage.setItem("osaka-theme", t); }catch(e){} }
+var st = "light";
+try{ st = localStorage.getItem("osaka-theme") || "light"; }catch(e){}
+setTheme(st);
+tb.onclick = function(){ setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); };
+
+renderStrip(); renderDay(); renderCheck(); initSync();
+</script>
+</body>
+</html>
