@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Osaka Family Guide</title>
+<meta name="claude:search" content="A mobile trip-guide web app for a family holiday in Osaka. Pick your name on a colourful welcome screen, then browse a day-by-day plan with morning, afternoon and evening stops, prayer times, weather and directions. Includes tabs for nearby essentials, halal food, a bookings wallet and a yen converter.">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -94,6 +95,7 @@ a.row::after{content:"\203A";color:var(--mut);font-size:24px;line-height:1}
 .row.txt{display:block;color:var(--mut);font-size:15px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{background:var(--card);border-radius:20px;padding:18px 14px;text-decoration:none;color:var(--ink);display:block}
+.tile:last-child:nth-child(odd){grid-column:span 2}
 .tile i{font-style:normal;font-size:34px;display:block;margin-bottom:10px}
 .tile b{display:block;font-size:16px}
 .tile span{color:var(--mut);font-size:13px}
@@ -273,13 +275,17 @@ button.stop:active{background:var(--soft)}
 <div id="eatsList"></div>
 </section>
 
-<section id="tools" class="sec">
-<h2 class="st">Toolkit</h2>
-<h3 class="cap">Wallet</h3>
+<section id="wal" class="sec">
+<h2 class="st">Wallet</h2>
+<p class="sub">Bookings and the taxi card, shared with the family.</p>
 <div class="grp" id="wallet"></div>
 <h3 class="cap">Yen to ringgit</h3>
 <div class="grp"><div class="row conv"><span>¥</span><input id="yen" inputmode="decimal" placeholder="1000" aria-label="Amount in yen"><b id="rm">RM –</b></div></div>
 <p class="sub" id="rateNote" style="margin-top:8px"></p>
+</section>
+
+<section id="tools" class="sec">
+<h2 class="st">Toolkit</h2>
 <h3 class="cap">Getting around</h3>
 <div class="grp">
 <div class="row txt">Trains are easiest with a stroller. Use the lifts and avoid 7:30–9:30am and 5–7pm.</div>
@@ -317,9 +323,10 @@ button.stop:active{background:var(--soft)}
 </main>
 
 <nav>
-<button data-t="plan" class="on"><i>🗓</i>Plan</button>
 <button data-t="near"><i>📍</i>Nearby</button>
 <button data-t="eats"><i>🍙</i>Eats</button>
+<button data-t="plan" class="on"><i>🗓</i>Plan</button>
+<button data-t="wal"><i>💳</i>Wallet</button>
 <button data-t="tools"><i>🧰</i>Toolkit</button>
 </nav>
 
@@ -336,15 +343,15 @@ var HOMEQ = HOME, PRN = "Separate rooms for men and women, each with a wudu area
 var AA = ["Adam","Akhidah"], UNJ = ["Umar","Neveen","Jemilah"];
 var DAYS = [
  {d:23,w:"Wed",t:"Adam and Akhidah arrive",e:"🛬",g:["#f6a35a","#e8557a"],k:"in",q:HOME,hrs:"A light day",nt:"Only Adam and Akhidah are in Osaka today. Everyone else lands tomorrow morning.",mt:"the Airbnb",
-  m:[{ic:"✈️",n:"Land at Kansai Airport",s:"Buy ICOCA cards at the station",q:"Kansai International Airport",who:AA,d:"Buy ICOCA cards at the station, then take the train to the Airbnb."},
+  m:[{ic:"✈️",n:"Land at Kansai Airport",s:"Buy ICOCA cards at the station",q:"Kansai International Airport",who:AA,w:"flight",d:"Buy ICOCA cards at the station, then take the train to the Airbnb."},
      {pr:["Zohor"],n:"Airport prayer rooms",q:"Kansai International Airport prayer room",d:"There are several prayer rooms in the terminal. Ask at an information counter."}],
-  a:[{ic:"🏠",n:"Check in at the Airbnb",s:"Drop the bags and rest",q:HOMEQ,who:AA},
-     {ic:"🛒",n:"Supermarket run",s:"Stock up on nappies, milk and snacks for the kids",q:"supermarket near Yata Higashisumiyoshi Osaka",who:AA}],
+  a:[{ic:"🏠",n:"Check in at the Airbnb",s:"Drop the bags and rest",q:HOMEQ,who:AA,w:"stay"},
+     ],
   ev:[{tm:"5:00",ic:"🌃",n:"Dotonbori",s:"First look at the lights",q:"Dotonbori",who:AA},
       {tm:"6:00",ic:"🍜",n:"Naritaya Osaka",s:"Halal ramen",q:"Naritaya Osaka halal ramen",who:AA},
       {ic:"✈️",n:"Overnight flight from KL",s:"The rest of the family flies tonight",who:UNJ}]},
  {d:24,w:"Thu",t:"Everyone's here. Christmas Eve in Umeda",e:"🎄",g:["#f59e6b","#ec6f8a"],k:"in",q:"Umeda Sky Building",hrs:"Full day out",mt:"the Grand Front Osaka entrance on the station side",
-  m:[{ic:"🛬",n:"Land at Kansai Airport",s:"Buy ICOCA cards. Under-6s ride free",q:"Kansai International Airport",who:UNJ,d:"Buy ICOCA cards at the station. Children under 6 ride free. There are prayer rooms in the terminal if you need one."},
+  m:[{ic:"🛬",n:"Land at Kansai Airport",s:"Buy ICOCA cards. Under-6s ride free",q:"Kansai International Airport",who:UNJ,w:"flight",d:"Buy ICOCA cards at the station. Children under 6 ride free. There are prayer rooms in the terminal if you need one."},
      {tm:"10:30",ic:"🏠",n:"Drop bags at the Airbnb",s:"Freshen up. Adam and Akhidah are waiting",q:HOMEQ}],
   a:[{tm:"12:15",ic:"🥩",n:"OCAT, Namba",s:"Halal lunch on the way north",q:"OCAT Namba",d:"Zerohachi yakiniku or Diner585, right on the Midosuji line between the Airbnb and Umeda. Diner585 has a prayer room for its diners, so you can pray Zohor here."},
      {pr:["Zohor"],n:"Diner585, OCAT",q:"OCAT Namba",d:"Diner585's prayer room is for its customers."},
@@ -377,7 +384,7 @@ var DAYS = [
  {d:27,w:"Sun",t:"Osaka Castle and Midosuji lights",e:"🏯",g:["#e0605a","#f0a04b"],k:"out",q:"Osaka Castle Park",hrs:"Castle tower 9:00–17:00",nt:"Adam's last day. He flies home today.",mt:"the castle tower entrance. Tonight, the Glico sign at Ebisubashi",
   m:[{tm:"9:00",ic:"🏯",n:"Osaka Castle tower",s:"Last day before year-end closure",q:"Osaka Castle Main Tower",d:"The tower is closed 28 Dec–1 Jan, so today's the day. There's a lift inside."},
      {tm:"10:30",ic:"🚶",n:"Moat walk",s:"Slow stroller loop",q:"Osaka Castle Park"},
-     {ic:"👋",n:"Adam heads to the airport",s:"Check the time in the Wallet",q:"Kansai International Airport",who:["Adam"]}],
+     {ic:"👋",n:"Adam heads to the airport",s:"Check the time in the Wallet",q:"Kansai International Airport",who:["Adam"],w:"flight"}],
   a:[{tm:"12:00",ic:"🧺",n:"Picnic in the park",s:"Onigiri and bento. Room to run",q:"Osaka Castle Park"},
      {tm:"1:30",ic:"🏠",n:"Home for the nap",s:"Zohor and Asar at home",q:HOMEQ}],
   ev:[{tm:"4:30",ic:"✨",n:"Midosuji Illumination",s:"Walk from Shinsaibashi to Namba",q:"Shinsaibashi Station",d:"The trees along Midosuji are lit every evening until 31 Dec. Start at Shinsaibashi and stroll south."},
@@ -405,7 +412,7 @@ var DAYS = [
   r:"Cold or wet? Kaiyukan is all indoors, so vote for it instead."},
  {d:29,w:"Tue",t:"Kuromon, mochi and Shinsaibashi",e:"🍡",g:["#ec6f8a","#f59e6b"],k:"in",q:"Mochi Pounding Experience Osaka Oh Mochi, 2-4-11 Dotonbori, Chuo Ward, Osaka",hrs:"Mochi class at 11:30am",b:"Booked ✓",mt:"the Oh Mochi entrance. Later, the Glico sign at Ebisubashi",
   m:[{tm:"9:30",ic:"🐟",n:"Kuromon Market",s:"Breakfast snacks at opening",q:"Kuromon Ichiba Market",d:"Osaka's kitchen. Grilled seafood, fruit and tamagoyaki. It gets packed later in the week, so go early."},
-     {tm:"11:30",ic:"🍡",n:"Oh Mochi class",s:"About an hour. Booked ✓",q:"Mochi Pounding Experience Osaka Oh Mochi, 2-4-11 Dotonbori, Chuo Ward, Osaka",d:"About 10 minutes' walk from Kuromon. The entrance is on the riverside, at basement level (B1F). Keep the booking confirmation handy. Mochi is a choking risk: keep it away from the baby and ask staff what your toddler can taste."}],
+     {tm:"11:30",ic:"🍡",n:"Oh Mochi class",s:"About an hour. Booked ✓",who:["Umar","Neveen"],q:"Mochi Pounding Experience Osaka Oh Mochi, 2-4-11 Dotonbori, Chuo Ward, Osaka",d:"About 10 minutes' walk from Kuromon. The entrance is on the riverside, at basement level (B1F). Keep the booking confirmation handy. Mochi is a choking risk: keep it away from the baby and ask staff what your toddler can taste."}],
   a:[{pr:["Zohor"],n:"Namba City, B1F",q:"Namba City",d:NC},
      {tm:"1:15",ic:"🍔",n:"MOMO's Cafe & Halal",s:"Lunch",q:"MOMO's Cafe Halal Restaurant Namba"},
      {tm:"2:30",ic:"🛍",n:"Shinsaibashi-suji",s:"Covered shopping arcade",q:"Shinsaibashi-suji",d:"Walk north via Ebisubashi-suji. It's covered, so light rain is fine."},
@@ -418,7 +425,7 @@ var DAYS = [
  {d:30,w:"Wed",t:"Departure day",e:"✈️",g:["#64748b","#334155"],k:"in",q:HOME,hrs:"Adjust to your flight",mt:"the airline check-in counter",
   m:[{ic:"🧳",n:"Pack and check out"},
      {ic:"🍙",n:"Last snack run",s:"Onigiri for the journey",q:"convenience store near Yata Higashisumiyoshi Osaka"}],
-  a:[{ic:"🚆",n:"To Kansai Airport",s:"Leave early with the little ones",q:"Kansai International Airport"},
+  a:[{ic:"🚆",n:"To Kansai Airport",s:"Leave early with the little ones",q:"Kansai International Airport",w:"flight"},
      {pr:["Zohor","Asar"],n:"Airport prayer rooms",q:"Kansai International Airport prayer room",d:"Several prayer rooms in the terminal. Ask at an information counter."}],
   ev:[{ic:"✈️",n:"Flight home",s:"Safe travels"}],
   tip:"Many shops start year-end breaks around now."}
@@ -509,7 +516,7 @@ function fromLine(l, old){
   var p = l.split("|").map(function(z){ return z.trim(); }), o = old || {};
   if(p[0].indexOf("🕌") === 0){ return {pr:p[0].replace("🕌", "").split(",").map(function(z){ return z.trim(); }).filter(Boolean), n:p[1] || "Prayer", q:p[3] || o.q || p[1], d:o.d}; }
   if(p.length === 1) return {n:p[0], ic:o.ic || "📍", q:o.q};
-  return {tm:p[0], n:p[1] || "", s:p[2] || "", q:p[3] || (o.n === p[1] ? o.q : p[1]), ic:o.ic || "📍", d:o.n === p[1] ? o.d : "", who:o.who};
+  return {tm:p[0], n:p[1] || "", s:p[2] || "", q:p[3] || (o.n === p[1] ? o.q : p[1]), ic:o.ic || "📍", d:o.n === p[1] ? o.d : "", who:o.who, w:o.w};
 }
 function editForm(x){
   var h = '<div class="card ed"><label>Title</label><input id="e_t" value="' + ev(x.t) + '"><label>Time or note</label><input id="e_h" value="' + ev(x.hrs) + '"><label>If we get separated, meet at</label><input id="e_mt" value="' + ev(x.mt) + '">';
@@ -582,7 +589,10 @@ function openSheet(st, day){
   if(st.d) h += '<p class="sh-d">' + esc(st.d) + '</p>';
   h += '<a class="cta" target="_blank" rel="noopener" href="' + dir(st.q) + '">' + (st.q === HOME ? "Directions home" : "Directions") + '</a>';
   if(st.q !== HOME) h += '<a class="sh-link" target="_blank" rel="noopener" href="' + srch(st.q) + '">Open in Maps</a>';
+  if(st.q === HOME) h += '<a class="sh-link" href="#" data-wl="addr">Show the taxi driver</a>';
+  if(st.w) h += '<a class="sh-link" href="#" data-wl="' + st.w + '">' + (st.w === "flight" ? "Flight details" : "Booking details") + '</a>';
   sBody.innerHTML = h; sheet.scrollTop = 0;
+  sBody.querySelectorAll("[data-wl]").forEach(function(a){ a.onclick = function(e){ e.preventDefault(); openNote(a.getAttribute("data-wl"), false); }; });
   scrim.classList.add("on"); sheet.classList.add("on"); document.body.style.overflow = "hidden";
 }
 function closeSheet(){ scrim.classList.remove("on"); sheet.classList.remove("on"); document.body.style.overflow = ""; sheet.style.transform = ""; }
@@ -661,7 +671,7 @@ document.getElementById("editBtn").onclick = function(){
 };
 
 /* ---------- Nearby, Eats, Prayer places ---------- */
-var NEAR = [["🕌","Prayer room","礼拝室","prayer room"],["🥙","Halal food","ハラール","halal restaurant"],["🍼","Nursing room","授乳室","nursing room"],["🧷","Diaper change","おむつ替え","diaper changing room"],["🚻","Family restroom","多目的トイレ","family restroom"],["💊","Pharmacy","薬局","pharmacy drugstore"],["🛒","Supermarket","スーパー","supermarket"],["🏪","Konbini","コンビニ","convenience store"],["🍜","Family dining","ファミレス","family restaurant"],["🏥","Hospital","病院","hospital"]];
+var NEAR = [["🕌","Prayer room","礼拝室","prayer room"],["🥙","Halal food","ハラール","halal restaurant"],["🍼","Nursing room","授乳室","nursing room"],["🧷","Diaper change","おむつ替え","diaper changing room"],["🚻","Family restroom","多目的トイレ","family restroom"],["💊","Pharmacy","薬局","pharmacy drugstore"],["🛒","Supermarket","スーパー","supermarket"],["🏪","Konbini","コンビニ","convenience store"],["🏥","Hospital","病院","hospital"]];
 var tl = document.getElementById("tiles");
 NEAR.forEach(function(n){
   var a = document.createElement("a");
@@ -674,7 +684,7 @@ function rowLink(p){ return '<a class="row" target="_blank" rel="noopener" href=
 var EATS = [
  {h:"Halal and Muslim-friendly",n:"Status can change. Look for the certificate or ask.",i:[["Chibo, Dotonbori","Chibo Dotonbori Muslim friendly okonomiyaki","Muslim-friendly okonomiyaki, 7F"],["Namba-tei","Namba-tei halal wagyu Soemoncho Osaka","Halal wagyu burgers and steak"],["MOMO's Cafe & Halal Restaurant","MOMO's Cafe Halal Restaurant Namba","Namba"],["Zerohachi and Diner585, OCAT","OCAT Namba halal Diner585","Halal yakiniku and bowls. Prayer room for diners"],["Naritaya Osaka","Naritaya Osaka halal ramen","Halal ramen near Dotonbori"],["Shinjuku-tei Umeda","Shinjuku-tei Umeda halal wagyu","Halal wagyu and gyukatsu, Sonezaki"],["Osaka Halal Mughal","Osaka Halal Mughal Higobashi","Near Higobashi and Nakanoshima"],["Aarti Abeno Lucias","Aarti Abeno Lucias","Halal Indian, Tennoji"]]},
  {h:"Onigiri",i:[["Onigiri Gorichan","Onigiri Gorichan"],["Musubi Zushi, Nankai Namba","Musubi Zushi Nankai Namba"],["Onigiri-ya Hitotsubu, Namba Walk","Onigiri-ya Hitotsubu Namba Walk"],["Konbini near me","convenience store near me"]]},
- {h:"Takoyaki. Cool it and cut it small for your toddler.",i:[["Aizuya, Namba","Aizuya Namba"],["Takoyaki Doraku Wanaka, Dotonbori","Takoyaki Doraku Wanaka Dotonbori"],["Takoya Dotonbori Kukuru","Takoya Dotonbori Kukuru Honten"],["Honke Otako, Hozenji","Honke Otako Hozenji"],["Takoriki, Amerikamura","Takoriki Amerikamura"]]},
+ {h:"Takoyaki",n:"Cool it and cut it small for your toddler.",i:[["Aizuya, Namba","Aizuya Namba"],["Takoyaki Doraku Wanaka, Dotonbori","Takoyaki Doraku Wanaka Dotonbori"],["Takoya Dotonbori Kukuru","Takoya Dotonbori Kukuru Honten"],["Honke Otako, Hozenji","Honke Otako Hozenji"],["Takoriki, Amerikamura","Takoriki Amerikamura"]]},
  {h:"Markets and street food",i:[["Kuromon Ichiba Market","Kuromon Ichiba Market"],["Naniwa Kuishinbo Yokocho, Tempozan","Naniwa Kuishinbo Yokocho Tempozan Marketplace"],["Shinsekai","Shinsekai Osaka"]]},
  {h:"Shopping",i:[["Shinsaibashi-suji arcade","Shinsaibashi-suji"],["Daimaru Shinsaibashi","Daimaru Shinsaibashi"],["Don Quijote Dotonbori","Don Quijote Dotonbori"],["Doguyasuji kitchenware arcade","Doguyasuji Arcade"],["Namba Parks","Namba Parks"],["Abeno Harukas","Abeno Harukas"],["Akachan Honpo baby goods","Akachan Honpo"]]}
 ];
@@ -841,7 +851,7 @@ function castVote(opt){
 }
 
 /* ---------- Wallet ---------- */
-var WALLET = [["flight","✈️","Flights","Adam and Akhidah: in 23 Dec. Adam out 27 Dec.\nEveryone else: in 24 Dec, out 30 Dec.\nAdd flight numbers and booking references."],["stay","🏠","Airbnb","Add check-in time, door instructions and the host's contact."],["mochi","🍡","Oh Mochi class","Tue 29 Dec, 11:30am. Add the booking confirmation."],["usj","🎢","USJ tickets","Add Studio Pass details if you buy them."],["ins","🩺","Travel insurance","Add the policy number and emergency hotline."]];
+var WALLET = [["flight","✈️","Flights","Adam and Akhidah: in 23 Dec. Adam out 27 Dec.\nEveryone else: in 24 Dec, out 30 Dec.\nAdd flight numbers and booking references."],["stay","🏠","Airbnb","Add check-in time, door instructions and the host's contact."]];
 var ADDR0 = "〒546-0023\n大阪府大阪市東住吉区矢田";
 function renderWallet(){
   var h = '<button class="stop" data-w="addr"><span class="ic">🚕</span><span class="tx"><b>Show the taxi driver</b><small>Airbnb address in Japanese</small></span><span class="chev">›</span></button>';
