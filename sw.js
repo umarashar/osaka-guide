@@ -1,5 +1,5 @@
 // Keeps the guide working with weak or no signal.
-const CACHE = "osaka-v7";
+const CACHE = "osaka-v8";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

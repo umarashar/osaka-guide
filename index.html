@@ -633,7 +633,14 @@ function loadWeather(){
 var strip = document.getElementById("strip"), dayEl = document.getElementById("day"), sel = 0, td = -1;
 function findToday(){ var o = osaka(), t = -1; if(o.y === 2026 && o.mo === 12){ DAYS.forEach(function(x, i){ if(x.d === o.d) t = i; }); } return t; }
 td = findToday(); if(td >= 0) sel = td;
-function getDay(i){ var b = DAYS[i], o = S.d[b.d]; if(b.alt && b.vote && winner(b.vote) === b.vote.opts[1][0]) b = Object.assign({}, b, b.alt); return o ? Object.assign({}, b, o) : b; }
+var RETIRED = {23:["Dotonbori","Naritaya Osaka"]};
+function getDay(i){
+  var b = DAYS[i], o = S.d[b.d]; if(b.alt && b.vote && winner(b.vote) === b.vote.opts[1][0]) b = Object.assign({}, b, b.alt);
+  if(!o) return b;
+  var x = Object.assign({}, b, o), gone = RETIRED[b.d];
+  if(gone) SLOTS.forEach(function(sl){ if(x[sl[0]]) x[sl[0]] = x[sl[0]].filter(function(st){ return !(st.who && gone.indexOf(st.n) >= 0); }); });
+  return x;
+}
 function ev(s){ return esc(s || "").replace(/"/g, "&quot;"); }
 function val(id){ return document.getElementById(id).value; }
 function lines(id){ return val(id).split("\n").map(function(z){ return z.trim(); }).filter(Boolean); }
