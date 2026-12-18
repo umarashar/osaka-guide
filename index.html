@@ -15,8 +15,14 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:100px}
 header{max-width:560px;margin:0 auto;padding:30px 20px 4px}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.07em;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
-.eyebrow button{background:none;border:0;color:var(--acc);font:500 13px -apple-system,system-ui,sans-serif;letter-spacing:0;cursor:pointer;padding:0}
-h1{font-size:40px;line-height:1.08;margin:6px 0 4px;letter-spacing:-.03em}
+.eyebrow>span{white-space:nowrap}
+.tools{display:flex;align-items:center;gap:14px;white-space:nowrap}
+#stat{font-size:10px;color:var(--mut);letter-spacing:0}
+#stat.txt{font-size:12px;font-weight:500}
+.status{margin:0 0 6px;color:var(--mut);font-size:16px;font-variant-numeric:tabular-nums}
+.status button{background:none;border:0;padding:0;color:var(--grn);font:500 16px -apple-system,system-ui,sans-serif;cursor:pointer}
+.eyebrow button{background:none;border:0;color:var(--acc);font:500 14px -apple-system,system-ui,sans-serif;letter-spacing:0;cursor:pointer;padding:0}
+h1{font-size:34px;line-height:1.1;margin:8px 0 4px;letter-spacing:-.03em}
 .lead{color:var(--mut);margin:0 0 14px;font-size:17px}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .pill{display:inline-block;background:var(--soft);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;color:var(--ink);border:0;font-family:inherit;font-variant-numeric:tabular-nums}
@@ -103,6 +109,36 @@ button.cta{width:100%;border:0;font-size:17px;font-family:inherit;cursor:pointer
 .ed{padding-bottom:16px}
 .x{margin-left:auto;background:none;border:0;color:#ff3b30;font-size:17px;font-family:inherit;cursor:pointer}
 
+
+/* Stops */
+.stop{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:default}
+.stop:first-child{border-top:0}
+button.stop{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.stop:active{background:var(--soft)}
+.stop .ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:20px}
+.stop .tx{flex:1;min-width:0}
+.stop b{display:block;font-weight:600;font-size:16px}
+.stop small{display:block;color:var(--mut);font-size:14px;margin-top:1px}
+.stop .chev{color:var(--mut);font-size:24px;line-height:1}
+.stop.pr{padding-top:9px;padding-bottom:9px}
+.stop.pr .ic{background:rgba(52,199,89,.14);width:38px;height:30px;font-size:16px}
+.stop.pr b{color:var(--grn);font-size:15px;font-variant-numeric:tabular-nums}
+.stop.pr small{font-size:13px}
+.hint{color:var(--mut);font-size:13px;margin:14px 0 0}
+/* Sheet */
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+#scrim.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:86vh;overflow-y:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:8px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.9,.3,1);z-index:31;box-shadow:0 -8px 30px rgba(0,0,0,.15)}
+#sheet.on{transform:translateY(0)}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sh-ic{width:56px;height:56px;border-radius:16px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:30px}
+#sheet h3{font-size:26px;letter-spacing:-.02em;margin:12px 0 2px;line-height:1.15}
+.sh-sub{color:var(--mut);margin:0;font-size:15px}
+.sh-d{margin:16px 0 4px;font-size:16px;line-height:1.45}
+.sh-link{display:block;text-align:center;color:var(--acc);text-decoration:none;font-size:16px;padding:4px 0}
+.sh-near{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 8px}
+#sheet .chips2 a{background:var(--card)}
+.ptimes div.on b{color:var(--grn)}
 /* Welcome */
 #welcome{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .35s}
 #welcome.out{opacity:0;pointer-events:none}
@@ -162,23 +198,16 @@ button.cta{width:100%;border:0;font-size:17px;font-family:inherit;cursor:pointer
   </div>
 </div>
 
+<div id="scrim"></div>
+<div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
+
 <div class="toast" id="toast"><i id="tIcon">🕌</i><div><b id="tTitle"></b><span id="tText"></span></div></div>
 
 <header>
-<div class="eyebrow"><span>OSAKA · 23–30 DEC 2026</span><button id="swap">Not you?</button></div>
+<div class="eyebrow"><span>OSAKA · 23–30 DEC</span><span class="tools"><span id="stat" title="Connecting">●</span><button id="theme" aria-label="Dark mode">🌙</button><button id="editBtn" aria-label="Edit">✏️</button><button id="swap">Not you?</button></span></div>
 <h1 id="greet">Hello</h1>
-<p class="lead" id="greetSub"></p>
-<div class="pills">
-  <span class="pill" id="clock">–</span>
-  <button class="pill pr" id="prayBtn">🕌 –</button>
-</div>
+<p class="status"><span id="clock">–</span> · <button id="prayBtn">🕌 –</button></p>
 <div class="pcard" id="pcard" hidden></div>
-<div class="pills">
-  <span class="pill">🏠 Home by 8 pm</span>
-  <button class="pill" id="theme">🌙 Dark</button>
-  <button class="pill" id="editBtn">✏️ Edit</button>
-  <span class="pill" id="stat">Connecting…</span>
-</div>
 </header>
 <main>
 <section id="plan" class="sec on">
@@ -243,7 +272,6 @@ button.cta{width:100%;border:0;font-size:17px;font-family:inherit;cursor:pointer
 </section>
 </main>
 
-<a class="home" id="home" target="_blank" rel="noopener" href="#">🏠 Home</a>
 <nav>
 <button data-t="plan" class="on"><i>🗓</i>Plan</button>
 <button data-t="near"><i>📍</i>Nearby</button>
@@ -258,49 +286,83 @@ function srch(q){ return "https://www.google.com/maps/search/?api=1&query=" + en
 function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 function lsGet(k, d){ try{ var v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } }
 function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
-document.getElementById("home").href = dir(HOME);
 
-/* ---------- Itinerary: m = morning, a = afternoon, e = evening. Lines starting with 🕌 are prayer stops. ---------- */
+/* ---------- Itinerary. Stop: {tm,ic,n,s,q,d}. Prayer stop: {pr:[names],n,q,d}. q = what Maps searches for. ---------- */
+var HOMEQ = HOME, PRN = "Separate rooms for men and women, each with a wudu area.", NC = "Open 11:30am–8pm, 30 minutes per group. Get the door code at the B1F info desk.";
 var DAYS = [
  {d:23,w:"Wed",t:"Arrival day",e:"🧳",g:["#f6a35a","#e8557a"],k:"in",q:HOME,hrs:"A light day",
-  m:["Land at Kansai Airport. 🕌 There are prayer rooms in the terminal. Ask at an information counter.","Buy ICOCA cards and take the train to the Airbnb."],
-  a:["Check in and let the kids rest.","Supermarket run for nappies, milk and snacks."],
-  ev:["Start the onigiri hunt with konbini rice balls. Tuna-mayo and salmon are easy picks.","Early night to beat jet lag."],
+  m:[{ic:"✈️",n:"Kansai Airport",s:"Land and buy ICOCA cards",q:"Kansai International Airport",d:"Buy ICOCA cards at the station, then take the train to the Airbnb. Children under 6 ride free."},
+     {pr:["Zohor"],n:"Airport prayer rooms",q:"Kansai International Airport prayer room",d:"There are several prayer rooms in the terminal. Ask at an information counter."}],
+  a:[{ic:"🏠",n:"Check in at the Airbnb",s:"Let the kids rest",q:HOMEQ},
+     {ic:"🛒",n:"Supermarket run",s:"Nappies, milk and snacks",q:"supermarket near Yata Higashisumiyoshi Osaka"}],
+  ev:[{ic:"🍙",n:"Konbini onigiri hunt",s:"Tuna-mayo and salmon are easy picks",q:"convenience store near Yata Higashisumiyoshi Osaka"},
+      {ic:"🌙",n:"Early night",s:"Beat the jet lag"}],
   tip:"Ask your host about the nearest nursing room and supermarket."},
  {d:24,w:"Thu",t:"Kids Plaza and Christmas Eve lights",e:"🧸",g:["#4f8cff","#7a5cff"],k:"in",q:"Kids Plaza Osaka",hrs:"Kids Plaza 9:30–17:00",
-  m:["Kids Plaza at 9:30 opening, the quietest hour.","Padded toddler zones and the climbing castle. Nursing room is on 4F, Peek-a-boo area."],
-  a:["Lunch: Onigiri Gorichan in Nakazakicho. Go early, there's usually a queue.","Train to Umeda. 🕌 Zohor and Asar at the Osaka Station City prayer rooms.","Slow browse and a café break at Grand Front Osaka.","🕌 Maghrib (about 5pm) at Osaka Station City before heading out."],
-  ev:["Walk to Nakanoshima. Projection-mapping shows on the Central Public Hall from 5:30pm, every 12 minutes.","See the lit-up City Hall and the Nakanoshima tree lights.","Dinner: Osaka Halal Mughal, a short walk away near Higobashi.","Leave by 7pm. 🕌 Isyak at home."],
-  r:"The lights are outdoors. In heavy rain, watch one show and go straight to dinner. Or swap for Shinjuku-tei Umeda (halal wagyu).",rq:"Shinjuku-tei Umeda halal",tip:"Christmas Eve gets busy. Catch the first shows at 5:30pm. Kids Plaza closes 28 Dec–2 Jan."},
+  m:[{tm:"9:30",ic:"🧸",n:"Kids Plaza Osaka",s:"Quietest hour at opening",q:"Kids Plaza Osaka",d:"Padded toddler zones and a climbing castle. The nursing room is on 4F, in the Peek-a-boo area. Closed 28 Dec–2 Jan."}],
+  a:[{tm:"11:45",ic:"🍙",n:"Onigiri Gorichan",s:"Lunch. Expect a queue",q:"Onigiri Gorichan",d:"In Nakazakicho, about 10 minutes' walk from Kids Plaza. Go early."},
+     {pr:["Zohor","Asar"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN},
+     {tm:"3:00",ic:"☕️",n:"Grand Front Osaka",s:"Slow browse and a café break",q:"Grand Front Osaka"},
+     {pr:["Maghrib"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN}],
+  ev:[{tm:"5:30",ic:"✨",n:"Nakanoshima light show",s:"Projection mapping every 12 min",q:"Osaka City Central Public Hall",d:"Shows on the Central Public Hall run until 25 Dec and last 10 minutes each. Walk on past the lit-up City Hall and the tree-lined Nakanoshima street. Christmas Eve is busy, so catch the first shows."},
+      {tm:"6:15",ic:"🍛",n:"Osaka Halal Mughal",s:"Halal dinner near Higobashi",q:"Osaka Halal Mughal Higobashi"},
+      {tm:"7:00",ic:"🏠",n:"Head home",s:"Isyak at home",q:HOMEQ}],
+  r:"The lights are outdoors. In heavy rain, watch one show and go straight to dinner. Or swap for Shinjuku-tei Umeda (halal wagyu).",rq:"Shinjuku-tei Umeda halal"},
  {d:25,w:"Fri",t:"Kaiyukan Aquarium",e:"🐠",g:["#0ea5c6","#2563eb"],k:"in",q:"Osaka Aquarium Kaiyukan",hrs:"Usually 9:30–20:00 over the holidays",
-  m:["Kaiyukan at opening, before the crowds.","Spiral walk down the giant tank with the stroller or carrier."],
-  a:["🕌 Zohor and Asar at the prayer room on 3F of Tempozan Marketplace, next door.","Lunch in the Marketplace. Naniwa Kuishinbo Yokocho is the retro food alley. Check labels or stick to seafood.","Browse the shops while the little one naps in the stroller."],
-  ev:["Tempozan Ferris wheel at sunset, around 4:50pm.","🕌 Maghrib at the Tempozan prayer room, then train to Namba (about 25 min).","Halal dinner at OCAT, Namba: Zerohachi yakiniku or Diner585. 🕌 Diner585 has a prayer room for diners.","Leave by 7:15pm."],
-  r:"All indoors. Skip the Ferris wheel if it's pouring or very windy.",tip:"Check Kaiyukan's calendar for the exact hours. Under-3s are free."},
+  m:[{tm:"9:30",ic:"🐠",n:"Kaiyukan Aquarium",s:"Go at opening, before the crowds",q:"Osaka Aquarium Kaiyukan",d:"A spiral walk down around the giant central tank. Easy with a stroller or carrier. Under-3s are free. Check the calendar for the exact hours."}],
+  a:[{pr:["Zohor","Asar"],n:"Tempozan Marketplace, 3F",q:"Tempozan Marketplace",d:"The prayer room is on 3F, right next to Kaiyukan."},
+     {tm:"12:30",ic:"🍤",n:"Tempozan Marketplace",s:"Lunch and shops",q:"Tempozan Marketplace",d:"Naniwa Kuishinbo Yokocho is the retro food alley. Check labels or stick to seafood. Let the little one nap in the stroller while you browse."},
+     {tm:"4:30",ic:"🎡",n:"Tempozan Ferris wheel",s:"Ride at sunset",q:"Tempozan Ferris Wheel",d:"Sunset is around 4:50pm. Skip it if it's pouring or very windy."}],
+  ev:[{pr:["Maghrib"],n:"Tempozan Marketplace, 3F",q:"Tempozan Marketplace"},
+      {tm:"6:00",ic:"🥩",n:"OCAT, Namba",s:"Halal yakiniku or rice bowls",q:"OCAT Namba",d:"Zerohachi yakiniku or Diner585. Diner585 has a prayer room for its diners, handy for Isyak. About 25 minutes by train from Tempozan."},
+      {tm:"7:15",ic:"🏠",n:"Head home",q:HOMEQ}],
+  r:"Everything's indoors. Skip the Ferris wheel in bad weather."},
  {d:26,w:"Sat",t:"Tennoji Zoo",e:"🦒",g:["#2e9d63","#6cb43a"],k:"out",q:"Tennoji Zoo",hrs:"9:30–17:00, closed Mondays",
-  m:["Zoo at 9:30. Preschoolers are free.","Savanna zone and the elephants first, while the animals are active."],
-  a:["Picnic lunch in Tennoji Park with konbini onigiri.","Let the toddler run on the Tennoshiba lawn and playground.","Peek at Shinsekai and Tsutenkaku tower on the way out.","🕌 Zohor and Asar: ask the Abeno Harukas info desk for a quiet room, or use Prayer room in the Nearby tab."],
-  ev:["Harukas 300 observation deck at sunset (around 4:50pm). Watch the city light up.","Dinner: Aarti, halal Indian, in Abeno Lucias B1F.","Home is close, so you're back well before 8."],
+  m:[{tm:"9:30",ic:"🦒",n:"Tennoji Zoo",s:"Preschoolers are free",q:"Tennoji Zoo",d:"Do the savanna zone and the elephants first, while the animals are active. Closed Mondays and 29 Dec–1 Jan."}],
+  a:[{tm:"12:00",ic:"🧺",n:"Tennoji Park picnic",s:"Konbini onigiri on the lawn",q:"Tennoshiba Tennoji Park",d:"Tennoshiba has a big lawn and a playground for the toddler to run around."},
+     {pr:["Zohor","Asar"],n:"Ask at Abeno Harukas",q:"Abeno Harukas",d:"No confirmed prayer room here. The information desk may offer a quiet room, or tap Prayer room below."},
+     {tm:"2:30",ic:"🗼",n:"Shinsekai and Tsutenkaku",s:"A quick look on the way out",q:"Tsutenkaku"}],
+  ev:[{tm:"4:30",ic:"🌇",n:"Harukas 300",s:"Watch the city light up",q:"Harukas 300 observation deck",d:"Sunset is around 4:55pm. Pray Maghrib once you're back down."},
+      {tm:"6:00",ic:"🍛",n:"Aarti, Abeno Lucias",s:"Halal Indian dinner",q:"Aarti Abeno Lucias"},
+      {tm:"7:00",ic:"🏠",n:"Head home",s:"Only a short ride",q:HOMEQ}],
   r:"Rain or very cold: skip the zoo and spend the day at Abeno Harukas.",rq:"Abeno Harukas",tip:"Dress the kids in layers and bring the stroller rain cover."},
  {d:27,w:"Sun",t:"Osaka Castle and Midosuji lights",e:"🏯",g:["#e0605a","#f0a04b"],k:"out",q:"Osaka Castle Park",hrs:"Castle tower 9:00–17:00",
-  m:["Castle tower first. It closes from tomorrow until 1 Jan. There's a lift inside.","Slow stroller walk around the moat."],
-  a:["Picnic with konbini onigiri and bento. Plenty of space for the toddler to run.","Home for the nap. 🕌 Zohor and Asar at home."],
-  ev:["Train to Shinsaibashi around 4:30pm. Walk the Midosuji Illumination south towards Namba.","🕌 Maghrib at the Namba City prayer room (B1F). Get the door code at the info desk.","Dinner: Chibo okonomiyaki, the Muslim-friendly branch on Dotonbori (7F).","Dotonbori lights and the Glico sign, then home by 8."],
-  r:"Rain: go to Grand Front Osaka in Umeda. Check that its kids' play centre is open.",rq:"Grand Front Osaka",tip:"The Namba City prayer room is open 11:30am–8pm, 30 minutes per group."},
- {d:28,w:"Mon",t:"USJ, or food and shopping",e:"🎢",g:["#7c4dff","#ec4899"],k:"out",q:"Universal Studios Japan",hrs:"Decide by 20 Dec",
-  m:["Pick using the forecast and ticket price. Studio Passes need a visit date when you buy.","Children aged 3 and under are free. Adults from ¥8,400, up to about ¥11,900 on peak dates.","Head straight to Universal Wonderland. Find the Baby Center on the park map."],
-  a:["Halal options inside are limited, so have a big breakfast and plan an early dinner.","🕌 Ask Guest Services where you can pray.","Leave by 4:00pm. You'll miss the evening Christmas shows because of the 8pm rule."],
-  ev:["Train to Osaka Station (about 15 min). 🕌 Maghrib at the Osaka Station City prayer rooms.","Dinner: Shinjuku-tei Umeda, halal wagyu and gyukatsu.","Home by 8."],
-  r:"Plan B if cold, wet or too crowded: Kuromon Market at opening, then the Doguyasuji kitchenware arcade, then Namba Parks and Takashimaya. 🕌 Pray at Namba City. Dinner at MOMO's Cafe & Halal Restaurant.",rq:"Kuromon Ichiba Market",tip:"Park hours vary by day. Check the park calendar.",l:"https://www.usj.co.jp/web/en/us",lt:"USJ site"},
+  m:[{tm:"9:00",ic:"🏯",n:"Osaka Castle tower",s:"Last day before year-end closure",q:"Osaka Castle Main Tower",d:"The tower is closed 28 Dec–1 Jan, so today's the day. There's a lift inside."},
+     {tm:"10:30",ic:"🚶",n:"Moat walk",s:"Slow stroller loop",q:"Osaka Castle Park"}],
+  a:[{tm:"12:00",ic:"🧺",n:"Picnic in the park",s:"Onigiri and bento. Room to run",q:"Osaka Castle Park"},
+     {tm:"1:30",ic:"🏠",n:"Home for the nap",s:"Zohor and Asar at home",q:HOMEQ}],
+  ev:[{tm:"4:30",ic:"✨",n:"Midosuji Illumination",s:"Walk from Shinsaibashi to Namba",q:"Shinsaibashi Station",d:"The trees along Midosuji are lit every evening until 31 Dec. Start at Shinsaibashi and stroll south."},
+      {pr:["Maghrib"],n:"Namba City, B1F",q:"Namba City",d:NC},
+      {tm:"5:45",ic:"🥞",n:"Chibo, Dotonbori",s:"Muslim-friendly okonomiyaki, 7F",q:"Chibo Dotonbori"},
+      {tm:"7:00",ic:"🏠",n:"Head home",s:"Via the Glico sign",q:HOMEQ}],
+  r:"Rain: go to Grand Front Osaka in Umeda. Check that its kids' play centre is open.",rq:"Grand Front Osaka"},
+ {d:28,w:"Mon",t:"USJ, or food and shopping",e:"🎢",g:["#7c4dff","#ec4899"],k:"out",q:"Universal Studios Japan",hrs:"Decide by 20 Dec",l:"https://www.usj.co.jp/web/en/us",lt:"USJ site",
+  m:[{ic:"🍳",n:"Big breakfast first",s:"Halal options in the park are limited"},
+     {tm:"8:30",ic:"🎢",n:"Universal Studios Japan",s:"Straight to Universal Wonderland",q:"Universal Studios Japan",d:"Studio Passes need a visit date when you buy. Children 3 and under are free. Adults from ¥8,400, up to about ¥11,900 on peak dates. Find the Baby Center on the park map. Hours vary by day."}],
+  a:[{pr:["Zohor","Asar"],n:"Ask Guest Services",q:"Universal Studios Japan",d:"Ask Guest Services where you can pray."},
+     {tm:"4:00",ic:"👋",n:"Leave the park",s:"You'll miss the evening shows",q:"Universal City Station"}],
+  ev:[{pr:["Maghrib"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN},
+      {tm:"5:30",ic:"🥩",n:"Shinjuku-tei Umeda",s:"Halal wagyu and gyukatsu",q:"Shinjuku-tei Umeda halal"},
+      {tm:"7:00",ic:"🏠",n:"Head home",q:HOMEQ}],
+  r:"Plan B if cold, wet or too crowded: Kuromon Market at opening, the Doguyasuji kitchenware arcade, then Namba Parks and Takashimaya. Pray at Namba City and have dinner at MOMO's Cafe & Halal.",rq:"Kuromon Ichiba Market"},
  {d:29,w:"Tue",t:"Mochi, Dotonbori and Shinsaibashi",e:"🍡",g:["#ec6f8a","#f59e6b"],k:"in",q:"Mochi Pounding Experience Osaka Oh Mochi, 2-4-11 Dotonbori, Chuo Ward, Osaka",hrs:"Class at 11:30am",b:"Booked ✓",
-  m:["Arrive in Namba by 11:00 and keep your booking confirmation handy.","Oh Mochi is a 3–4 minute walk. The entrance is on the riverside, at basement level (B1F).","11:30 class, about an hour. Mochi is a choking risk, so keep it away from the baby and ask staff what your toddler can taste."],
-  a:["🕌 Zohor at the Namba City prayer room (B1F, opens 11:30am).","Lunch: MOMO's Cafe & Halal Restaurant, or Naritaya halal ramen near Dotonbori.","Stroll north via Ebisubashi-suji into the covered Shinsaibashi-suji arcade for shopping.","🕌 Asar back at Namba City, or ask Daimaru Shinsaibashi."],
-  ev:["Dotonbori at dusk, when the signs switch on.","🕌 Maghrib at Namba City.","Dinner: Namba-tei, halal wagyu burgers and steak in Soemoncho.","Head home by 7:15pm."],
-  r:"Shinsaibashi-suji is covered, so light rain is fine. Very cold: Daimaru Shinsaibashi.",rq:"Daimaru Shinsaibashi",tip:"Ask Daimaru Shinsaibashi about its nursing room."},
+  m:[{tm:"11:00",ic:"🚉",n:"Arrive in Namba",s:"Keep the booking confirmation handy",q:"Namba Station"},
+     {tm:"11:30",ic:"🍡",n:"Oh Mochi class",s:"About an hour. Booked ✓",q:"Mochi Pounding Experience Osaka Oh Mochi, 2-4-11 Dotonbori, Chuo Ward, Osaka",d:"A 3–4 minute walk from Namba. The entrance is on the riverside, at basement level (B1F). Mochi is a choking risk: keep it away from the baby and ask staff what your toddler can taste."}],
+  a:[{pr:["Zohor"],n:"Namba City, B1F",q:"Namba City",d:NC},
+     {tm:"1:15",ic:"🍔",n:"MOMO's Cafe & Halal",s:"Lunch, or Naritaya halal ramen",q:"MOMO's Cafe Halal Restaurant Namba"},
+     {tm:"2:30",ic:"🛍",n:"Shinsaibashi-suji",s:"Covered shopping arcade",q:"Shinsaibashi-suji",d:"Walk north via Ebisubashi-suji. It's covered, so light rain is fine."},
+     {pr:["Asar"],n:"Namba City, B1F",q:"Namba City",d:NC}],
+  ev:[{tm:"4:45",ic:"🌃",n:"Dotonbori",s:"The signs switch on at dusk",q:"Dotonbori"},
+      {pr:["Maghrib"],n:"Namba City, B1F",q:"Namba City",d:NC},
+      {tm:"6:00",ic:"🍔",n:"Namba-tei",s:"Halal wagyu burgers and steak",q:"Namba-tei halal wagyu Soemoncho Osaka"},
+      {tm:"7:15",ic:"🏠",n:"Head home",q:HOMEQ}],
+  r:"Shinsaibashi-suji is covered, so light rain is fine. Very cold: Daimaru Shinsaibashi.",rq:"Daimaru Shinsaibashi"},
  {d:30,w:"Wed",t:"Departure day",e:"✈️",g:["#64748b","#334155"],k:"in",q:HOME,hrs:"Adjust to your flight",
-  m:["Pack and check out.","Last souvenir and snack run near the Airbnb. Grab onigiri for the trip."],
-  a:["Leave early for Kansai Airport with two little ones.","🕌 Pray in the airport prayer rooms before your flight."],
-  ev:["Flight home. Safe travels ✈️"],
+  m:[{ic:"🧳",n:"Pack and check out"},
+     {ic:"🍙",n:"Last snack run",s:"Onigiri for the journey",q:"convenience store near Yata Higashisumiyoshi Osaka"}],
+  a:[{ic:"🚆",n:"To Kansai Airport",s:"Leave early with two little ones",q:"Kansai International Airport"},
+     {pr:["Zohor","Asar"],n:"Airport prayer rooms",q:"Kansai International Airport prayer room",d:"Several prayer rooms in the terminal. Ask at an information counter."}],
+  ev:[{ic:"✈️",n:"Flight home",s:"Safe travels"}],
   tip:"Many shops start year-end breaks around now."}
 ];
 var SLOTS = [["m","Morning"],["a","Afternoon"],["ev","Evening"]];
@@ -311,7 +373,7 @@ var ITEMS = ["Passports and visas","Travel insurance details","Warm layers, hats
 var S = {d:{}, checked:{}, custom:{}, hidden:{}}, editing = false, db = null, ref = null, fs = null, LOCK = "osaka-local-v3";
 try{ var L = JSON.parse(lsGet(LOCK, "{}")); if(L.checked) S.checked = L.checked; }catch(e){}
 function persist(){ lsSet(LOCK, JSON.stringify({checked:S.checked})); }
-function setStat(t, c){ var e = document.getElementById("stat"); e.textContent = t; e.style.color = c || "inherit"; }
+function setStat(t, c){ var e = document.getElementById("stat"), ok = t === "Live" || t === "Syncing…" || t === "Connecting…"; e.textContent = ok ? "●" : t; e.className = ok ? "" : "txt"; e.title = t; e.style.color = c || ""; }
 function put(u){
   if(db){ fs.updateDoc(ref, u).catch(function(){ setStat("Sync error", "#ff3b30"); }); }
   else { Object.keys(u).forEach(function(k){ if(k.indexOf("checked.") === 0) S.checked[k.slice(8)] = u[k]; }); persist(); }
@@ -377,58 +439,95 @@ function renderStrip(){
   });
 }
 
+function ptime(day, name){ var p = prayers(2026, 12, day).filter(function(x){ return x.n === name; })[0]; return p ? fmtS(p.t) : ""; }
+function toLine(st){
+  if(st.pr) return "🕌 " + st.pr.join(", ") + " | " + st.n + (st.q && st.q !== st.n ? " | | " + st.q : "");
+  return [st.tm || "", st.n, st.s || "", st.q && st.q !== st.n ? st.q : ""].join(" | ").replace(/( \| )+$/, "");
+}
+function fromLine(l, old){
+  var p = l.split("|").map(function(z){ return z.trim(); }), o = old || {};
+  if(p[0].indexOf("🕌") === 0){ return {pr:p[0].replace("🕌", "").split(",").map(function(z){ return z.trim(); }).filter(Boolean), n:p[1] || "Prayer", q:p[3] || o.q || p[1], d:o.d}; }
+  if(p.length === 1) return {n:p[0], ic:o.ic || "📍", q:o.q};
+  return {tm:p[0], n:p[1] || "", s:p[2] || "", q:p[3] || (o.n === p[1] ? o.q : p[1]), ic:o.ic || "📍", d:o.n === p[1] ? o.d : ""};
+}
 function editForm(x){
   var h = '<div class="card ed"><label>Title</label><input id="e_t" value="' + ev(x.t) + '"><label>Time or note</label><input id="e_h" value="' + ev(x.hrs) + '">';
-  SLOTS.forEach(function(s){ h += '<label>' + s[1] + ', one step per line</label><textarea id="e_' + s[0] + '" rows="5">' + esc((x[s[0]] || []).join("\n")) + '</textarea>'; });
+  h += '<p class="hint">One stop per line: <b>time | place | note</b>. Prayer stops start with 🕌, e.g. <b>🕌 Zohor, Asar | Namba City</b>.</p>';
+  SLOTS.forEach(function(s){ h += '<label>' + s[1] + '</label><textarea id="e_' + s[0] + '" rows="5">' + esc((x[s[0]] || []).map(toLine).join("\n")) + '</textarea>'; });
   h += '<label>Weather plan B</label><textarea id="e_r" rows="3">' + esc(x.r || "") + '</textarea><label>Good to know</label><textarea id="e_tip" rows="3">' + esc(x.tip || "") + '</textarea></div><button class="cta" id="save">Save changes</button><button class="cta g" id="rst">Reset day to original</button>';
   return h;
 }
+var STOPS = [];
+function stopHtml(st, day){
+  var i = STOPS.push(st) - 1, tap = !!st.q;
+  var tag = tap ? 'button class="stop' : 'div class="stop';
+  if(st.pr){
+    var times = st.pr.map(function(n){ return n + " " + ptime(day, n); }).join(" · ");
+    return '<' + tag + ' pr" data-i="' + i + '"><span class="ic">🕌</span><span class="tx"><b>' + esc(times) + '</b><small>' + esc(st.n) + '</small></span>' + (tap ? '<span class="chev">›</span>' : '') + '</' + tag.split(" ")[0] + '>';
+  }
+  var sub = [st.tm, st.s].filter(Boolean).join(" · ");
+  return '<' + tag + '" data-i="' + i + '"><span class="ic">' + (st.ic || "📍") + '</span><span class="tx"><b>' + esc(st.n) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (tap ? '<span class="chev">›</span>' : '') + '</' + tag.split(" ")[0] + '>';
+}
 
 function renderDay(){
-  var x = getDay(sel), w = wxFor(x.d);
+  var x = getDay(sel), w = wxFor(x.d); STOPS = [];
   var h = '<article class="hero" style="background:linear-gradient(145deg,' + x.g[0] + ',' + x.g[1] + ')"><div class="art">' + x.e + '</div>';
   h += '<div class="tags"><span class="tag">' + (x.k === "in" ? "Indoor" : "Outdoor") + '</span>' + (x.b ? '<span class="tag">' + esc(x.b) + '</span>' : '');
   if(w) h += '<span class="tag">' + wxIcon(w.c)[0] + ' ' + w.hi + '° / ' + w.lo + '°' + (w.p != null ? ' · ' + w.p + '% rain' : '') + '</span>';
   h += '</div><h2>' + esc(x.t) + '</h2><p>' + x.w + ' ' + x.d + ' Dec · ' + esc(x.hrs) + '</p></article>';
-  h += '<a class="cta" target="_blank" rel="noopener" href="' + dir(x.q) + '">Get directions</a>';
-  h += '<div class="links"><a target="_blank" rel="noopener" href="' + dir(x.q, HOME) + '">From Airbnb</a><a target="_blank" rel="noopener" href="' + srch(x.q) + '">Open map</a>';
-  if(x.l) h += '<a target="_blank" rel="noopener" href="' + x.l + '">' + esc(x.lt) + '</a>';
-  h += '</div>';
-  h += '<div class="ptimes">' + prayers(2026, 12, x.d).map(function(p){ return '<div>' + p.n + '<b>' + fmtS(p.t) + '</b></div>'; }).join("") + '</div>';
   if(editing){
     h += editForm(x);
   } else {
     var isToday = sel === td, cs = curSlot();
     SLOTS.forEach(function(s){
       var arr = x[s[0]] || []; if(!arr.length) return;
-      h += '<h3 class="cap">' + s[1] + (isToday && cs === s[0] ? ' <span class="now">NOW</span>' : '') + '</h3><div class="card"><ol class="tl">';
-      h += arr.map(function(t){ return '<li' + (t.indexOf("🕌") === 0 ? ' class="pr"' : '') + '><span>' + esc(t) + '</span></li>'; }).join("");
-      h += '</ol></div>';
+      h += '<h3 class="cap">' + s[1] + (isToday && cs === s[0] ? ' <span class="now">NOW</span>' : '') + '</h3><div class="grp">';
+      h += arr.map(function(st){ return stopHtml(st, x.d); }).join("") + '</div>';
     });
-    if(x.r){
-      h += '<details><summary>Weather plan B</summary><div class="in">' + esc(x.r);
-      if(x.rq) h += '<div class="chips2" style="margin-top:10px"><a target="_blank" rel="noopener" href="' + dir(x.rq) + '">Directions to backup</a></div>';
-      h += '</div></details>';
-    }
-    if(x.tip) h += '<details><summary>Good to know</summary><div class="in">' + esc(x.tip) + '</div></details>';
-    h += '<details><summary>Near here</summary><div class="in"><div class="chips2">';
-    [["Prayer room", "prayer room near " + x.q], ["Halal food", "halal restaurant near " + x.q], ["Nursing room", "nursing room near " + x.q], ["Restaurants", "family restaurant near " + x.q], ["Konbini", "convenience store near " + x.q], ["Restrooms", "family restroom near " + x.q]].forEach(function(p){
-      h += '<a target="_blank" rel="noopener" href="' + srch(p[1]) + '">' + p[0] + '</a>';
-    });
-    h += '</div></div></details>';
+    var more = [];
+    if(x.r) more.push('<details><summary>If the weather turns</summary><div class="in">' + esc(x.r) + (x.rq ? '<div class="chips2" style="margin-top:10px"><a target="_blank" rel="noopener" href="' + dir(x.rq) + '">Directions to backup</a></div>' : '') + '</div></details>');
+    if(x.tip) more.push('<details><summary>Good to know</summary><div class="in">' + esc(x.tip) + '</div></details>');
+    if(x.l) more.push('<a class="cta g" target="_blank" rel="noopener" href="' + x.l + '">' + esc(x.lt) + '</a>');
+    if(more.length) h += '<div style="margin-top:18px">' + more.join("") + '</div>';
   }
   dayEl.innerHTML = h;
+  dayEl.querySelectorAll("button.stop").forEach(function(b){ b.onclick = function(){ openSheet(STOPS[+b.getAttribute("data-i")], x); }; });
   if(editing){
     document.getElementById("save").onclick = function(){
-      var v = {t:val("e_t"), hrs:val("e_h"), m:lines("e_m"), a:lines("e_a"), ev:lines("e_ev"), r:val("e_r").trim(), tip:val("e_tip").trim()};
-      S.d[x.d] = v; put({["p" + x.d]: JSON.stringify(v)}); exitEdit();
+      var v = {t:val("e_t"), hrs:val("e_h"), r:val("e_r").trim(), tip:val("e_tip").trim()};
+      SLOTS.forEach(function(s){ var old = x[s[0]] || []; v[s[0]] = lines("e_" + s[0]).map(function(l, i){ return fromLine(l, old[i]); }); });
+      S.d[x.d] = v; put({["s" + x.d]: JSON.stringify(v)}); exitEdit();
     };
-    document.getElementById("rst").onclick = function(){
-      delete S.d[x.d]; put({["p" + x.d]: fs.deleteField()}); exitEdit();
-    };
+    document.getElementById("rst").onclick = function(){ delete S.d[x.d]; put({["s" + x.d]: fs.deleteField()}); exitEdit(); };
   }
 }
-function exitEdit(){ editing = false; document.getElementById("editBtn").textContent = "✏️ Edit"; renderDay(); renderCheck(); }
+
+/* ---------- Bottom sheet ---------- */
+var sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim"), sBody = document.getElementById("sheetBody");
+function openSheet(st, day){
+  var h = '<div class="sh-ic">' + (st.pr ? "🕌" : (st.ic || "📍")) + '</div>';
+  if(st.pr){
+    h += '<h3>' + esc(st.pr.map(function(n){ return n + " " + ptime(day.d, n); }).join(" · ")) + '</h3><p class="sh-sub">' + esc(st.n) + '</p>';
+  } else {
+    h += '<h3>' + esc(st.n) + '</h3><p class="sh-sub">' + [st.tm, st.s].filter(Boolean).map(esc).join(" · ") + '</p>';
+  }
+  if(st.d) h += '<p class="sh-d">' + esc(st.d) + '</p>';
+  h += '<a class="cta" target="_blank" rel="noopener" href="' + dir(st.q) + '">' + (st.q === HOME ? "Directions home" : "Directions") + '</a>';
+  if(st.q !== HOME) h += '<a class="sh-link" target="_blank" rel="noopener" href="' + srch(st.q) + '">Open in Maps</a>';
+  sBody.innerHTML = h; sheet.scrollTop = 0;
+  scrim.classList.add("on"); sheet.classList.add("on"); document.body.style.overflow = "hidden";
+}
+function closeSheet(){ scrim.classList.remove("on"); sheet.classList.remove("on"); document.body.style.overflow = ""; sheet.style.transform = ""; }
+scrim.onclick = closeSheet;
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
+(function(){
+  var y0 = null, dy = 0;
+  sheet.addEventListener("touchstart", function(e){ if(sheet.scrollTop <= 0){ y0 = e.touches[0].clientY; dy = 0; sheet.style.transition = "none"; } }, {passive:true});
+  sheet.addEventListener("touchmove", function(e){ if(y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = "translateY(" + dy + "px)"; }, {passive:true});
+  sheet.addEventListener("touchend", function(){ if(y0 === null) return; sheet.style.transition = ""; if(dy > 90) closeSheet(); else sheet.style.transform = ""; y0 = null; });
+})();
+
+function exitEdit(){ editing = false; document.getElementById("editBtn").textContent = "✏️"; renderDay(); renderCheck(); }
 
 /* ---------- Packing ---------- */
 function delItem(id){
@@ -469,8 +568,8 @@ function onSnap(s){
   var d = s.exists() ? s.data() : {}, m = s.metadata;
   if(!s.exists() && !m.fromCache){ fs.setDoc(ref, {created: Date.now()}, {merge:true}); }
   S.checked = d.checked || {}; S.custom = d.custom || {}; S.hidden = d.hidden || {}; S.d = {};
-  DAYS.forEach(function(x){ var v = d["p" + x.d]; if(v){ try{ S.d[x.d] = JSON.parse(v); }catch(e){} } });
-  if(!navigator.onLine || m.fromCache) setStat("Offline. Will sync");
+  DAYS.forEach(function(x){ var v = d["s" + x.d]; if(v){ try{ S.d[x.d] = JSON.parse(v); }catch(e){} } });
+  if(!navigator.onLine || m.fromCache) setStat("Offline");
   else if(m.hasPendingWrites) setStat("Syncing…");
   else setStat("Live", "#34c759");
   if(!editing) renderDay();
@@ -485,11 +584,11 @@ async function initSync(){
     db = fs.initializeFirestore(app, {localCache: fs.persistentLocalCache({tabManager: fs.persistentMultipleTabManager()})});
     ref = fs.doc(db, "trips", TRIP);
     fs.onSnapshot(ref, {includeMetadataChanges:true}, onSnap, function(){ setStat("Can’t sync. Check rules", "#ff3b30"); });
-  }catch(e){ db = null; setStat("Offline mode"); }
+  }catch(e){ db = null; setStat("Offline"); }
 }
 document.getElementById("editBtn").onclick = function(){
   if(!db){ setStat("Needs a connection", "#ff3b30"); return; }
-  editing = !editing; this.textContent = editing ? "✓ Done" : "✏️ Edit"; renderDay(); renderCheck();
+  editing = !editing; this.textContent = editing ? "✓" : "✏️"; renderDay(); renderCheck();
 };
 
 /* ---------- Nearby, Eats, Prayer places ---------- */
@@ -528,7 +627,7 @@ document.querySelectorAll("nav button").forEach(function(b){
   };
 });
 var root = document.documentElement, tb = document.getElementById("theme");
-function setTheme(t){ root.setAttribute("data-theme", t); tb.textContent = t === "dark" ? "☀️ Light" : "🌙 Dark"; lsSet("osaka-theme", t); }
+function setTheme(t){ root.setAttribute("data-theme", t); tb.textContent = t === "dark" ? "☀️" : "🌙"; lsSet("osaka-theme", t); }
 setTheme(lsGet("osaka-theme", "light"));
 tb.onclick = function(){ setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); };
 
@@ -581,7 +680,7 @@ function nextPrayer(){
 function leftTxt(m){ if(m < 60) return m + " min"; var h = Math.floor(m / 60), r = m % 60; return h + "h" + (r ? " " + r + "m" : ""); }
 function renderPrayer(){
   var n = nextPrayer();
-  prayBtn.textContent = "🕌 " + n.p.n + " " + fmt(n.p.t) + " · in " + leftTxt(n.left);
+  prayBtn.textContent = "🕌 " + n.p.n + " in " + leftTxt(n.left);
   if(pcard.hidden) return;
   var on = lsGet("osaka-push", "") === "1" && "Notification" in window && Notification.permission === "granted";
   var h = '<div class="note" style="margin:10px 0 0">' + (inTrip(osaka()) ? 'Today in Osaka' : 'Osaka, 23 Dec (first day)') + '</div>' + n.list.map(function(p){ var nx = !n.tmr && p.n === n.p.n; return '<div class="row' + (nx ? ' nx' : '') + '"><b>' + p.n + '</b><span>' + fmt(p.t) + (nx ? ' · next' : '') + '</span></div>'; }).join("");
@@ -620,12 +719,12 @@ function checkAlerts(){
 var lastMin = -1, lastSlot = "";
 function tick(force){
   var o = osaka(), k = zoned(8);
-  var clk = "🕘 Osaka " + fmt(o.h * 60 + o.mi) + " · KL " + fmt(k.h * 60 + k.mi);
+  var clk = fmt(o.h * 60 + o.mi) + " in Osaka";
   document.getElementById("clock").textContent = clk;
   document.getElementById("wclock").textContent = "Osaka " + fmt(o.h * 60 + o.mi) + " · KL " + fmt(k.h * 60 + k.mi);
   if(o.mi === lastMin && !force) return;
   lastMin = o.mi;
-  var g = greeting(); document.getElementById("greet").textContent = g.t; document.getElementById("greetSub").textContent = g.s;
+  var g = greeting(); document.getElementById("greet").textContent = g.t; 
   renderPrayer(); checkAlerts();
   var t = findToday(), s = curSlot();
   if(t !== td || s !== lastSlot){ var follow = sel === td; td = t; lastSlot = s; if(follow && td >= 0) sel = td; renderStrip(); if(!editing) renderDay(); }
