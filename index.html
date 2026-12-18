@@ -232,6 +232,10 @@ button.stop:active{background:var(--soft)}
 .lg-l .av{flex:none;margin-top:1px}
 .row.lg small{flex:none;font-size:13px;color:var(--mut);margin-top:2px}
 .row.lg small.lg-e{color:var(--acc);font-weight:600}
+/* Packing list swipe-to-delete */
+.packing-item{touch-action:pan-y;transition:background .15s}
+.packing-item:active{background:var(--soft)}
+#packingSection[hidden]{display:none}
 /* Rayyan mode */
 body.kidmode{overflow:hidden}
 body.kidmode .fab,body.kidmode nav{display:none}
@@ -461,8 +465,10 @@ body.kidmode .fab,body.kidmode nav{display:none}
 <h3 class="cap">Emergency</h3>
 <div class="two"><a class="cta red" href="tel:119">Call 119</a><a class="cta g" href="tel:110">Call 110</a></div>
 <p class="sub" style="margin-top:8px">119 for ambulance and fire. 110 for police.</p>
+<div id="packingSection">
 <h3 class="cap">Packing</h3>
 <div class="grp" id="check"></div>
+</div>
 <h3 class="cap">Year-end</h3>
 <div class="grp">
 <div class="row txt">Kids Plaza Osaka is closed 28 Dec–2 Jan.</div>
@@ -877,21 +883,35 @@ document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSh
 
 function exitEdit(){ editing = false; document.getElementById("editBtn").textContent = "✏️"; renderDay(); renderCheck(); }
 
-/* ---------- Packing ---------- */
+/* ---------- Packing: private to Umar and Neveen ---------- */
+function canUsePacking(){ return ME === "Umar" || ME === "Neveen"; }
 function delItem(id){
+  if(!canUsePacking()) return;
   if(!db){ setStat("Needs a connection", "#ff3b30"); return; }
-  logEv("e", "removed " + (id.charAt(0) === "c" ? ITEMS[+id.slice(1)] : S.custom[id]) + " from the packing list");
-  if(id.charAt(0) === "c"){ S.hidden[id] = true; put({["hidden." + id]: true}); }
-  else { delete S.custom[id]; put({["custom." + id]: fs.deleteField()}); }
-  renderCheck();
+  var name = id.charAt(0) === "c" ? ITEMS[+id.slice(1)] : S.custom[id];
+  var update = id.charAt(0) === "c" ? ["hidden." + id, true] : ["custom." + id, fs.deleteField()];
+  fs.updateDoc(ref, update[0], update[1]).then(function(){
+    if(id.charAt(0) === "c") S.hidden[id] = true; else delete S.custom[id];
+    logEv("e", "removed " + name + " from the packing list");
+    renderCheck();
+  }).catch(function(){ setStat("Couldn’t remove item", "#ff3b30"); });
 }
 function renderCheck(){
-  var c = document.getElementById("check"); c.innerHTML = "";
+  var section = document.getElementById("packingSection"), c = document.getElementById("check");
+  var allowed = canUsePacking(); section.hidden = !allowed; c.innerHTML = "";
+  if(!allowed) return;
   var list = [];
   ITEMS.forEach(function(t, i){ var id = "c" + i; if(!S.hidden[id]) list.push([id, t]); });
   Object.keys(S.custom).forEach(function(id){ list.push([id, S.custom[id]]); });
   list.forEach(function(p){
-    var l = document.createElement("label"); l.className = "row";
+    var l = document.createElement("label"); l.className = "row packing-item"; l.dataset.itemId = p[0];
+    var sx = null, sy = null;
+    l.addEventListener("touchstart", function(e){ if(e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, {passive:true});
+    l.addEventListener("touchend", function(e){
+      if(sx === null || !canUsePacking()) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = sy = null;
+      if(dx < -65 && Math.abs(dx) > Math.abs(dy) * 1.25){ e.preventDefault(); delItem(p[0]); }
+    }, {passive:false});
     var i = document.createElement("input"); i.type = "checkbox"; i.className = "c"; i.checked = !!S.checked[p[0]];
     i.onchange = function(){ S.checked[p[0]] = i.checked; persist(); put({["checked." + p[0]]: i.checked}); logEv("e", (i.checked ? "ticked " : "unticked ") + p[1] + " on the packing list"); };
     var s = document.createElement("span"); s.textContent = p[1];
@@ -900,16 +920,20 @@ function renderCheck(){
     c.appendChild(l);
   });
   var a = document.createElement("div"); a.className = "row";
-  a.innerHTML = '<input id="newItem" placeholder="Add an item" style="flex:1;border:0;background:none;color:var(--ink);font-size:16px;font-family:inherit;outline:none"><button class="x" id="addBtn" style="color:var(--acc)">Add</button>';
+  a.innerHTML = '<input id="newItem" type="text" placeholder="Add an item" autocomplete="off" style="flex:1;min-width:0;border:0;background:none;color:var(--ink);font-size:16px;font-family:inherit;outline:none"><button type="button" class="x" id="addBtn" style="color:var(--acc)">Add</button>';
   c.appendChild(a);
-  function add(){
-    var inp = document.getElementById("newItem"), t = inp.value.trim();
-    if(!t) return;
+  async function add(){
+    var inp = document.getElementById("newItem"), btn = document.getElementById("addBtn"), t = inp.value.trim();
+    if(!t || !canUsePacking() || btn.disabled) return;
     if(!db){ setStat("Needs a connection", "#ff3b30"); return; }
-    var id = "u" + Date.now().toString(36); S.custom[id] = t; put({["custom." + id]: t}); logEv("e", "added " + t + " to the packing list"); renderCheck();
+    var id = "u" + Date.now().toString(36); btn.disabled = true;
+    try{
+      await fs.updateDoc(ref, "custom." + id, t);
+      S.custom[id] = t; logEv("e", "added " + t + " to the packing list"); renderCheck();
+    }catch(err){ btn.disabled = false; setStat("Couldn’t add item", "#ff3b30"); }
   }
-  document.getElementById("addBtn").onclick = add;
-  document.getElementById("newItem").onkeydown = function(e){ if(e.key === "Enter") add(); };
+  document.getElementById("addBtn").addEventListener("click", add);
+  document.getElementById("newItem").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); add(); } });
 }
 
 /* ---------- Sync ---------- */
@@ -1261,7 +1285,7 @@ function enter(name){
   if(name !== ADMIN) lsSet("osaka-admin", "");
   ME = name; lsSet("osaka-me", name); if(name === KID) showKid(); else hideKid(); wel.classList.add("out");
   setTimeout(function(){ wel.hidden = true; }, 400);
-  tick(true); window.scrollTo(0, 0); startLogWatch(); logEv("v", "opened the app");
+  tick(true); renderCheck(); window.scrollTo(0, 0); startLogWatch(); logEv("v", "opened the app");
 }
 function showWelcome(){
   whoSel.value = "";
@@ -1495,7 +1519,7 @@ document.getElementById("fab").onclick = openConv; loadRate();
 addEventListener("online", function(){ loadRate(true); });
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) loadRate(); });
 /* New-version check */
-var APP_VERSION = "2026-12-19.1";
+var APP_VERSION = "2026-12-19.2";
 function checkUpdate(){
   if(!navigator.onLine || location.protocol === "file:") return;
   fetch("./index.html?check=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
