@@ -180,6 +180,22 @@ button.stop:active{background:var(--soft)}
 .dnote{color:var(--mut);font-size:15px;margin:14px 6px 0;line-height:1.4}
 .avs-in{display:inline-flex;gap:3px;margin-left:8px;vertical-align:2px}
 .avs-in .av{width:18px;height:18px;font-size:10px}
+.stop.add .ic{background:none;color:var(--acc);font-size:22px}
+.stop.add b{color:var(--acc);font-weight:500}
+.star{display:inline-block;background:var(--acc);color:#fff;font-size:11px;font-weight:600;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.edmore{margin-top:18px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin-top:14px;gap:2px}
+.seg button{flex:1;border:0;background:none;color:var(--ink);font:500 14px -apple-system,system-ui,sans-serif;padding:8px 4px;border-radius:10px;cursor:pointer;min-height:36px}
+.seg button.on{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12);font-weight:600}
+.seg.multi button.on{background:var(--grn);color:#fff;box-shadow:none}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.icons button{height:44px;border:2px solid transparent;border-radius:12px;background:var(--card);font-size:22px;cursor:pointer}
+.icons button.on{border-color:var(--acc)}
+#sheet .ed label{display:block;font-size:13px;color:var(--mut);margin:16px 0 6px}
+#sheet .ed input[type=text],#sheet .ed input:not([type]),#sheet .ed input[type=time]{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit;background:var(--card);color:var(--ink)}
+#sheet label.chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;margin-top:18px}
+#sheet label.chk input{width:20px;height:20px}
+.sh-link.del{color:#ff3b30}
 /* Welcome */
 #welcome{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .35s}
 #welcome.out{opacity:0;pointer-events:none}
@@ -239,6 +255,7 @@ button.stop:active{background:var(--soft)}
   </div>
 </div>
 
+<datalist id="placeList"></datalist><datalist id="prayPlaceList"></datalist>
 <div id="scrim"></div>
 <div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
 
@@ -508,22 +525,130 @@ function renderStrip(){
 }
 
 function ptime(day, name){ var p = prayers(2026, 12, day).filter(function(x){ return x.n === name; })[0]; return p ? fmtS(p.t) : ""; }
-function toLine(st){
-  if(st.pr) return "🕌 " + st.pr.join(", ") + " | " + st.n + (st.q && st.q !== st.n ? " | | " + st.q : "");
-  return [st.tm || "", st.n, st.s || "", st.q && st.q !== st.n ? st.q : ""].join(" | ").replace(/( \| )+$/, "");
+/* ---------- Stop editor ---------- */
+var ICONS = ["📍","🦒","🐠","🏯","🧸","🎢","🌳","⛩","🏛","🛍","🐟","🍽","🍜","🍛","🥩","🍙","☕️","🥞","🐙","🍡","✨","🌇","🗼","🎡","🌃","🚉","✈️","🏠","😴"];
+var GUESS = [[/zoo/i,"🦒"],[/aquarium|kaiyukan/i,"🐠"],[/castle/i,"🏯"],[/kids plaza|playground|play cent/i,"🧸"],[/universal|usj|theme park|legoland/i,"🎢"],[/shrine|temple|jinja/i,"⛩"],[/museum|gallery/i,"🏛"],[/ferris|wheel/i,"🎡"],[/illumination|light/i,"✨"],[/observ|sky|harukas 300|deck|view/i,"🌇"],[/tower|tsutenkaku/i,"🗼"],[/market|kuromon/i,"🐟"],[/ramen|noodle|udon|soba/i,"🍜"],[/curry|indian|mughal|aarti|biryani/i,"🍛"],[/wagyu|yakiniku|steak|burger|gyukatsu/i,"🥩"],[/onigiri|konbini|convenience/i,"🍙"],[/caf[eé]|coffee/i,"☕️"],[/okonomiyaki/i,"🥞"],[/takoyaki/i,"🐙"],[/mochi/i,"🍡"],[/park|garden|picnic|moat/i,"🌳"],[/shop|arcade|mall|store|outlet|quijote|daimaru|takashimaya|suji/i,"🛍"],[/dotonbori|shinsekai/i,"🌃"],[/airport|kix|flight/i,"✈️"],[/station|train/i,"🚉"],[/home|airbnb/i,"🏠"],[/nap|rest|sleep/i,"😴"],[/halal|restaurant|lunch|dinner|breakfast|food|eat/i,"🍽"]];
+var GRADS = {"🦒":["#2e9d63","#6cb43a"],"🐠":["#0ea5c6","#2563eb"],"🏯":["#e0605a","#f0a04b"],"🧸":["#4f8cff","#7a5cff"],"🎢":["#7c4dff","#ec4899"],"🍡":["#ec6f8a","#f59e6b"],"🌳":["#3f9d5a","#9bc53d"],"⛩":["#d94b3d","#f29e4c"],"🏛":["#8b5cf6","#6366f1"],"🛍":["#f472b6","#fb923c"],"🐟":["#0891b2","#22c55e"],"✨":["#4338ca","#a855f7"],"🌇":["#f97316","#db2777"],"🗼":["#ef4444","#f59e0b"],"🎡":["#06b6d4","#8b5cf6"],"🌃":["#7c3aed","#db2777"]};
+var OUTDOOR = ["🦒","🏯","🌳","⛩","🎡","🌇","🗼","✨","🌃"];
+function guessIcon(n){ for(var i = 0; i < GUESS.length; i++){ if(GUESS[i][0].test(n || "")) return GUESS[i][1]; } return "📍"; }
+var LIB = null;
+function placeLib(){
+  if(LIB) return LIB; LIB = {};
+  function add(n, q, ic, d, s){ if(n && !LIB[n]) LIB[n] = {q:q || n, ic:ic || guessIcon(n), d:d || "", s:s || ""}; }
+  DAYS.forEach(function(x){ [x, x.alt || {}].forEach(function(y){ SLOTS.forEach(function(sl){ (y[sl[0]] || []).forEach(function(st){ if(!st.pr && st.q && st.q !== HOME) add(st.n, st.q, st.ic, st.d, st.s); }); }); }); });
+  if(typeof EATS !== "undefined") EATS.forEach(function(g){ g.i.forEach(function(p){ add(p[0], p[1], null, "", p[2]); }); });
+  return LIB;
 }
-function fromLine(l, old){
-  var p = l.split("|").map(function(z){ return z.trim(); }), o = old || {};
-  if(p[0].indexOf("🕌") === 0){ return {pr:p[0].replace("🕌", "").split(",").map(function(z){ return z.trim(); }).filter(Boolean), n:p[1] || "Prayer", q:p[3] || o.q || p[1], d:o.d}; }
-  if(p.length === 1) return {n:p[0], ic:o.ic || "📍", q:o.q};
-  return {tm:p[0], n:p[1] || "", s:p[2] || "", q:p[3] || (o.n === p[1] ? o.q : p[1]), ic:o.ic || "📍", d:o.n === p[1] ? o.d : "", who:o.who, w:o.w};
+function prayPlaces(){ var o = [["At the Airbnb", null]]; if(typeof PRAY !== "undefined") PRAY.forEach(function(p){ o.push([p[0], p[1]]); }); return o; }
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function tmMin(tm){ if(!tm || !/^\d{1,2}:\d{2}$/.test(tm)) return null; var a = tm.split(":"), h = +a[0]; if(h < 8 && tm.charAt(0) !== "0") h += 12; return h * 60 + +a[1]; }
+function tmToVal(tm){ var m = tmMin(tm); return m === null ? "" : pad2(Math.floor(m / 60)) + ":" + pad2(m % 60); }
+function valToTm(v){ if(!v) return ""; var a = v.split(":"), h = +a[0]; return (h >= 8 && h <= 19) ? (h > 12 ? h - 12 : h) + ":" + a[1] : pad2(h) + ":" + a[1]; }
+function allStops(x){ var o = []; SLOTS.forEach(function(s){ o = o.concat(x[s[0]] || []); }); return o; }
+function highlight(x){
+  var st = allStops(x), h = st.filter(function(s){ return s.hl && !s.pr; })[0];
+  return h || st.filter(function(s){ return !s.pr && s.q && s.q !== HOME && !s.who && ["✈️","🛬","🚉"].indexOf(s.ic) < 0; })[0] || null;
 }
-function editForm(x){
-  var h = '<div class="card ed"><label>Title</label><input id="e_t" value="' + ev(x.t) + '"><label>Time or note</label><input id="e_h" value="' + ev(x.hrs) + '"><label>If we get separated, meet at</label><input id="e_mt" value="' + ev(x.mt) + '">';
-  h += '<p class="hint">One stop per line: <b>time | place | note</b>. Prayer stops start with 🕌, e.g. <b>🕌 Zohor, Asar | Namba City</b>.</p>';
-  SLOTS.forEach(function(s){ h += '<label>' + s[1] + '</label><textarea id="e_' + s[0] + '" rows="5">' + esc((x[s[0]] || []).map(toLine).join("\n")) + '</textarea>'; });
-  h += '<label>Weather plan B</label><textarea id="e_r" rows="3">' + esc(x.r || "") + '</textarea><label>Good to know</label><textarea id="e_tip" rows="3">' + esc(x.tip || "") + '</textarea></div><button class="cta" id="save">Save changes</button><button class="cta g" id="rst">Reset day to original</button>';
+function baseDay(i){ var b = DAYS[i]; if(b.alt && b.vote && winner(b.vote) === b.vote.opts[1][0]) b = Object.assign({}, b, b.alt); return b; }
+function sortSlot(arr, day){
+  var last = -1;
+  return arr.map(function(st, i){ var m = st.pr ? stopMin(st, day) : tmMin(st.tm); if(m !== null) last = m; return {st:st, k:m !== null ? m : last + 0.001 * (i + 1), i:i}; })
+    .sort(function(a, b){ return a.k - b.k || a.i - b.i; }).map(function(o){ return o.st; });
+}
+var DR = null;
+function draftOf(x){ var o = {}; ["t","hrs","mt","r","tip","e","g","k","tEd"].forEach(function(k){ if(x[k] !== undefined) o[k] = x[k]; }); SLOTS.forEach(function(s){ o[s[0]] = JSON.parse(JSON.stringify(x[s[0]] || [])); }); return o; }
+function saveDraft(){
+  var base = baseDay(sel), nh = highlight(DR), oh = highlight(base), d = DAYS[sel].d;
+  if(nh && (!oh || nh.n !== oh.n)){
+    DR.e = nh.ic || "📍"; DR.g = GRADS[nh.ic] || base.g; DR.k = OUTDOOR.indexOf(nh.ic) >= 0 ? "out" : "in";
+    if(!DR.tEd) DR.t = nh.n;
+    DR.hrs = nh.tm ? "From " + nh.tm : "";
+  } else { DR.e = base.e; DR.g = base.g; DR.k = base.k; if(!DR.tEd) DR.t = base.t; DR.hrs = base.hrs; }
+  S.d[d] = DR; put({["s" + d]: JSON.stringify(DR)}); renderDay();
+}
+function editHtml(x){
+  DR = draftOf(x); var h = '<div class="card ed"><label>Day title</label><input id="e_t" value="' + ev(x.t) + '" placeholder="Follows the main stop"><label>If we get separated, meet at</label><input id="e_mt" value="' + ev(x.mt) + '"></div>';
+  SLOTS.forEach(function(s){
+    h += '<h3 class="cap">' + s[1] + '</h3><div class="grp">';
+    (DR[s[0]] || []).forEach(function(st, i){
+      var hl = highlight(DR) === st;
+      if(st.pr) h += '<button class="stop pr" data-es="' + s[0] + ':' + i + '"><span class="ic">🕌</span><span class="tx"><b>' + esc(st.pr.join(", ")) + '</b><small>' + esc(st.n) + '</small></span><span class="chev">›</span></button>';
+      else h += '<button class="stop" data-es="' + s[0] + ':' + i + '"><span class="ic">' + (st.ic || "📍") + '</span><span class="tx"><b>' + esc(st.n) + (hl ? ' <span class="star">Main</span>' : '') + '</b>' + (st.tm || st.s ? '<small>' + esc([st.tm, st.s].filter(Boolean).join(" · ")) + '</small>' : '') + '</span><span class="chev">›</span></button>';
+    });
+    h += '<button class="stop add" data-add="' + s[0] + '"><span class="ic">＋</span><span class="tx"><b>Add a stop</b></span></button></div>';
+  });
+  h += '<details class="edmore"><summary>Weather backup and notes</summary><div class="in ed"><label>If the weather turns</label><textarea id="e_r" rows="3">' + esc(x.r || "") + '</textarea><label>Good to know</label><textarea id="e_tip" rows="3">' + esc(x.tip || "") + '</textarea></div></details>';
+  h += '<button class="cta" id="done">Done</button><button class="cta g" id="rst">Reset day to original</button>';
   return h;
+}
+function bindEdit(){
+  dayEl.querySelectorAll("[data-es]").forEach(function(b){ var p = b.getAttribute("data-es").split(":"); b.onclick = function(){ openStopEditor(p[0], +p[1]); }; });
+  dayEl.querySelectorAll("[data-add]").forEach(function(b){ b.onclick = function(){ openStopEditor(b.getAttribute("data-add"), -1); }; });
+  document.getElementById("e_t").onchange = function(){ var v = this.value.trim(); DR.tEd = !!v; if(v) DR.t = v; saveDraft(); };
+  document.getElementById("e_mt").onchange = function(){ DR.mt = this.value.trim(); saveDraft(); };
+  document.getElementById("e_r").onchange = function(){ DR.r = this.value.trim(); saveDraft(); };
+  document.getElementById("e_tip").onchange = function(){ DR.tip = this.value.trim(); saveDraft(); };
+  document.getElementById("done").onclick = exitEdit;
+  document.getElementById("rst").onclick = function(){ delete S.d[DAYS[sel].d]; put({["s" + DAYS[sel].d]: fs.deleteField()}); renderDay(); };
+}
+function openStopEditor(slot, idx){
+  var lib = placeLib(), old = idx >= 0 ? DR[slot][idx] : {}, st = JSON.parse(JSON.stringify(old));
+  var kind = st.pr ? "pr" : "pl", toSlot = slot, ic = st.ic || "📍", auto = !st.ic || st.ic === guessIcon(st.n) || (lib[st.n] && lib[st.n].ic === st.ic), prs = (st.pr || []).slice(), delArm = false;
+  function draw(){
+    var h = '<div class="sh-ic" id="f_icon">' + (kind === "pr" ? "🕌" : ic) + '</div><h3>' + (idx >= 0 ? "Edit stop" : "New stop") + '</h3>';
+    h += '<div class="seg" id="f_kind"><button data-v="pl"' + (kind === "pl" ? ' class="on"' : '') + '>Place</button><button data-v="pr"' + (kind === "pr" ? ' class="on"' : '') + '>Prayer</button></div>';
+    h += '<div class="seg" id="f_slot">' + SLOTS.map(function(s){ return '<button data-v="' + s[0] + '"' + (toSlot === s[0] ? ' class="on"' : '') + '>' + s[1] + '</button>'; }).join("") + '</div><div class="ed">';
+    if(kind === "pl"){
+      h += '<label>Place</label><input id="f_n" list="placeList" autocomplete="off" value="' + ev(st.n) + '" placeholder="Start typing, e.g. Kaiyukan">';
+      h += '<label>Time</label><input id="f_tm" type="time" value="' + tmToVal(st.tm) + '">';
+      h += '<label>Note</label><input id="f_s" value="' + ev(st.s) + '" placeholder="Optional">';
+      h += '<label>Icon</label><div class="icons">' + ICONS.map(function(e){ return '<button data-ic="' + e + '"' + (e === ic ? ' class="on"' : '') + '>' + e + '</button>'; }).join("") + '</div>';
+      h += '<label class="chk"><input type="checkbox" id="f_hl"' + (st.hl ? ' checked' : '') + '> Make this the day\'s main picture</label>';
+    } else {
+      h += '<label>Prayers</label><div class="seg multi" id="f_prs">' + PNAMES.map(function(n){ return '<button data-v="' + n + '"' + (prs.indexOf(n) >= 0 ? ' class="on"' : '') + '>' + n + '</button>'; }).join("") + '</div>';
+      h += '<label>Where</label><input id="f_pn" list="prayPlaceList" autocomplete="off" value="' + ev(st.n || "") + '" placeholder="e.g. Namba City, B1F">';
+    }
+    h += '</div><button class="cta" id="f_save">Save</button>';
+    if(idx >= 0) h += '<a class="sh-link del" href="#" id="f_del">Delete stop</a>';
+    sBody.innerHTML = h;
+    sBody.querySelectorAll("#f_kind button").forEach(function(b){ b.onclick = function(){ keep(); kind = b.getAttribute("data-v"); draw(); }; });
+    sBody.querySelectorAll("#f_slot button").forEach(function(b){ b.onclick = function(){ keep(); toSlot = b.getAttribute("data-v"); draw(); }; });
+    sBody.querySelectorAll("#f_prs button").forEach(function(b){ b.onclick = function(){ var n = b.getAttribute("data-v"), i = prs.indexOf(n); if(i >= 0) prs.splice(i, 1); else prs.push(n); b.classList.toggle("on"); }; });
+    sBody.querySelectorAll("[data-ic]").forEach(function(b){ b.onclick = function(){ ic = b.getAttribute("data-ic"); auto = false; setIcon(); }; });
+    var fn = document.getElementById("f_n");
+    if(fn) fn.oninput = function(){ if(!auto) return; var L = lib[fn.value.trim()]; ic = L ? L.ic : guessIcon(fn.value); setIcon(); var fs2 = document.getElementById("f_s"); if(L && (!fs2.value || fs2.value === (old.s || ""))) fs2.value = L.s; };
+    document.getElementById("f_save").onclick = save;
+    var del = document.getElementById("f_del");
+    if(del) del.onclick = function(e){ e.preventDefault(); if(!delArm){ delArm = true; del.textContent = "Tap again to delete"; return; } DR[slot].splice(idx, 1); closeSheet(); saveDraft(); };
+  }
+  function setIcon(){ document.getElementById("f_icon").textContent = ic; sBody.querySelectorAll("[data-ic]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-ic") === ic); }); }
+  function keep(){ var g = function(id){ var e = document.getElementById(id); return e ? e.value : null; }; if(g("f_n") !== null){ st.n = g("f_n"); st.tm = valToTm(g("f_tm")); st.s = g("f_s"); st.hl = document.getElementById("f_hl").checked; } if(g("f_pn") !== null) st.n = g("f_pn"); }
+  function save(){
+    keep(); var n = (st.n || "").trim(), out;
+    if(kind === "pl"){
+      if(!n){ document.getElementById("f_n").focus(); return; }
+      var L = lib[n], same = old.n === n && !old.pr;
+      out = {n:n, tm:st.tm, s:(st.s || "").trim(), ic:ic, q:L ? L.q : (same ? old.q : n + ", Osaka"), d:L ? L.d : (same ? old.d : "")};
+      if(same){ if(old.who) out.who = old.who; if(old.w) out.w = old.w; }
+      if(st.hl){ out.hl = true; SLOTS.forEach(function(s){ (DR[s[0]] || []).forEach(function(o){ delete o.hl; }); }); }
+    } else {
+      if(!prs.length) return;
+      var P = prayPlaces().filter(function(p){ return p[0] === n; })[0];
+      out = {pr:PNAMES.filter(function(x){ return prs.indexOf(x) >= 0; }), n:n || "Prayer"};
+      if(P){ if(P[1]) out.q = P[1]; } else if(n){ out.q = n + ", Osaka"; }
+      if(old.pr && old.n === n && old.d) out.d = old.d;
+    }
+    if(idx >= 0) DR[slot].splice(idx, 1);
+    if(idx >= 0 && toSlot === slot) DR[slot].splice(idx, 0, out); else (DR[toSlot] = DR[toSlot] || []).push(out);
+    DR[toSlot] = sortSlot(DR[toSlot], DAYS[sel].d);
+    closeSheet(); saveDraft();
+  }
+  draw(); sheet.scrollTop = 0; scrim.classList.add("on"); sheet.classList.add("on"); document.body.style.overflow = "hidden";
+}
+function fillLists(){
+  var pl = document.getElementById("placeList"), pp = document.getElementById("prayPlaceList");
+  pl.innerHTML = Object.keys(placeLib()).sort().map(function(n){ return '<option value="' + ev(n) + '">'; }).join("");
+  pp.innerHTML = prayPlaces().map(function(p){ return '<option value="' + ev(p[0]) + '">'; }).join("");
 }
 var STOPS = [];
 function stopHtml(st, day){
@@ -545,7 +670,7 @@ function renderDay(){
   if(w) h += '<span class="tag">' + wxIcon(w.c)[0] + ' ' + w.hi + '° / ' + w.lo + '°' + (w.p != null ? ' · ' + w.p + '% rain' : '') + '</span>';
   h += '</div><h2>' + esc(x.t) + '</h2><p>' + x.w + ' ' + x.d + ' Dec · ' + esc(x.hrs) + '</p></article>';
   if(editing){
-    h += editForm(x);
+    h += editHtml(x);
   } else {
     var isToday = sel === td, cs = curSlot();
     var r0 = STAY[ME], nt = x.nt || "";
@@ -567,14 +692,7 @@ function renderDay(){
   dayEl.innerHTML = h;
   dayEl.querySelectorAll("button.stop,button.nx-row").forEach(function(b){ b.onclick = function(){ openSheet(STOPS[+b.getAttribute("data-i")], x); }; });
   dayEl.querySelectorAll("button.vopt").forEach(function(b){ b.onclick = function(){ castVote(b.getAttribute("data-v")); }; });
-  if(editing){
-    document.getElementById("save").onclick = function(){
-      var v = {t:val("e_t"), hrs:val("e_h"), mt:val("e_mt").trim(), r:val("e_r").trim(), tip:val("e_tip").trim()};
-      SLOTS.forEach(function(s){ var old = x[s[0]] || []; v[s[0]] = lines("e_" + s[0]).map(function(l, i){ return fromLine(l, old[i]); }); });
-      S.d[x.d] = v; put({["s" + x.d]: JSON.stringify(v)}); exitEdit();
-    };
-    document.getElementById("rst").onclick = function(){ delete S.d[x.d]; put({["s" + x.d]: fs.deleteField()}); exitEdit(); };
-  }
+  if(editing) bindEdit();
 }
 
 /* ---------- Bottom sheet ---------- */
@@ -700,6 +818,7 @@ document.getElementById("prayList").innerHTML = PRAY.map(rowLink).join("");
 /* ---------- Tabs and theme ---------- */
 document.querySelectorAll("nav button").forEach(function(b){
   b.onclick = function(){
+    if(b.classList.contains("on")){ window.scrollTo({top:0, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); return; }
     document.querySelectorAll("nav button").forEach(function(x){ x.classList.toggle("on", x === b); });
     document.querySelectorAll(".sec").forEach(function(s){ s.classList.toggle("on", s.id === b.getAttribute("data-t")); });
     window.scrollTo(0, 0);
@@ -812,8 +931,7 @@ function countdown(){
 /* ---------- Next up ---------- */
 function stopMin(st, day){
   if(st.pr){ var p = prayers(2026, 12, day).filter(function(x){ return x.n === st.pr[0]; })[0]; return p ? p.t : null; }
-  if(!st.tm || !/^\d{1,2}:\d{2}$/.test(st.tm)) return null;
-  var a = st.tm.split(":"), h = +a[0]; if(h < 8) h += 12; return h * 60 + +a[1];
+  return tmMin(st.tm);
 }
 function nextUpHtml(x){
   var o = osaka(), now = o.h * 60 + o.mi, nx = null;
@@ -912,7 +1030,7 @@ function tick(force){
   if(t !== td || s !== lastSlot){ var follow = sel === td; td = t; lastSlot = s; if(follow && td >= 0) sel = td; renderStrip(); if(!editing) renderDay(); }
 }
 
-renderStrip(); renderDay(); renderCheck(); renderWallet(); tick(true); setInterval(tick, 1000);
+fillLists(); renderStrip(); renderDay(); renderCheck(); renderWallet(); tick(true); setInterval(tick, 1000);
 document.getElementById("yen").oninput = showConv; loadRate();
 if("serviceWorker" in navigator && location.protocol === "https:"){ navigator.serviceWorker.register("./sw.js").catch(function(){}); }
 loadWeather(); setInterval(loadWeather, 3 * 3600e3); initSync();
