@@ -232,9 +232,13 @@ button.stop:active{background:var(--soft)}
 .lg-l .av{flex:none;margin-top:1px}
 .row.lg small{flex:none;font-size:13px;color:var(--mut);margin-top:2px}
 .row.lg small.lg-e{color:var(--acc);font-weight:600}
-/* Packing list swipe-to-delete */
-.packing-item{touch-action:pan-y;transition:background .15s}
-.packing-item:active{background:var(--soft)}
+/* Packing list: swipe to reveal a deliberate delete action */
+.packing-swipe{position:relative;overflow:hidden;border-top:1px solid var(--line);background:#ff3b30}
+#check>.packing-swipe:first-child{border-top:0}
+.packing-delete{position:absolute;right:0;top:0;bottom:0;width:116px;border:0;border-radius:0;background:#ff3b30;color:#fff;font:600 14px -apple-system,system-ui,sans-serif;cursor:pointer}
+.packing-front{position:relative;z-index:1;margin:0;border:0!important;background:var(--card);touch-action:pan-y;will-change:transform;transition:transform .22s ease}
+.packing-front.dragging{transition:none}
+.packing-front span{flex:1;min-width:0}
 #packingSection[hidden]{display:none}
 /* Rayyan mode */
 body.kidmode{overflow:hidden}
@@ -890,11 +894,11 @@ function delItem(id){
   if(!db){ setStat("Needs a connection", "#ff3b30"); return; }
   var name = id.charAt(0) === "c" ? ITEMS[+id.slice(1)] : S.custom[id];
   var update = id.charAt(0) === "c" ? ["hidden." + id, true] : ["custom." + id, fs.deleteField()];
-  fs.updateDoc(ref, update[0], update[1]).then(function(){
+  return fs.updateDoc(ref, update[0], update[1]).then(function(){
     if(id.charAt(0) === "c") S.hidden[id] = true; else delete S.custom[id];
     logEv("e", "removed " + name + " from the packing list");
     renderCheck();
-  }).catch(function(){ setStat("Couldn’t remove item", "#ff3b30"); });
+  }).catch(function(err){ setStat("Couldn’t remove item", "#ff3b30"); throw err; });
 }
 function renderCheck(){
   var section = document.getElementById("packingSection"), c = document.getElementById("check");
@@ -904,20 +908,50 @@ function renderCheck(){
   ITEMS.forEach(function(t, i){ var id = "c" + i; if(!S.hidden[id]) list.push([id, t]); });
   Object.keys(S.custom).forEach(function(id){ list.push([id, S.custom[id]]); });
   list.forEach(function(p){
-    var l = document.createElement("label"); l.className = "row packing-item"; l.dataset.itemId = p[0];
-    var sx = null, sy = null;
-    l.addEventListener("touchstart", function(e){ if(e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, {passive:true});
+    var wrap = document.createElement("div"); wrap.className = "packing-swipe"; wrap.dataset.itemId = p[0];
+    var del = document.createElement("button"); del.type = "button"; del.className = "packing-delete"; del.textContent = "Delete Item";
+    del.setAttribute("aria-label", "Delete " + p[1]);
+    del.addEventListener("click", function(){
+      del.disabled = true;
+      var pending = delItem(p[0]);
+      if(pending && pending.catch) pending.catch(function(){ del.disabled = false; });
+      else del.disabled = false;
+    });
+    var l = document.createElement("label"); l.className = "row packing-front";
+    var sx = null, sy = null, currentX = 0, dragX = 0;
+    function closeOtherRows(){
+      c.querySelectorAll(".packing-front.revealed").forEach(function(other){ if(other !== l){ other.classList.remove("revealed"); other.style.transform = ""; } });
+    }
+    l.addEventListener("touchstart", function(e){
+      if(e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      currentX = l.classList.contains("revealed") ? -116 : 0; dragX = currentX;
+      l.classList.add("dragging");
+    }, {passive:true});
+    l.addEventListener("touchmove", function(e){
+      if(sx === null || e.touches.length !== 1) return;
+      var dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+      if(Math.abs(dx) > Math.abs(dy) * 1.15){
+        dragX = Math.max(-116, Math.min(0, currentX + dx));
+        l.style.transform = "translateX(" + dragX + "px)";
+      }
+    }, {passive:true});
     l.addEventListener("touchend", function(e){
-      if(sx === null || !canUsePacking()) return;
-      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = sy = null;
-      if(dx < -65 && Math.abs(dx) > Math.abs(dy) * 1.25){ e.preventDefault(); delItem(p[0]); }
-    }, {passive:false});
+      if(sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = sy = null; l.classList.remove("dragging");
+      if(Math.abs(dx) > Math.abs(dy) * 1.15){
+        if(dragX < -52){ closeOtherRows(); l.classList.add("revealed"); l.style.transform = "translateX(-116px)"; }
+        else { l.classList.remove("revealed"); l.style.transform = ""; }
+      } else {
+        l.style.transform = l.classList.contains("revealed") ? "translateX(-116px)" : "";
+      }
+    });
     var i = document.createElement("input"); i.type = "checkbox"; i.className = "c"; i.checked = !!S.checked[p[0]];
     i.onchange = function(){ S.checked[p[0]] = i.checked; persist(); put({["checked." + p[0]]: i.checked}); logEv("e", (i.checked ? "ticked " : "unticked ") + p[1] + " on the packing list"); };
-    var s = document.createElement("span"); s.textContent = p[1];
-    l.appendChild(i); l.appendChild(s);
-    if(editing){ var b = document.createElement("button"); b.className = "x"; b.textContent = "✕"; b.onclick = function(e){ e.preventDefault(); delItem(p[0]); }; l.appendChild(b); }
-    c.appendChild(l);
+    var labelText = document.createElement("span"); labelText.textContent = p[1];
+    l.appendChild(i); l.appendChild(labelText);
+    wrap.appendChild(del); wrap.appendChild(l); c.appendChild(wrap);
   });
   var a = document.createElement("div"); a.className = "row";
   a.innerHTML = '<input id="newItem" type="text" placeholder="Add an item" autocomplete="off" style="flex:1;min-width:0;border:0;background:none;color:var(--ink);font-size:16px;font-family:inherit;outline:none"><button type="button" class="x" id="addBtn" style="color:var(--acc)">Add</button>';
@@ -1519,7 +1553,7 @@ document.getElementById("fab").onclick = openConv; loadRate();
 addEventListener("online", function(){ loadRate(true); });
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) loadRate(); });
 /* New-version check */
-var APP_VERSION = "2026-12-19.2";
+var APP_VERSION = "2026-12-19.3";
 function checkUpdate(){
   if(!navigator.onLine || location.protocol === "file:") return;
   fetch("./index.html?check=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
