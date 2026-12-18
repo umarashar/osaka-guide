@@ -309,6 +309,12 @@ body.kidmode .fab,body.kidmode nav{display:none}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.sc .em,.sc .em > span,.sc .cl{animation:none!important}}
 
+.kvwrap{position:relative}
+.kvwrap .kvid{width:100%}
+.krm{position:absolute;top:10px;right:10px;border:0;border-radius:999px;background:#ff3b30;color:#fff;font:600 15px -apple-system,system-ui,sans-serif;padding:9px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.kmanage{grid-column:1/-1;justify-self:center;border:0;background:none;color:#6e6e73;font:500 14px -apple-system,system-ui,sans-serif;text-decoration:underline;padding:10px;cursor:pointer}
+.kfull.dark .kx{top:calc(14px + env(safe-area-inset-top,0px))}
+.kfull.dark video{max-height:calc(100% - 90px)}
 /* Welcome */
 #welcome{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .35s}
 #welcome.out{opacity:0;pointer-events:none}
@@ -349,7 +355,7 @@ body.kidmode .fab,body.kidmode nav{display:none}
   <input type="file" id="kFile" accept="video/*" multiple hidden>
 </div>
 <div id="kPic" class="kfull" hidden><button class="kx" id="kPicX" aria-label="Close">✕</button><div id="kPicStage"></div><p id="kPicName"></p><div class="knav"><button id="kPrev" aria-label="Previous">◀</button><button id="kNext" aria-label="Next">▶</button></div></div>
-<div id="kPlayer" class="kfull dark" hidden><video id="kVideo" playsinline></video><button class="kx" id="kPlayX" aria-label="Close">✕</button><button id="kBig" class="kbig" hidden aria-label="Play">▶</button></div>
+<div id="kPlayer" class="kfull dark" hidden><video id="kVideo" playsinline controls controlslist="nodownload"></video><button class="kx" id="kPlayX" aria-label="Close">✕</button><button id="kBig" class="kbig" hidden aria-label="Play">▶</button></div>
 <div id="welcome">
   <div class="w">
     <div class="eyebrow rise r1">23–30 DECEMBER 2026</div>
@@ -633,12 +639,12 @@ function loadWeather(){
 var strip = document.getElementById("strip"), dayEl = document.getElementById("day"), sel = 0, td = -1;
 function findToday(){ var o = osaka(), t = -1; if(o.y === 2026 && o.mo === 12){ DAYS.forEach(function(x, i){ if(x.d === o.d) t = i; }); } return t; }
 td = findToday(); if(td >= 0) sel = td;
-var RETIRED = {23:["Dotonbori","Naritaya Osaka"]};
+var RETIRED = {23:["Dotonbori","Naritaya Osaka"]}, RETIRED_ANY = {23:["Supermarket run"]};
 function getDay(i){
   var b = DAYS[i], o = S.d[b.d]; if(b.alt && b.vote && winner(b.vote) === b.vote.opts[1][0]) b = Object.assign({}, b, b.alt);
   if(!o) return b;
-  var x = Object.assign({}, b, o), gone = RETIRED[b.d];
-  if(gone) SLOTS.forEach(function(sl){ if(x[sl[0]]) x[sl[0]] = x[sl[0]].filter(function(st){ return !(st.who && gone.indexOf(st.n) >= 0); }); });
+  var x = Object.assign({}, b, o), gone = RETIRED[b.d] || [], any = RETIRED_ANY[b.d] || [];
+  SLOTS.forEach(function(sl){ if(x[sl[0]]) x[sl[0]] = x[sl[0]].filter(function(st){ return !(st.who && gone.indexOf(st.n) >= 0) && any.indexOf(st.n) < 0; }); });
   return x;
 }
 function ev(s){ return esc(s || "").replace(/"/g, "&quot;"); }
@@ -713,7 +719,7 @@ function editHtml(x){
     h += '<button class="stop add" data-add="' + s[0] + '"><span class="ic">＋</span><span class="tx"><b>Add a stop</b></span></button></div>';
   });
   h += '<details class="edmore"><summary>Weather backup and notes</summary><div class="in ed"><label>If the weather turns</label><textarea id="e_r" rows="3">' + esc(x.r || "") + '</textarea><label>Good to know</label><textarea id="e_tip" rows="3">' + esc(x.tip || "") + '</textarea></div></details>';
-  h += '<button class="cta" id="done">Done</button><button class="cta g" id="rst">Reset day to original</button>';
+  h += '<button class="cta" id="done">Done</button>' + (isAdmin() ? '<button class="cta g" id="rst">Reset day to original</button>' : '');
   return h;
 }
 function bindEdit(){
@@ -724,7 +730,12 @@ function bindEdit(){
   document.getElementById("e_r").onchange = function(){ DR.r = this.value.trim(); saveDraft("changed the weather backup"); };
   document.getElementById("e_tip").onchange = function(){ DR.tip = this.value.trim(); saveDraft("changed Good to know"); };
   document.getElementById("done").onclick = exitEdit;
-  document.getElementById("rst").onclick = function(){ logEv("e", "reset " + dayName(DAYS[sel].d) + " to the original plan"); delete S.d[DAYS[sel].d]; put({["s" + DAYS[sel].d]: fs.deleteField()}); renderDay(); };
+  var rst = document.getElementById("rst"), armed = false;
+  if(rst) rst.onclick = function(){
+    if(!armed){ armed = true; rst.textContent = "Tap again to reset " + dayName(DAYS[sel].d); rst.style.color = "#ff3b30"; return; }
+    var d = DAYS[sel].d; delete S.d[d]; DR = null; put({["s" + d]: fs.deleteField()});
+    exitEdit(); toast("↩️", "Day reset", dayName(d) + " is back to the original plan.");
+  };
 }
 function openStopEditor(slot, idx){
   var lib = placeLib(), old = idx >= 0 ? DR[slot][idx] : {}, st = JSON.parse(JSON.stringify(old));
@@ -1148,8 +1159,8 @@ function thumbOf(file){
     v.onerror = function(){ fin(""); }; setTimeout(function(){ fin(""); }, 8000);
   });
 }
-var kidTab = "pics", VIDS = [];
-function showKid(){ document.body.classList.add("kidmode"); document.getElementById("kid").hidden = false; renderKid(); try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){} }
+var kidTab = "pics", VIDS = [], kManage = false;
+function showKid(){ kManage = false; document.body.classList.add("kidmode"); document.getElementById("kid").hidden = false; renderKid(); try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){} }
 function hideKid(){ document.body.classList.remove("kidmode"); document.getElementById("kid").hidden = true; closePic(); closePlayer(); }
 function renderKid(){
   document.querySelectorAll("#kidTabs button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-k") === kidTab); });
@@ -1162,17 +1173,14 @@ function renderKid(){
   g.className = "kgrid vids"; g.innerHTML = '<p class="kwait">Loading…</p>';
   kAll().then(function(list){
     VIDS = list;
-    var h = list.map(function(v, i){ return '<button class="kvid" data-v="' + i + '">' + (v.thumb ? '<img alt="" src="' + v.thumb + '">' : '<span class="kv-ph">🎬</span>') + '<span class="kplay">▶</span><span class="kname">' + esc(v.name) + '</span></button>'; }).join("");
+    var h = list.map(function(v, i){ return '<div class="kvwrap"><button class="kvid" data-v="' + i + '">' + (v.thumb ? '<img alt="" src="' + v.thumb + '">' : '<span class="kv-ph">🎬</span>') + '<span class="kplay">▶</span><span class="kname">' + esc(v.name) + '</span></button>' + (kManage ? '<button class="krm" data-rm="' + i + '">Remove</button>' : '') + '</div>'; }).join("");
     h += '<button class="kvid kadd" id="kAdd"><span>＋</span><small>Grown-ups: add videos from this phone</small></button>';
     if(!list.length) h = '<p class="kwait">No videos yet. A grown-up can add some with the button below. They play without internet.</p>' + h;
+    else h += '<button class="kmanage" id="kManage">' + (kManage ? "Done" : "Grown-ups: remove videos") + '</button>';
     g.innerHTML = h;
-    g.querySelectorAll("[data-v]").forEach(function(b){
-      var t = null, long = false, i = +b.getAttribute("data-v");
-      b.onpointerdown = function(){ long = false; t = setTimeout(function(){ long = true; askRemove(i); }, 1200); };
-      b.onpointerup = b.onpointerleave = function(){ clearTimeout(t); };
-      b.onclick = function(){ if(!long) playVid(i); };
-      b.oncontextmenu = function(e){ e.preventDefault(); };
-    });
+    var mg = document.getElementById("kManage"); if(mg) mg.onclick = function(){ kManage = !kManage; renderKid(); };
+    g.querySelectorAll("[data-rm]").forEach(function(b){ b.onclick = function(){ askRemove(+b.getAttribute("data-rm")); }; });
+    g.querySelectorAll("[data-v]").forEach(function(b){ b.onclick = function(){ playVid(+b.getAttribute("data-v")); }; });
     document.getElementById("kAdd").onclick = function(){ document.getElementById("kFile").click(); };
   });
 }
@@ -1180,7 +1188,7 @@ function askRemove(i){
   var v = VIDS[i]; if(!v) return;
   sBody.innerHTML = '<div class="sh-ic">🎬</div><h3>Remove this video?</h3><p class="sh-sub">' + esc(v.name) + ' will be removed from this phone.</p><button class="cta" id="kRm" style="background:#ff3b30">Remove</button><a class="sh-link" href="#" id="kRmX">Keep it</a>';
   scrim.classList.add("on"); sheet.classList.add("on");
-  document.getElementById("kRm").onclick = function(){ kDel(v.id).then(function(){ lsSet("kidpos-" + v.id, ""); closeSheet(); renderKid(); }); };
+  document.getElementById("kRm").onclick = function(){ kDel(v.id).then(function(){ lsSet("kidpos-" + v.id, ""); closeSheet(); if(VIDS.length <= 1) kManage = false; renderKid(); }); };
   document.getElementById("kRmX").onclick = function(e){ e.preventDefault(); closeSheet(); };
 }
 function addVideos(files){
@@ -1234,7 +1242,7 @@ function bindKid(){
   document.getElementById("kPicX").onclick = closePic;
   document.getElementById("kPlayX").onclick = closePlayer;
   var el = document.getElementById("kVideo"), big = document.getElementById("kBig");
-  el.onclick = function(){ if(el.paused){ el.play(); big.hidden = true; } else { el.pause(); big.hidden = false; } };
+  el.onplay = function(){ big.hidden = true; };
   big.onclick = function(){ el.play(); big.hidden = true; };
   var lock = document.getElementById("kLock"), ring = document.getElementById("kRing"), lt = null;
   function start(e){ e.preventDefault(); ring.classList.add("go"); lt = setTimeout(function(){ ring.classList.remove("go"); hideKid(); showWelcome(); }, 3000); }
