@@ -4,26 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Osaka Family Guide</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=block" rel="stylesheet">
 <style>
-:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.09);--acc:#0071e3;--soft:rgba(0,0,0,.05);--bar:rgba(255,255,255,.8);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:rgba(255,255,255,.14);--acc:#2997ff;--soft:rgba(255,255,255,.09);--bar:rgba(28,28,30,.82)}}
-:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:rgba(255,255,255,.14);--acc:#2997ff;--soft:rgba(255,255,255,.09);--bar:rgba(28,28,30,.82)}
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.09);--acc:#0071e3;--soft:rgba(0,0,0,.05);--bar:rgba(255,255,255,.8);--grn:#1f8a4c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:rgba(255,255,255,.14);--acc:#2997ff;--soft:rgba(255,255,255,.09);--bar:rgba(28,28,30,.82);--grn:#30d158}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:rgba(255,255,255,.14);--acc:#2997ff;--soft:rgba(255,255,255,.09);--bar:rgba(28,28,30,.82);--grn:#30d158}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:100px}
 header{max-width:560px;margin:0 auto;padding:30px 20px 4px}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.07em;color:var(--mut)}
-h1{font-size:46px;line-height:1.05;margin:4px 0 2px;letter-spacing:-.03em}
-.lead{color:var(--mut);margin:0 0 12px;font-size:19px}
-.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.07em;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.eyebrow button{background:none;border:0;color:var(--acc);font:500 13px -apple-system,system-ui,sans-serif;letter-spacing:0;cursor:pointer;padding:0}
+h1{font-size:40px;line-height:1.08;margin:6px 0 4px;letter-spacing:-.03em}
+.lead{color:var(--mut);margin:0 0 14px;font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;color:var(--ink);border:0;font-family:inherit;font-variant-numeric:tabular-nums}
+button.pill{cursor:pointer;font:500 14px -apple-system,system-ui,sans-serif}
+.pill.pr{background:rgba(52,199,89,.14);color:var(--grn)}
+.pcard{background:var(--card);border-radius:20px;padding:4px 16px 12px;margin:8px 0 6px}
+.pcard .row{padding:12px 0}
+.pcard .row b{font-weight:600}
+.pcard .row.nx{color:var(--grn);font-weight:600}
+.pcard .note{color:var(--mut);font-size:13px;margin:8px 0 0}
+.pcard .acts{display:flex;gap:16px;margin-top:10px}
+.pcard .acts button{background:none;border:0;padding:0;color:var(--acc);font:500 15px -apple-system,system-ui,sans-serif;cursor:pointer}
 main{max-width:560px;margin:0 auto;padding:0 16px}
 .sec{display:none}.sec.on{display:block}
 .st{font-size:30px;letter-spacing:-.02em;margin:18px 4px 2px}
 .sub{color:var(--mut);margin:0 4px 16px;font-size:15px}
 .strip{display:flex;gap:4px;overflow-x:auto;margin:14px -16px;padding:0 12px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
-.dc{flex:0 0 auto;width:52px;border:0;background:none;color:var(--mut);font:500 12px -apple-system,system-ui,sans-serif;text-align:center;padding:0}
+.dc{flex:0 0 auto;width:52px;border:0;background:none;color:var(--mut);font:500 12px -apple-system,system-ui,sans-serif;text-align:center;padding:0;cursor:pointer}
 .dc b{display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin:4px auto 0;border-radius:50%;font-size:19px;font-weight:600;color:var(--ink)}
+.dc .wx{display:block;height:20px;font-size:15px;line-height:20px;margin-top:3px}
 .dc.on b{background:var(--ink);color:var(--bg)}
 .dc.td b{box-shadow:inset 0 0 0 2px var(--acc)}
 .hero{position:relative;overflow:hidden;border-radius:28px;padding:20px;min-height:240px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 14px rgba(0,0,0,.28)}
@@ -39,13 +53,18 @@ main{max-width:560px;margin:0 auto;padding:0 16px}
 .cta.g{background:var(--soft);color:var(--acc)}
 .links{display:flex;gap:20px;justify-content:center;font-size:16px}
 .links a{color:var(--acc);text-decoration:none}
-.cap{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:24px 8px 8px}
+.cap{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:24px 8px 8px;display:flex;align-items:center;gap:8px}
+.now{background:var(--acc);color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;letter-spacing:.03em}
 .card,.grp{background:var(--card);border-radius:20px;overflow:hidden}
 .card{padding:2px 16px}
+.ptimes{display:flex;justify-content:space-between;gap:6px;background:var(--card);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:13px;color:var(--mut);text-align:center}
+.ptimes div{flex:1}
+.ptimes b{display:block;color:var(--ink);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
 ol.tl{list-style:none;margin:0;padding:0;counter-reset:s}
 ol.tl li{counter-increment:s;display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
 ol.tl li:first-child{border-top:0}
 ol.tl li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--soft);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;color:var(--mut);margin-top:1px}
+ol.tl li.pr span{color:var(--grn)}
 details{background:var(--card);border-radius:16px;margin:10px 0;padding:0 16px}
 summary{list-style:none;padding:14px 0;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 summary::-webkit-details-marker{display:none}
@@ -83,14 +102,83 @@ button.cta{width:100%;border:0;font-size:17px;font-family:inherit;cursor:pointer
 .ed input,.ed textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit;background:var(--bg);color:var(--ink)}
 .ed{padding-bottom:16px}
 .x{margin-left:auto;background:none;border:0;color:#ff3b30;font-size:17px;font-family:inherit;cursor:pointer}
+
+/* Welcome */
+#welcome{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .35s}
+#welcome.out{opacity:0;pointer-events:none}
+#welcome .w{width:100%;max-width:420px}
+#welcome .lead{margin:0 0 40px;text-align:center}
+#welcome .eyebrow{justify-content:center}
+.hello{display:block;width:100%;height:auto;margin:4px 0 0;overflow:visible}
+.hw{font-family:"Pacifico","Snell Roundhand","Brush Script MT",cursive;font-size:150px;fill:url(#rg);fill-opacity:0;stroke:url(#rg);stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:1600;stroke-dashoffset:1600}
+#welcome.go .hw{animation:draw 2.6s cubic-bezier(.6,.1,.3,1) forwards,fillin .9s 2.1s ease forwards}
+.rise{opacity:0;transform:translateY(14px)}
+#welcome.go .rise{animation:rise .7s ease forwards}
+#welcome.go .rise.r1{animation-delay:2.4s}#welcome.go .rise.r2{animation-delay:2.7s}#welcome.go .rise.r3{animation-delay:3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillin{to{fill-opacity:1;stroke-width:0}}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#welcome.go .hw{animation:none;fill-opacity:1;stroke-width:0;stroke-dashoffset:0}#welcome.go .rise{animation:none;opacity:1;transform:none}}
+.iam{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:600;letter-spacing:-.02em}
+.sel{position:relative;flex:1}
+.sel select{-webkit-appearance:none;appearance:none;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 44px 14px 16px;font:600 24px -apple-system,system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer}
+.sel::after{content:"\203A";position:absolute;right:18px;top:50%;transform:translateY(-55%) rotate(90deg);color:var(--mut);font-size:28px;pointer-events:none}
+.cont{margin-top:18px;background:none;border:0;color:var(--acc);font:500 16px -apple-system,system-ui,sans-serif;cursor:pointer;padding:0}
+.wfoot{margin-top:48px;color:var(--mut);font-size:14px}
+
+/* Toast */
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-160%);width:min(92vw,420px);background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:60;display:flex;gap:12px;align-items:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
+.toast.show{transform:translate(-50%,0)}
+.toast i{font-style:normal;font-size:28px}
+.toast b{display:block;font-size:16px}
+.toast span{color:var(--mut);font-size:14px}
 </style>
 </head>
 <body>
+
+<div id="welcome">
+  <div class="w">
+    <div class="eyebrow rise r1">23–30 DECEMBER 2026</div>
+    <svg class="hello" viewBox="0 0 600 230" role="img" aria-label="Osaka">
+      <defs>
+        <linearGradient id="rg" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
+          <stop offset="0" stop-color="#ff375f"/><stop offset=".18" stop-color="#ff9f0a"/><stop offset=".34" stop-color="#ffd60a"/>
+          <stop offset=".5" stop-color="#30d158"/><stop offset=".66" stop-color="#64d2ff"/><stop offset=".82" stop-color="#0a84ff"/><stop offset="1" stop-color="#bf5af2"/>
+          <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="-1200 0" dur="9s" repeatCount="indefinite"/>
+        </linearGradient>
+      </defs>
+      <text class="hw" x="300" y="165" text-anchor="middle">Osaka</text>
+    </svg>
+    <p class="lead rise r1">Family trip 🇯🇵</p>
+    <div class="iam rise r2">
+      <span>I am</span>
+      <div class="sel"><select id="who" aria-label="Who are you?">
+        <option value="" disabled selected>choose</option>
+        <option>Umar</option><option>Neveen</option><option>Jemilah</option><option>Ashar</option><option>Adam</option><option>Akhidah</option>
+      </select></div>
+    </div>
+    <div class="rise r3"><button class="cont" id="cont" hidden></button>
+    <p class="wfoot" id="wclock"></p></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i id="tIcon">🕌</i><div><b id="tTitle"></b><span id="tText"></span></div></div>
+
 <header>
-<div class="eyebrow">23–30 DECEMBER 2026</div>
-<h1>Osaka</h1>
-<p class="lead">Family guide</p>
-<span class="pill">🏠 Home by 8 pm</span> <button class="pill" id="theme" style="border:0;margin-left:6px;color:var(--ink);font:500 14px -apple-system,system-ui,sans-serif;cursor:pointer">🌙 Dark</button> <button class="pill" id="editBtn" style="border:0;margin-left:6px;color:var(--ink);font:500 14px -apple-system,system-ui,sans-serif;cursor:pointer">✏️ Edit</button> <span class="pill" id="stat" style="margin-left:6px">Connecting…</span>
+<div class="eyebrow"><span>OSAKA · 23–30 DEC 2026</span><button id="swap">Not you?</button></div>
+<h1 id="greet">Hello</h1>
+<p class="lead" id="greetSub"></p>
+<div class="pills">
+  <span class="pill" id="clock">–</span>
+  <button class="pill pr" id="prayBtn">🕌 –</button>
+</div>
+<div class="pcard" id="pcard" hidden></div>
+<div class="pills">
+  <span class="pill">🏠 Home by 8 pm</span>
+  <button class="pill" id="theme">🌙 Dark</button>
+  <button class="pill" id="editBtn">✏️ Edit</button>
+  <span class="pill" id="stat">Connecting…</span>
+</div>
 </header>
 <main>
 <section id="plan" class="sec on">
@@ -107,6 +195,7 @@ button.cta{width:100%;border:0;font-size:17px;font-family:inherit;cursor:pointer
 <div class="row txt">Department stores and malls have nursing rooms. Ask at the information desk.</div>
 <div class="row txt">Station and konbini restrooms often have a fold-down baby seat.</div>
 <div class="row txt">Supermarkets and drugstores stock nappies, formula and baby food.</div>
+<div class="row txt">No prayer room nearby? Ask an information desk for a quiet room. Many malls will help.</div>
 </div>
 </section>
 
@@ -125,8 +214,12 @@ button.cta{width:100%;border:0;font-size:17px;font-family:inherit;cursor:pointer
 <div class="row txt">Pack a baby carrier too. Some stations have only stairs.</div>
 <a class="row" target="_blank" rel="noopener" href="https://www.google.com/search?q=osaka+weather+forecast">Osaka weather</a>
 </div>
+<h3 class="cap">Places to pray</h3>
+<div class="grp" id="prayList"></div>
 <h3 class="cap">Useful phrases</h3>
 <div class="grp">
+<div class="row"><div>Prayer room?<small>Reihaishitsu wa doko desu ka</small></div><div class="jp">礼拝室はどこですか</div></div>
+<div class="row"><div>Pork or alcohol in this?<small>Butaniku ya arukōru wa haitte imasu ka</small></div><div class="jp">豚肉やアルコールは入っていますか</div></div>
 <div class="row"><div>Nursing room?<small>Nyūshitsu wa doko desu ka</small></div><div class="jp">授乳室はどこですか</div></div>
 <div class="row"><div>Diaper changing<small>Omutsu-gae</small></div><div class="jp">おむつ替え</div></div>
 <div class="row"><div>Hot water please<small>Oyu o kudasai</small></div><div class="jp">お湯をください</div></div>
@@ -141,7 +234,9 @@ button.cta{width:100%;border:0;font-size:17px;font-family:inherit;cursor:pointer
 <h3 class="cap">Year-end</h3>
 <div class="grp">
 <div class="row txt">Kids Plaza Osaka is closed 28 Dec–2 Jan.</div>
-<div class="row txt">Tennoji Zoo closes Mondays and may break for the year-end. Check before 26 Dec.</div>
+<div class="row txt">Osaka Castle tower is closed 28 Dec–1 Jan, so the plan has it on the 27th.</div>
+<div class="row txt">Tennoji Zoo is closed Mondays and 29 Dec–1 Jan.</div>
+<div class="row txt">Nakanoshima projection shows run until 25 Dec. Midosuji Illumination runs until 31 Dec.</div>
 <div class="row txt">Many shops close from 30 Dec. Konbini stay open. Kuromon and Shinsekai get packed, so go at opening.</div>
 <div class="row txt">Hours change. Check each official site the day before.</div>
 </div>
@@ -161,81 +256,155 @@ var HOME = "Yata, Higashisumiyoshi Ward, Osaka, 546-0023, Japan", enc = encodeUR
 function dir(d, o){ var u = "https://www.google.com/maps/dir/?api=1&destination=" + enc(d) + "&travelmode=transit"; if(o) u += "&origin=" + enc(o); return u; }
 function srch(q){ return "https://www.google.com/maps/search/?api=1&query=" + enc(q); }
 function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function lsGet(k, d){ try{ var v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
 document.getElementById("home").href = dir(HOME);
 
+/* ---------- Itinerary: m = morning, a = afternoon, e = evening. Lines starting with 🕌 are prayer stops. ---------- */
 var DAYS = [
  {d:23,w:"Wed",t:"Arrival day",e:"🧳",g:["#f6a35a","#e8557a"],k:"in",q:HOME,hrs:"A light day",
-  s:["Settle in and rest the kids.","Supermarket run for nappies, milk and snacks.","Start the onigiri hunt with konbini rice balls. Try 2 or 3 flavours.","Early night to beat jet lag."],
+  m:["Land at Kansai Airport. 🕌 There are prayer rooms in the terminal. Ask at an information counter.","Buy ICOCA cards and take the train to the Airbnb."],
+  a:["Check in and let the kids rest.","Supermarket run for nappies, milk and snacks."],
+  ev:["Start the onigiri hunt with konbini rice balls. Tuna-mayo and salmon are easy picks.","Early night to beat jet lag."],
   tip:"Ask your host about the nearest nursing room and supermarket."},
- {d:24,w:"Thu",t:"Kids Plaza Osaka",e:"🧸",g:["#4f8cff","#7a5cff"],k:"in",q:"Kids Plaza Osaka",hrs:"9:30–17:00",
-  s:["Arrive at opening for the quietest hour.","Padded toddler zones and a climbing castle.","Nursing room is on the 4th floor, Peek-a-boo area.","Lunch: onigiri at Onigiri Gorichan, Nakazakicho. Expect a queue, so go early.","Leave by 3:30pm."],
-  tip:"Weekdays are quieter. Closed 28 Dec–2 Jan."},
- {d:25,w:"Fri",t:"Kaiyukan Aquarium",e:"🐠",g:["#0ea5c6","#2563eb"],k:"in",q:"Osaka Aquarium Kaiyukan",hrs:"Check the official site",
-  s:["Go early, before the crowds.","Spiral walk down the giant tank with the stroller or carrier.","Lunch at Naniwa Kuishinbo Yokocho, the retro food alley in Tempozan Marketplace. Try takoyaki.","Browse the Marketplace shops. Optional Ferris wheel at dusk."],
-  tip:"Check Kaiyukan’s calendar for maintenance closures."},
+ {d:24,w:"Thu",t:"Kids Plaza and Christmas Eve lights",e:"🧸",g:["#4f8cff","#7a5cff"],k:"in",q:"Kids Plaza Osaka",hrs:"Kids Plaza 9:30–17:00",
+  m:["Kids Plaza at 9:30 opening, the quietest hour.","Padded toddler zones and the climbing castle. Nursing room is on 4F, Peek-a-boo area."],
+  a:["Lunch: Onigiri Gorichan in Nakazakicho. Go early, there's usually a queue.","Train to Umeda. 🕌 Zohor and Asar at the Osaka Station City prayer rooms.","Slow browse and a café break at Grand Front Osaka.","🕌 Maghrib (about 5pm) at Osaka Station City before heading out."],
+  ev:["Walk to Nakanoshima. Projection-mapping shows on the Central Public Hall from 5:30pm, every 12 minutes.","See the lit-up City Hall and the Nakanoshima tree lights.","Dinner: Osaka Halal Mughal, a short walk away near Higobashi.","Leave by 7pm. 🕌 Isyak at home."],
+  r:"The lights are outdoors. In heavy rain, watch one show and go straight to dinner. Or swap for Shinjuku-tei Umeda (halal wagyu).",rq:"Shinjuku-tei Umeda halal",tip:"Christmas Eve gets busy. Catch the first shows at 5:30pm. Kids Plaza closes 28 Dec–2 Jan."},
+ {d:25,w:"Fri",t:"Kaiyukan Aquarium",e:"🐠",g:["#0ea5c6","#2563eb"],k:"in",q:"Osaka Aquarium Kaiyukan",hrs:"Usually 9:30–20:00 over the holidays",
+  m:["Kaiyukan at opening, before the crowds.","Spiral walk down the giant tank with the stroller or carrier."],
+  a:["🕌 Zohor and Asar at the prayer room on 3F of Tempozan Marketplace, next door.","Lunch in the Marketplace. Naniwa Kuishinbo Yokocho is the retro food alley. Check labels or stick to seafood.","Browse the shops while the little one naps in the stroller."],
+  ev:["Tempozan Ferris wheel at sunset, around 4:50pm.","🕌 Maghrib at the Tempozan prayer room, then train to Namba (about 25 min).","Halal dinner at OCAT, Namba: Zerohachi yakiniku or Diner585. 🕌 Diner585 has a prayer room for diners.","Leave by 7:15pm."],
+  r:"All indoors. Skip the Ferris wheel if it's pouring or very windy.",tip:"Check Kaiyukan's calendar for the exact hours. Under-3s are free."},
  {d:26,w:"Sat",t:"Tennoji Zoo",e:"🦒",g:["#2e9d63","#6cb43a"],k:"out",q:"Tennoji Zoo",hrs:"9:30–17:00, closed Mondays",
-  s:["Zoo in the morning. Preschoolers are free.","Leave by the Shinsekai gate for takoyaki and street snacks.","Afternoon shopping and a warm-up at Abeno Harukas."],
+  m:["Zoo at 9:30. Preschoolers are free.","Savanna zone and the elephants first, while the animals are active."],
+  a:["Picnic lunch in Tennoji Park with konbini onigiri.","Let the toddler run on the Tennoshiba lawn and playground.","Peek at Shinsekai and Tsutenkaku tower on the way out.","🕌 Zohor and Asar: ask the Abeno Harukas info desk for a quiet room, or use Prayer room in the Nearby tab."],
+  ev:["Harukas 300 observation deck at sunset (around 4:50pm). Watch the city light up.","Dinner: Aarti, halal Indian, in Abeno Lucias B1F.","Home is close, so you're back well before 8."],
   r:"Rain or very cold: skip the zoo and spend the day at Abeno Harukas.",rq:"Abeno Harukas",tip:"Dress the kids in layers and bring the stroller rain cover."},
- {d:27,w:"Sun",t:"Osaka Castle Park",e:"🏯",g:["#e0605a","#f0a04b"],k:"out",q:"Osaka Castle Park",hrs:"Park open all day",
-  s:["Slow stroller walk around the moat.","Plenty of space for your toddler to run.","Picnic with konbini onigiri and bento.","Early finish and home for the nap."],
-  r:"Rain: go to Grand Front Osaka in Umeda. Check that its kids’ play centre is open.",rq:"Grand Front Osaka",tip:"The castle tower may close for the year-end soon."},
+ {d:27,w:"Sun",t:"Osaka Castle and Midosuji lights",e:"🏯",g:["#e0605a","#f0a04b"],k:"out",q:"Osaka Castle Park",hrs:"Castle tower 9:00–17:00",
+  m:["Castle tower first. It closes from tomorrow until 1 Jan. There's a lift inside.","Slow stroller walk around the moat."],
+  a:["Picnic with konbini onigiri and bento. Plenty of space for the toddler to run.","Home for the nap. 🕌 Zohor and Asar at home."],
+  ev:["Train to Shinsaibashi around 4:30pm. Walk the Midosuji Illumination south towards Namba.","🕌 Maghrib at the Namba City prayer room (B1F). Get the door code at the info desk.","Dinner: Chibo okonomiyaki, the Muslim-friendly branch on Dotonbori (7F).","Dotonbori lights and the Glico sign, then home by 8."],
+  r:"Rain: go to Grand Front Osaka in Umeda. Check that its kids' play centre is open.",rq:"Grand Front Osaka",tip:"The Namba City prayer room is open 11:30am–8pm, 30 minutes per group."},
  {d:28,w:"Mon",t:"USJ, or food and shopping",e:"🎢",g:["#7c4dff","#ec4899"],k:"out",q:"Universal Studios Japan",hrs:"Decide by 20 Dec",
-  s:["Pick using the forecast and ticket price. Studio Passes need a visit date when you buy.","Children aged 3 and under are free. Adults from ¥8,400, up to about ¥11,900 on peak dates.","Do Universal Wonderland only. Find the Baby Center on the park map.","Leave by 4:00pm. You’ll miss the evening Christmas shows because of the 8pm rule."],
-  r:"Plan B if cold, wet or too crowded: Kuromon Market at opening for food, then the Doguyasuji kitchenware arcade, then Namba Parks and Takashimaya. Takoyaki at Aizuya.",rq:"Kuromon Ichiba Market",tip:"Park hours vary by day. Check the park calendar.",l:"https://www.usj.co.jp/web/en/us",lt:"USJ site"},
+  m:["Pick using the forecast and ticket price. Studio Passes need a visit date when you buy.","Children aged 3 and under are free. Adults from ¥8,400, up to about ¥11,900 on peak dates.","Head straight to Universal Wonderland. Find the Baby Center on the park map."],
+  a:["Halal options inside are limited, so have a big breakfast and plan an early dinner.","🕌 Ask Guest Services where you can pray.","Leave by 4:00pm. You'll miss the evening Christmas shows because of the 8pm rule."],
+  ev:["Train to Osaka Station (about 15 min). 🕌 Maghrib at the Osaka Station City prayer rooms.","Dinner: Shinjuku-tei Umeda, halal wagyu and gyukatsu.","Home by 8."],
+  r:"Plan B if cold, wet or too crowded: Kuromon Market at opening, then the Doguyasuji kitchenware arcade, then Namba Parks and Takashimaya. 🕌 Pray at Namba City. Dinner at MOMO's Cafe & Halal Restaurant.",rq:"Kuromon Ichiba Market",tip:"Park hours vary by day. Check the park calendar.",l:"https://www.usj.co.jp/web/en/us",lt:"USJ site"},
  {d:29,w:"Tue",t:"Mochi, Dotonbori and Shinsaibashi",e:"🍡",g:["#ec6f8a","#f59e6b"],k:"in",q:"Mochi Pounding Experience Osaka Oh Mochi, 2-4-11 Dotonbori, Chuo Ward, Osaka",hrs:"Class at 11:30am",b:"Booked ✓",
-  s:["Arrive in Namba by 11:00 and keep your booking confirmation handy.","Oh Mochi is a 3–4 minute walk. The entrance is on the riverside, at basement level (B1F).","11:30 class, about an hour. Mochi is a choking risk, so keep it away from the baby and ask staff what your toddler can taste. Pack a small onigiri from Musubi Zushi (Nankai Namba) as a back-up.","Takoyaki snack on the canal walk (Wanaka, Kukuru or Aizuya).","Stroll north via Ebisubashi-suji into the covered Shinsaibashi-suji arcade for shopping.","Finish at Shinsaibashi station and head home by 5:00pm."],
+  m:["Arrive in Namba by 11:00 and keep your booking confirmation handy.","Oh Mochi is a 3–4 minute walk. The entrance is on the riverside, at basement level (B1F).","11:30 class, about an hour. Mochi is a choking risk, so keep it away from the baby and ask staff what your toddler can taste."],
+  a:["🕌 Zohor at the Namba City prayer room (B1F, opens 11:30am).","Lunch: MOMO's Cafe & Halal Restaurant, or Naritaya halal ramen near Dotonbori.","Stroll north via Ebisubashi-suji into the covered Shinsaibashi-suji arcade for shopping.","🕌 Asar back at Namba City, or ask Daimaru Shinsaibashi."],
+  ev:["Dotonbori at dusk, when the signs switch on.","🕌 Maghrib at Namba City.","Dinner: Namba-tei, halal wagyu burgers and steak in Soemoncho.","Head home by 7:15pm."],
   r:"Shinsaibashi-suji is covered, so light rain is fine. Very cold: Daimaru Shinsaibashi.",rq:"Daimaru Shinsaibashi",tip:"Ask Daimaru Shinsaibashi about its nursing room."},
  {d:30,w:"Wed",t:"Departure day",e:"✈️",g:["#64748b","#334155"],k:"in",q:HOME,hrs:"Adjust to your flight",
-  s:["Pack and check out.","Last souvenir and snack run near the Airbnb. Grab onigiri for the trip.","Leave early for the airport with two little ones."],
+  m:["Pack and check out.","Last souvenir and snack run near the Airbnb. Grab onigiri for the trip."],
+  a:["Leave early for Kansai Airport with two little ones.","🕌 Pray in the airport prayer rooms before your flight."],
+  ev:["Flight home. Safe travels ✈️"],
   tip:"Many shops start year-end breaks around now."}
 ];
+var SLOTS = [["m","Morning"],["a","Afternoon"],["ev","Evening"]];
 
 var TRIP = "osaka-3d7c210301f0a7c47762462f";
 var CFG = {apiKey:"AIzaSyDXlIOOvcFfiX_SgLvI7OtheKNWfpQcfhg",authDomain:"osaka-travel-guide.firebaseapp.com",projectId:"osaka-travel-guide",storageBucket:"osaka-travel-guide.firebasestorage.app",messagingSenderId:"790760514108",appId:"1:790760514108:web:8ecc774d32fe2fda455939"};
-var ITEMS = ["Passports and visas","Travel insurance details","Warm layers, hats and gloves","Stroller, rain cover and baby carrier","Nappies, wipes and changing mat","Formula, bottles and sterilising kit","Baby food and toddler snacks","Medicines the kids need","Power bank and Japan plug adapter","Pocket Wi-Fi or eSIM","Spare outfits and zip bags","Yen for small shops","Offline map of Osaka"];
+var ITEMS = ["Passports and visas","Travel insurance details","Warm layers, hats and gloves","Stroller, rain cover and baby carrier","Nappies, wipes and changing mat","Formula, bottles and sterilising kit","Baby food and toddler snacks","Medicines the kids need","Power bank and Japan plug adapter","Pocket Wi-Fi or eSIM","Spare outfits and zip bags","Yen for small shops","Offline map of Osaka","Prayer mats and telekung"];
 var S = {d:{}, checked:{}, custom:{}, hidden:{}}, editing = false, db = null, ref = null, fs = null, LOCK = "osaka-local-v3";
-try{ var L = JSON.parse(localStorage.getItem(LOCK) || "{}"); if(L.checked) S.checked = L.checked; }catch(e){}
-function persist(){ try{ localStorage.setItem(LOCK, JSON.stringify({checked:S.checked})); }catch(e){} }
+try{ var L = JSON.parse(lsGet(LOCK, "{}")); if(L.checked) S.checked = L.checked; }catch(e){}
+function persist(){ lsSet(LOCK, JSON.stringify({checked:S.checked})); }
 function setStat(t, c){ var e = document.getElementById("stat"); e.textContent = t; e.style.color = c || "inherit"; }
 function put(u){
   if(db){ fs.updateDoc(ref, u).catch(function(){ setStat("Sync error", "#ff3b30"); }); }
   else { Object.keys(u).forEach(function(k){ if(k.indexOf("checked.") === 0) S.checked[k.slice(8)] = u[k]; }); persist(); }
 }
-var strip = document.getElementById("strip"), dayEl = document.getElementById("day"), sel = 0, now = new Date(), td = -1;
-if(now.getFullYear() === 2026 && now.getMonth() === 11){ DAYS.forEach(function(x, i){ if(x.d === now.getDate()) td = i; }); }
-if(td >= 0) sel = td;
+
+/* ---------- Time helpers ---------- */
+function zoned(off){ var d = new Date(Date.now() + off * 3600e3); return {y:d.getUTCFullYear(), mo:d.getUTCMonth() + 1, d:d.getUTCDate(), h:d.getUTCHours(), mi:d.getUTCMinutes(), s:d.getUTCSeconds()}; }
+function osaka(){ return zoned(9); }
+function fmt(mins){ mins = ((mins % 1440) + 1440) % 1440; var h = Math.floor(mins / 60), m = mins % 60, ap = h < 12 ? "am" : "pm"; h = h % 12 || 12; return h + ":" + (m < 10 ? "0" : "") + m + " " + ap; }
+function fmtS(mins){ return fmt(mins).replace(/ (am|pm)$/, ""); }
+
+/* ---------- Prayer times for Osaka ---------- */
+/* Fixed prayer table for the trip (Osaka). Outside 23–30 Dec the nearest trip day is used. */
+var PT = {
+ 23:["11:58","14:34","16:53","18:17"], 24:["11:59","14:35","16:54","18:18"], 25:["11:59","14:35","16:54","18:19"],
+ 26:["12:00","14:36","16:55","18:19"], 27:["12:00","14:37","16:56","18:20"], 28:["12:01","14:37","16:56","18:20"],
+ 29:["12:01","14:38","16:57","18:21"], 30:["12:02","14:39","16:58","18:22"]};
+var PNAMES = ["Zohor","Asar","Maghrib","Isyak"];
+function prayers(y, mo, d){
+  var key = (y < 2026 || (y === 2026 && mo < 12) || (y === 2026 && mo === 12 && d < 23)) ? 23 : (y === 2026 && mo === 12 && d <= 30) ? d : 30;
+  return PT[key].map(function(t, i){ var p = t.split(":"); return {n:PNAMES[i], t:+p[0] * 60 + +p[1]}; });
+}
+/* ---------- Weather (Open-Meteo, no key) ---------- */
+var WX = {}, WXKEY = "osaka-wx-v1";
+function wxIcon(c){
+  if(c === 0) return ["☀️","Clear"]; if(c === 1) return ["🌤","Mostly sunny"]; if(c === 2) return ["⛅","Partly cloudy"]; if(c === 3) return ["☁️","Cloudy"];
+  if(c === 45 || c === 48) return ["🌫","Fog"]; if(c >= 51 && c <= 57) return ["🌦","Drizzle"]; if(c >= 61 && c <= 67) return ["🌧","Rain"];
+  if(c >= 71 && c <= 77) return ["🌨","Snow"]; if(c >= 80 && c <= 82) return ["🌦","Showers"]; if(c === 85 || c === 86) return ["🌨","Snow showers"];
+  if(c >= 95) return ["⛈","Thunderstorm"]; return ["🌡",""];
+}
+function wxFor(day){ return WX["2026-12-" + day]; }
+function loadWeather(){
+  try{ var c = JSON.parse(lsGet(WXKEY, "null")); if(c && c.days){ WX = c.days; if(Date.now() - c.t < 3 * 3600e3) return; } }catch(e){}
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=34.6937&longitude=135.5023&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16")
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j.daily) return; var dd = j.daily, days = {};
+      dd.time.forEach(function(t, i){ days[t] = {c:dd.weather_code[i], hi:Math.round(dd.temperature_2m_max[i]), lo:Math.round(dd.temperature_2m_min[i]), p:dd.precipitation_probability_max[i]}; });
+      WX = days; lsSet(WXKEY, JSON.stringify({t:Date.now(), days:days}));
+      renderStrip(); if(!editing) renderDay();
+    }).catch(function(){});
+}
+
+/* ---------- Plan ---------- */
+var strip = document.getElementById("strip"), dayEl = document.getElementById("day"), sel = 0, td = -1;
+function findToday(){ var o = osaka(), t = -1; if(o.y === 2026 && o.mo === 12){ DAYS.forEach(function(x, i){ if(x.d === o.d) t = i; }); } return t; }
+td = findToday(); if(td >= 0) sel = td;
 function getDay(i){ var b = DAYS[i], o = S.d[b.d]; return o ? Object.assign({}, b, o) : b; }
 function ev(s){ return esc(s || "").replace(/"/g, "&quot;"); }
 function val(id){ return document.getElementById(id).value; }
+function lines(id){ return val(id).split("\n").map(function(z){ return z.trim(); }).filter(Boolean); }
+function curSlot(){ var h = osaka().h; return h < 12 ? "m" : h < 17 ? "a" : "ev"; }
 
 function renderStrip(){
   strip.innerHTML = "";
   DAYS.forEach(function(x, i){
-    var b = document.createElement("button");
+    var b = document.createElement("button"), w = wxFor(x.d);
     b.className = "dc" + (i === sel ? " on" : "") + (i === td ? " td" : "");
-    b.innerHTML = x.w + "<b>" + x.d + "</b>";
+    b.innerHTML = x.w + "<b>" + x.d + "</b><span class=\"wx\">" + (w ? wxIcon(w.c)[0] : "") + "</span>";
+    if(w) b.title = wxIcon(w.c)[1] + ", " + w.hi + "° / " + w.lo + "°";
     b.onclick = function(){ sel = i; renderStrip(); renderDay(); };
     strip.appendChild(b);
   });
 }
 
 function editForm(x){
-  return '<div class="card ed"><label>Title</label><input id="e_t" value="' + ev(x.t) + '"><label>Time or note</label><input id="e_h" value="' + ev(x.hrs) + '"><label>Steps, one per line</label><textarea id="e_s" rows="8">' + esc((x.s || []).join("\n")) + '</textarea><label>Weather plan B</label><textarea id="e_r" rows="3">' + esc(x.r || "") + '</textarea><label>Good to know</label><textarea id="e_tip" rows="3">' + esc(x.tip || "") + '</textarea></div><button class="cta" id="save">Save changes</button><button class="cta g" id="rst">Reset day to original</button>';
+  var h = '<div class="card ed"><label>Title</label><input id="e_t" value="' + ev(x.t) + '"><label>Time or note</label><input id="e_h" value="' + ev(x.hrs) + '">';
+  SLOTS.forEach(function(s){ h += '<label>' + s[1] + ', one step per line</label><textarea id="e_' + s[0] + '" rows="5">' + esc((x[s[0]] || []).join("\n")) + '</textarea>'; });
+  h += '<label>Weather plan B</label><textarea id="e_r" rows="3">' + esc(x.r || "") + '</textarea><label>Good to know</label><textarea id="e_tip" rows="3">' + esc(x.tip || "") + '</textarea></div><button class="cta" id="save">Save changes</button><button class="cta g" id="rst">Reset day to original</button>';
+  return h;
 }
 
 function renderDay(){
-  var x = getDay(sel);
+  var x = getDay(sel), w = wxFor(x.d);
   var h = '<article class="hero" style="background:linear-gradient(145deg,' + x.g[0] + ',' + x.g[1] + ')"><div class="art">' + x.e + '</div>';
-  h += '<div class="tags"><span class="tag">' + (x.k === "in" ? "Indoor" : "Outdoor") + '</span>' + (x.b ? '<span class="tag">' + esc(x.b) + '</span>' : '') + '</div>';
-  h += '<h2>' + esc(x.t) + '</h2><p>' + x.w + ' ' + x.d + ' Dec · ' + esc(x.hrs) + '</p></article>';
+  h += '<div class="tags"><span class="tag">' + (x.k === "in" ? "Indoor" : "Outdoor") + '</span>' + (x.b ? '<span class="tag">' + esc(x.b) + '</span>' : '');
+  if(w) h += '<span class="tag">' + wxIcon(w.c)[0] + ' ' + w.hi + '° / ' + w.lo + '°' + (w.p != null ? ' · ' + w.p + '% rain' : '') + '</span>';
+  h += '</div><h2>' + esc(x.t) + '</h2><p>' + x.w + ' ' + x.d + ' Dec · ' + esc(x.hrs) + '</p></article>';
   h += '<a class="cta" target="_blank" rel="noopener" href="' + dir(x.q) + '">Get directions</a>';
   h += '<div class="links"><a target="_blank" rel="noopener" href="' + dir(x.q, HOME) + '">From Airbnb</a><a target="_blank" rel="noopener" href="' + srch(x.q) + '">Open map</a>';
   if(x.l) h += '<a target="_blank" rel="noopener" href="' + x.l + '">' + esc(x.lt) + '</a>';
   h += '</div>';
+  h += '<div class="ptimes">' + prayers(2026, 12, x.d).map(function(p){ return '<div>' + p.n + '<b>' + fmtS(p.t) + '</b></div>'; }).join("") + '</div>';
   if(editing){
     h += editForm(x);
   } else {
-    h += '<h3 class="cap">The day</h3><div class="card"><ol class="tl">' + x.s.map(function(s){ return "<li><span>" + esc(s) + "</span></li>"; }).join("") + '</ol></div>';
+    var isToday = sel === td, cs = curSlot();
+    SLOTS.forEach(function(s){
+      var arr = x[s[0]] || []; if(!arr.length) return;
+      h += '<h3 class="cap">' + s[1] + (isToday && cs === s[0] ? ' <span class="now">NOW</span>' : '') + '</h3><div class="card"><ol class="tl">';
+      h += arr.map(function(t){ return '<li' + (t.indexOf("🕌") === 0 ? ' class="pr"' : '') + '><span>' + esc(t) + '</span></li>'; }).join("");
+      h += '</ol></div>';
+    });
     if(x.r){
       h += '<details><summary>Weather plan B</summary><div class="in">' + esc(x.r);
       if(x.rq) h += '<div class="chips2" style="margin-top:10px"><a target="_blank" rel="noopener" href="' + dir(x.rq) + '">Directions to backup</a></div>';
@@ -243,7 +412,7 @@ function renderDay(){
     }
     if(x.tip) h += '<details><summary>Good to know</summary><div class="in">' + esc(x.tip) + '</div></details>';
     h += '<details><summary>Near here</summary><div class="in"><div class="chips2">';
-    [["Nursing room", "nursing room near " + x.q], ["Restaurants", "family restaurant near " + x.q], ["Konbini", "convenience store near " + x.q], ["Restrooms", "family restroom near " + x.q]].forEach(function(p){
+    [["Prayer room", "prayer room near " + x.q], ["Halal food", "halal restaurant near " + x.q], ["Nursing room", "nursing room near " + x.q], ["Restaurants", "family restaurant near " + x.q], ["Konbini", "convenience store near " + x.q], ["Restrooms", "family restroom near " + x.q]].forEach(function(p){
       h += '<a target="_blank" rel="noopener" href="' + srch(p[1]) + '">' + p[0] + '</a>';
     });
     h += '</div></div></details>';
@@ -251,16 +420,17 @@ function renderDay(){
   dayEl.innerHTML = h;
   if(editing){
     document.getElementById("save").onclick = function(){
-      var v = {t:val("e_t"), hrs:val("e_h"), s:val("e_s").split("\n").map(function(z){ return z.trim(); }).filter(Boolean), r:val("e_r").trim(), tip:val("e_tip").trim()};
-      S.d[x.d] = v; put({["d" + x.d]: JSON.stringify(v)}); exitEdit();
+      var v = {t:val("e_t"), hrs:val("e_h"), m:lines("e_m"), a:lines("e_a"), ev:lines("e_ev"), r:val("e_r").trim(), tip:val("e_tip").trim()};
+      S.d[x.d] = v; put({["p" + x.d]: JSON.stringify(v)}); exitEdit();
     };
     document.getElementById("rst").onclick = function(){
-      delete S.d[x.d]; put({["d" + x.d]: fs.deleteField()}); exitEdit();
+      delete S.d[x.d]; put({["p" + x.d]: fs.deleteField()}); exitEdit();
     };
   }
 }
 function exitEdit(){ editing = false; document.getElementById("editBtn").textContent = "✏️ Edit"; renderDay(); renderCheck(); }
 
+/* ---------- Packing ---------- */
 function delItem(id){
   if(!db){ setStat("Needs a connection", "#ff3b30"); return; }
   if(id.charAt(0) === "c"){ S.hidden[id] = true; put({["hidden." + id]: true}); }
@@ -294,11 +464,12 @@ function renderCheck(){
   document.getElementById("newItem").onkeydown = function(e){ if(e.key === "Enter") add(); };
 }
 
+/* ---------- Sync ---------- */
 function onSnap(s){
   var d = s.exists() ? s.data() : {}, m = s.metadata;
   if(!s.exists() && !m.fromCache){ fs.setDoc(ref, {created: Date.now()}, {merge:true}); }
   S.checked = d.checked || {}; S.custom = d.custom || {}; S.hidden = d.hidden || {}; S.d = {};
-  DAYS.forEach(function(x){ var v = d["d" + x.d]; if(v){ try{ S.d[x.d] = JSON.parse(v); }catch(e){} } });
+  DAYS.forEach(function(x){ var v = d["p" + x.d]; if(v){ try{ S.d[x.d] = JSON.parse(v); }catch(e){} } });
   if(!navigator.onLine || m.fromCache) setStat("Offline. Will sync");
   else if(m.hasPendingWrites) setStat("Syncing…");
   else setStat("Live", "#34c759");
@@ -320,7 +491,9 @@ document.getElementById("editBtn").onclick = function(){
   if(!db){ setStat("Needs a connection", "#ff3b30"); return; }
   editing = !editing; this.textContent = editing ? "✓ Done" : "✏️ Edit"; renderDay(); renderCheck();
 };
-var NEAR = [["🍼","Nursing room","授乳室","nursing room"],["🧷","Diaper change","おむつ替え","diaper changing room"],["🚻","Family restroom","多目的トイレ","family restroom"],["💊","Pharmacy","薬局","pharmacy drugstore"],["🛒","Supermarket","スーパー","supermarket"],["🏪","Konbini","コンビニ","convenience store"],["🍜","Family dining","ファミレス","family restaurant"],["🏥","Hospital","病院","hospital"]];
+
+/* ---------- Nearby, Eats, Prayer places ---------- */
+var NEAR = [["🕌","Prayer room","礼拝室","prayer room"],["🥙","Halal food","ハラール","halal restaurant"],["🍼","Nursing room","授乳室","nursing room"],["🧷","Diaper change","おむつ替え","diaper changing room"],["🚻","Family restroom","多目的トイレ","family restroom"],["💊","Pharmacy","薬局","pharmacy drugstore"],["🛒","Supermarket","スーパー","supermarket"],["🏪","Konbini","コンビニ","convenience store"],["🍜","Family dining","ファミレス","family restaurant"],["🏥","Hospital","病院","hospital"]];
 var tl = document.getElementById("tiles");
 NEAR.forEach(function(n){
   var a = document.createElement("a");
@@ -329,7 +502,9 @@ NEAR.forEach(function(n){
   tl.appendChild(a);
 });
 
+function rowLink(p){ return '<a class="row" target="_blank" rel="noopener" href="' + srch(p[1]) + '"><div>' + esc(p[0]) + (p[2] ? '<small>' + esc(p[2]) + '</small>' : '') + '</div></a>'; }
 var EATS = [
+ {h:"Halal and Muslim-friendly",n:"Status can change. Look for the certificate or ask.",i:[["Chibo, Dotonbori","Chibo Dotonbori Muslim friendly okonomiyaki","Muslim-friendly okonomiyaki, 7F"],["Namba-tei","Namba-tei halal wagyu Soemoncho Osaka","Halal wagyu burgers and steak"],["MOMO's Cafe & Halal Restaurant","MOMO's Cafe Halal Restaurant Namba","Namba"],["Zerohachi and Diner585, OCAT","OCAT Namba halal Diner585","Halal yakiniku and bowls. Prayer room for diners"],["Naritaya Osaka","Naritaya Osaka halal ramen","Halal ramen near Dotonbori"],["Shinjuku-tei Umeda","Shinjuku-tei Umeda halal wagyu","Halal wagyu and gyukatsu, Sonezaki"],["Osaka Halal Mughal","Osaka Halal Mughal Higobashi","Near Higobashi and Nakanoshima"],["Aarti Abeno Lucias","Aarti Abeno Lucias","Halal Indian, Tennoji"]]},
  {h:"Onigiri",i:[["Onigiri Gorichan","Onigiri Gorichan"],["Musubi Zushi, Nankai Namba","Musubi Zushi Nankai Namba"],["Onigiri-ya Hitotsubu, Namba Walk","Onigiri-ya Hitotsubu Namba Walk"],["Konbini near me","convenience store near me"]]},
  {h:"Takoyaki. Cool it and cut it small for your toddler.",i:[["Aizuya, Namba","Aizuya Namba"],["Takoyaki Doraku Wanaka, Dotonbori","Takoyaki Doraku Wanaka Dotonbori"],["Takoya Dotonbori Kukuru","Takoya Dotonbori Kukuru Honten"],["Honke Otako, Hozenji","Honke Otako Hozenji"],["Takoriki, Amerikamura","Takoriki Amerikamura"]]},
  {h:"Markets and street food",i:[["Kuromon Ichiba Market","Kuromon Ichiba Market"],["Naniwa Kuishinbo Yokocho, Tempozan","Naniwa Kuishinbo Yokocho Tempozan Marketplace"],["Shinsekai","Shinsekai Osaka"]]},
@@ -337,11 +512,14 @@ var EATS = [
 ];
 var el = document.getElementById("eatsList");
 EATS.forEach(function(g){
-  var h = '<h3 class="cap">' + esc(g.h) + '</h3><div class="grp">';
-  g.i.forEach(function(p){ h += '<a class="row" target="_blank" rel="noopener" href="' + srch(p[1]) + '">' + esc(p[0]) + '</a>'; });
+  var h = '<h3 class="cap">' + esc(g.h) + '</h3>' + (g.n ? '<p class="sub" style="margin-top:-2px">' + esc(g.n) + '</p>' : '') + '<div class="grp">';
+  g.i.forEach(function(p){ h += rowLink(p); });
   el.insertAdjacentHTML("beforeend", h + "</div>");
 });
+var PRAY = [["Namba City, B1F","Namba City Osaka","11:30am–8pm. Get the door code at the B1F info desk"],["Tempozan Marketplace, 3F","Tempozan Marketplace","Next to Kaiyukan"],["Osaka Station City","Osaka Station City prayer room","Separate rooms with wudu area"],["Kansai Airport","Kansai International Airport prayer room","Several rooms. Ask at information"],["Osaka Masjid","Osaka Masjid","Mosque with a halal grocery downstairs"]];
+document.getElementById("prayList").innerHTML = PRAY.map(rowLink).join("");
 
+/* ---------- Tabs and theme ---------- */
 document.querySelectorAll("nav button").forEach(function(b){
   b.onclick = function(){
     document.querySelectorAll("nav button").forEach(function(x){ x.classList.toggle("on", x === b); });
@@ -350,13 +528,111 @@ document.querySelectorAll("nav button").forEach(function(b){
   };
 });
 var root = document.documentElement, tb = document.getElementById("theme");
-function setTheme(t){ root.setAttribute("data-theme", t); tb.textContent = t === "dark" ? "☀️ Light" : "🌙 Dark"; try{ localStorage.setItem("osaka-theme", t); }catch(e){} }
-var st = "light";
-try{ st = localStorage.getItem("osaka-theme") || "light"; }catch(e){}
-setTheme(st);
+function setTheme(t){ root.setAttribute("data-theme", t); tb.textContent = t === "dark" ? "☀️ Light" : "🌙 Dark"; lsSet("osaka-theme", t); }
+setTheme(lsGet("osaka-theme", "light"));
 tb.onclick = function(){ setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); };
 
-renderStrip(); renderDay(); renderCheck(); initSync();
+/* ---------- Welcome and greeting ---------- */
+var ME = lsGet("osaka-me", ""), wel = document.getElementById("welcome"), whoSel = document.getElementById("who"), cont = document.getElementById("cont");
+function enter(name){
+  ME = name; lsSet("osaka-me", name); wel.classList.add("out");
+  setTimeout(function(){ wel.hidden = true; }, 400);
+  tick(true); window.scrollTo(0, 0);
+}
+function showWelcome(){
+  whoSel.value = "";
+  if(ME){ cont.hidden = false; cont.textContent = "Continue as " + ME + " ›"; } else cont.hidden = true;
+  wel.hidden = false; wel.classList.remove("go");
+  requestAnimationFrame(function(){ wel.classList.remove("out"); playHello(); });
+}
+function playHello(){
+  var go = function(){ void wel.offsetWidth; wel.classList.add("go"); };
+  var t = setTimeout(go, 1500);
+  if(document.fonts && document.fonts.load){ document.fonts.load('150px "Pacifico"').then(function(){ clearTimeout(t); go(); }, function(){}); }
+}
+whoSel.onchange = function(){ if(whoSel.value) enter(whoSel.value); };
+cont.onclick = function(){ enter(ME); };
+document.getElementById("swap").onclick = showWelcome;
+if(ME){ wel.hidden = true; wel.classList.add("out"); } else showWelcome();
+
+var GREET = [
+  [5, 12, "Good morning", "☀️", ["Breakfast first, then adventure.", "Ohayō! Big day ahead.", "Coffee for the grown-ups, onigiri for everyone."]],
+  [12, 17, "Good afternoon", "🌤", ["Hope the little ones got a nap.", "Snack break, anyone?", "Halfway through the day. Pace yourselves."]],
+  [17, 21, "Good evening", "🌆", ["Remember: home by 8.", "Lights are on. Enjoy the city.", "Dinner time. What's the plan?"]],
+  [21, 29, "Hey night owl", "🌙", ["Rest up. Tomorrow's another big one.", "Kids asleep? Time for you to sleep too.", "Oyasumi. See you in the morning."]]
+];
+function greeting(){
+  var h = new Date().getHours(), hh = h < 5 ? h + 24 : h, g = GREET[0];
+  GREET.forEach(function(x){ if(hh >= x[0] && hh < x[1]) g = x; });
+  var pick = g[4][(new Date().getDate() + (ME || "").length) % g[4].length];
+  return {t: g[2] + ", " + (ME || "there") + " " + g[3], s: pick};
+}
+
+/* ---------- Prayer UI and alerts ---------- */
+var pcard = document.getElementById("pcard"), prayBtn = document.getElementById("prayBtn");
+var FIRED = {}; try{ FIRED = JSON.parse(lsGet("osaka-fired", "{}")); }catch(e){}
+function inTrip(o){ return o.y === 2026 && o.mo === 12 && o.d >= 23 && o.d <= 30; }
+function nextPrayer(){
+  var o = osaka(), now = o.h * 60 + o.mi, list = prayers(o.y, o.mo, o.d);
+  for(var i = 0; i < list.length; i++){ if(list[i].t > now) return {p:list[i], left:list[i].t - now, list:list, now:now}; }
+  var t = zoned(33), l2 = prayers(t.y, t.mo, t.d);
+  return {p:l2[0], left:l2[0].t + 1440 - now, list:list, now:now, tmr:true};
+}
+function leftTxt(m){ if(m < 60) return m + " min"; var h = Math.floor(m / 60), r = m % 60; return h + "h" + (r ? " " + r + "m" : ""); }
+function renderPrayer(){
+  var n = nextPrayer();
+  prayBtn.textContent = "🕌 " + n.p.n + " " + fmt(n.p.t) + " · in " + leftTxt(n.left);
+  if(pcard.hidden) return;
+  var on = lsGet("osaka-push", "") === "1" && "Notification" in window && Notification.permission === "granted";
+  var h = '<div class="note" style="margin:10px 0 0">' + (inTrip(osaka()) ? 'Today in Osaka' : 'Osaka, 23 Dec (first day)') + '</div>' + n.list.map(function(p){ var nx = !n.tmr && p.n === n.p.n; return '<div class="row' + (nx ? ' nx' : '') + '"><b>' + p.n + '</b><span>' + fmt(p.t) + (nx ? ' · next' : '') + '</span></div>'; }).join("");
+  h += '<p class="note">Osaka time. A reminder pops up 10 minutes before each prayer and at the time itself, from 23 to 30 Dec, while the app is open.</p>';
+  h += '<div class="acts"><button id="pushBtn">' + (on ? "Phone alerts on ✓" : "Turn on phone alerts") + '</button><button id="testBtn">Preview reminder</button></div>';
+  pcard.innerHTML = h;
+  document.getElementById("pushBtn").onclick = function(){
+    if(!("Notification" in window)){ toast("🕌", "Not supported here", "This browser can't show phone alerts. In-app reminders still work."); return; }
+    if(on){ lsSet("osaka-push", "0"); renderPrayer(); return; }
+    Notification.requestPermission().then(function(r){ lsSet("osaka-push", r === "granted" ? "1" : "0"); renderPrayer(); });
+  };
+  document.getElementById("testBtn").onclick = function(){ toast("🕌", "Asar in 10 minutes", "This is how reminders will look."); };
+}
+prayBtn.onclick = function(){ pcard.hidden = !pcard.hidden; renderPrayer(); };
+
+var tEl = document.getElementById("toast"), tTimer = null;
+function toast(icon, title, text, push){
+  document.getElementById("tIcon").textContent = icon; document.getElementById("tTitle").textContent = title; document.getElementById("tText").textContent = text;
+  tEl.classList.add("show"); clearTimeout(tTimer); tTimer = setTimeout(function(){ tEl.classList.remove("show"); }, 15000);
+  if(push && lsGet("osaka-push", "") === "1" && "Notification" in window && Notification.permission === "granted"){ try{ new Notification(title, {body:text}); }catch(e){} }
+  if(push && navigator.vibrate){ try{ navigator.vibrate([120, 60, 120]); }catch(e){} }
+}
+tEl.onclick = function(){ tEl.classList.remove("show"); };
+function checkAlerts(){
+  var o = osaka(); if(!inTrip(o)) return;
+  var now = o.h * 60 + o.mi, day = o.mo + "-" + o.d, changed = false;
+  prayers(o.y, o.mo, o.d).forEach(function(p){
+    var kPre = day + p.n + "pre", kAt = day + p.n + "at";
+    if(now >= p.t && now < p.t + 20 && !FIRED[kAt]){ FIRED[kAt] = FIRED[kPre] = 1; changed = true; toast("🕌", "It's " + p.n + " time", fmt(p.t) + " in Osaka. Find a prayer room in the Nearby tab.", true); }
+    else if(now >= p.t - 10 && now < p.t && !FIRED[kPre]){ FIRED[kPre] = 1; changed = true; toast("🕌", p.n + " in " + (p.t - now) + " min", "At " + fmt(p.t) + ". Time to find a quiet spot.", true); }
+  });
+  if(changed) lsSet("osaka-fired", JSON.stringify(FIRED));
+}
+
+/* ---------- Live clock ---------- */
+var lastMin = -1, lastSlot = "";
+function tick(force){
+  var o = osaka(), k = zoned(8);
+  var clk = "🕘 Osaka " + fmt(o.h * 60 + o.mi) + " · KL " + fmt(k.h * 60 + k.mi);
+  document.getElementById("clock").textContent = clk;
+  document.getElementById("wclock").textContent = "Osaka " + fmt(o.h * 60 + o.mi) + " · KL " + fmt(k.h * 60 + k.mi);
+  if(o.mi === lastMin && !force) return;
+  lastMin = o.mi;
+  var g = greeting(); document.getElementById("greet").textContent = g.t; document.getElementById("greetSub").textContent = g.s;
+  renderPrayer(); checkAlerts();
+  var t = findToday(), s = curSlot();
+  if(t !== td || s !== lastSlot){ var follow = sel === td; td = t; lastSlot = s; if(follow && td >= 0) sel = td; renderStrip(); if(!editing) renderDay(); }
+}
+
+renderStrip(); renderDay(); renderCheck(); tick(true); setInterval(tick, 1000);
+loadWeather(); setInterval(loadWeather, 3 * 3600e3); initSync();
 </script>
 </body>
 </html>
