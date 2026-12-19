@@ -51,6 +51,9 @@ main{max-width:560px;margin:0 auto;padding:0 16px}
 .strip::-webkit-scrollbar{display:none}
 #greet{font-size:clamp(27px,8vw,34px);text-wrap:balance}
 .nw{white-space:nowrap}
+.sug{display:inline-block;margin:0;padding:2px 8px;border-radius:999px;background:#fff1b8;color:#7a5a00;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.4;white-space:nowrap}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sug{background:rgba(255,214,10,.2);color:#f3d77a}}
+:root[data-theme="dark"] .sug{background:rgba(255,214,10,.2);color:#f3d77a}
 .jump{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;margin:8px -16px 0;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);scrollbar-width:none}
 .jump::-webkit-scrollbar{display:none}
 .jc{flex:0 0 auto;height:34px;padding:0 13px;border-radius:999px;border:.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px -apple-system,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -159,7 +162,7 @@ button.stop{cursor:pointer;-webkit-tap-highlight-color:transparent}
 button.stop:active{background:var(--soft)}
 .stop .ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:20px}
 .stop .tx{flex:1;min-width:0}
-.stop b{display:block;font-weight:600;font-size:16px}
+.stop b{display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;font-weight:600;font-size:16px}
 .stop small{display:block;color:var(--mut);font-size:14px;margin-top:1px}
 .stop .chev{color:var(--mut);font-size:24px;line-height:1}
 .stop.pr{padding-top:9px;padding-bottom:9px}
@@ -187,7 +190,7 @@ button.stop:active{background:var(--soft)}
 .nx-cap{font-size:12px;font-weight:600;color:var(--acc);letter-spacing:.05em;text-transform:uppercase}
 .nx-row{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:10px 0 14px;cursor:pointer}
 .nx-row .ic{flex:none;width:44px;height:44px;border-radius:13px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:22px}
-.nx-row .tx{flex:1;min-width:0}.nx-row b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em}.nx-row small{display:block;color:var(--mut);font-size:14px}
+.nx-row .tx{flex:1;min-width:0}.nx-row b{display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;font-size:19px;font-weight:600;letter-spacing:-.01em}.nx-row small{display:block;color:var(--mut);font-size:14px}
 .nx-row .chev{color:var(--mut);font-size:24px}
 .next .cta{margin:0;padding:13px}
 .vote{background:var(--card);border-radius:20px;padding:16px;margin-top:14px}
@@ -212,6 +215,7 @@ button.stop:active{background:var(--soft)}
 #sheet textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:16px;line-height:1.45;font-family:inherit;background:var(--card);color:var(--ink);margin:14px 0 0}
 .dnote{color:var(--mut);font-size:15px;margin:14px 6px 0;line-height:1.4}
 .avs-in{display:inline-flex;gap:3px;margin-left:8px;vertical-align:2px}
+.stop b .avs-in,.nx-row b .avs-in{margin-left:0;vertical-align:baseline}
 .avs-in .av{width:18px;height:18px;font-size:10px}
 .stop.add .ic{background:none;color:var(--acc);font-size:22px}
 .stop.add b{color:var(--acc);font-weight:500}
@@ -550,35 +554,35 @@ var DAYS = [
      ],
   ph:"ev", phFor:AA,
   ev:[{ic:"✈️",n:"Overnight flight from KL",s:"The rest of the family flies tonight",who:UNJ}]},
- {d:24,w:"Thu",t:"Everyone's here. Christmas Eve in Umeda",e:"🎄",g:["#f59e6b","#ec6f8a"],k:"in",q:"Umeda Sky Building",hrs:"Full day out",mt:"the Grand Front Osaka entrance on the station side",
+ {d:24,w:"Thu",t:"Everyone's here. Christmas Eve in Umeda",e:"🎄",g:["#f59e6b","#ec6f8a"],k:"out",q:"Umeda Sky Building",hrs:"Full day out",mt:"the Grand Front Osaka entrance on the station side",
   m:[{ic:"🛬",n:"Land at Kansai Airport",s:"Buy ICOCA cards. Under-6s ride free",q:"Kansai International Airport",who:UNJ,w:"flight",d:"Buy ICOCA cards at the station. Children under 6 ride free. There are prayer rooms in the terminal if you need one."},
      {tm:"10:30",ic:"🏠",n:"Drop bags at the Airbnb",s:"Freshen up. Adam and Akhidah are waiting",q:HOMEQ}],
-  a:[{tm:"12:15",ic:"🥩",n:"OCAT, Namba",s:"Halal lunch on the way north",q:"OCAT Namba",d:"Zerohachi yakiniku or Diner585, right on the Midosuji line between the Airbnb and Umeda. Diner585 has a prayer room for its diners, so you can pray Zohor here."},
-     {pr:["Zohor"],n:"Diner585, OCAT",q:"OCAT Namba",d:"Diner585's prayer room is for its customers."},
-     {tm:"2:00",ic:"🛍",n:"Grand Front Osaka",s:"Browse while the little ones nap",q:"Grand Front Osaka"},
+  a:[{pr:["Zohor"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN},
+     {tm:"12:45",ic:"🥩",sg:1,n:"Shinjuku-tei Umeda",s:"Halal wagyu gyukatsu, close to Nakazakicho",q:"Shinjuku-tei Umeda halal",d:"On the 7th floor of Pont Nouveau, about 260 m from Higashi-Umeda Station and a couple of minutes by train from Nakazakicho. Halal wagyu cutlet and yakiniku, with no alcohol served. It has no confirmed prayer room, so pray Zohor first. Book ahead for Christmas Eve."},
+     {tm:"2:00",ic:"🛍",n:"Nakazakicho",s:"Quiet lanes of old houses, cafes and small shops",q:"Nakazakicho",d:"A calm residential neighbourhood of old wooden houses turned into cafes, vintage and craft shops, a short train ride from Umeda. Most shops open around noon, and hours and closing days vary by shop. The lanes are narrow, so a carrier can be easier than the stroller. Small shops often take cash only. About an hour is plenty."},
      {pr:["Asar"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN}],
   ev:[{tm:"4:15",ic:"🌇",n:"Umeda Sky Building",s:"Sunset from the Floating Garden",q:"Umeda Sky Building",d:"The open-air rooftop deck looks right across Osaka. Sunset is around 4:55pm. Downstairs, the Christmas market at Wonder Square runs until 25 Dec."},
       {pr:["Maghrib"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN},
-      {tm:"6:00",ic:"🍛",n:"Osaka Halal Mughal",s:"Halal dinner near Higobashi",q:"Osaka Halal Mughal Higobashi"},
+      {tm:"6:00",ic:"🍛",sg:1,n:"Osaka Halal Mughal",s:"Halal-certified Pakistani, near Higobashi",q:"Osaka Halal Mughal Higobashi",d:"A halal-certified Pakistani restaurant with a prayer room, in the Dojima underground arcade."},
       {tm:"7:00",ic:"🏠",n:"Head home",s:"Isyak at home. Early night",q:HOMEQ}],
-  r:"Mostly indoors. If it's wet, skip the open-air deck and stay longer in Grand Front Osaka.",tip:"Ask your host about the nearest nursing room and supermarket."},
+  r:"If it's wet, skip Nakazakicho and the open-air deck. Browse indoors at Grand Front Osaka instead.",rq:"Grand Front Osaka",tip:"Ask your host about the nearest nursing room and supermarket."},
  {d:25,w:"Fri",t:"Kids Plaza and the last night of the lights",e:"🧸",g:["#4f8cff","#7a5cff"],k:"in",q:"Kids Plaza Osaka",hrs:"Kids Plaza 9:30–17:00",mt:"the Kids Plaza ticket counter. Tonight, the front steps of the Central Public Hall",
   m:[{tm:"9:30",ic:"🧸",n:"Kids Plaza Osaka",s:"Quietest hour at opening",q:"Kids Plaza Osaka",d:"Padded toddler zones and a climbing castle. The nursing room is on 4F, in the Peek-a-boo area. Closed 28 Dec–2 Jan."}],
-  a:[{tm:"11:45",ic:"🍙",n:"Onigiri Gorichan",s:"Lunch. Expect a queue",q:"Onigiri Gorichan",d:"In Nakazakicho, about 10 minutes' walk from Kids Plaza. Go early."},
+  a:[{tm:"11:45",ic:"🍙",sg:1,n:"Onigiri Gorichan",s:"Lunch. Expect a queue",q:"Onigiri Gorichan",d:"The main shop is a minute from Nakazakicho Station. From Kids Plaza, ride the Tanimachi line from Tenjinbashisuji 6-chome. Go early."},
      {tm:"1:30",ic:"🏮",n:"Tenjinbashisuji shopping street",s:"A long covered arcade next to Kids Plaza",q:"Tenjinbashisuji Shopping Street",d:"Snacks, small shops and plenty of local life. It's covered, so it works in any weather."},
      {pr:["Zohor","Asar"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN},
      {pr:["Maghrib"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN}],
   ev:[{tm:"5:30",ic:"✨",n:"Nakanoshima light show",s:"Last night. Shows every 12 min",q:"Osaka City Central Public Hall",d:"Tonight is the final night of the projection shows on the Central Public Hall. Each lasts 10 minutes. Walk on past the lit-up City Hall and the tree-lined Nakanoshima street."},
-      {tm:"6:30",ic:"🥩",n:"Shinjuku-tei Umeda",s:"Halal wagyu and gyukatsu",q:"Shinjuku-tei Umeda halal"},
+      {tm:"6:30",ic:"🥩",sg:1,n:"Shinjuku-tei Umeda",s:"Halal wagyu and gyukatsu",q:"Shinjuku-tei Umeda halal"},
       {tm:"7:15",ic:"🏠",n:"Head home",s:"Isyak at home",q:HOMEQ}],
   r:"The lights are outdoors. In heavy rain, watch one show and go straight to dinner."},
  {d:26,w:"Sat",t:"Tennoji Zoo",e:"🦒",g:["#2e9d63","#6cb43a"],k:"out",q:"Tennoji Zoo",hrs:"9:30–17:00, closed Mondays",mt:"the zoo gate we came in by",
   m:[{tm:"9:30",ic:"🦒",n:"Tennoji Zoo",s:"Preschoolers are free",q:"Tennoji Zoo",d:"Do the savanna zone and the elephants first, while the animals are active. Closed Mondays and 29 Dec–1 Jan."}],
   a:[{tm:"12:00",ic:"🧺",n:"Tennoji Park picnic",s:"Konbini onigiri on the lawn",q:"Tennoshiba Tennoji Park",d:"Tennoshiba has a big lawn and a playground for the toddler to run around."},
      {pr:["Zohor","Asar"],n:"Ask at Abeno Harukas",q:"Abeno Harukas",d:"There's no confirmed prayer room here. The information desk may offer a quiet room."},
-     {tm:"2:30",ic:"🗼",n:"Shinsekai and Tsutenkaku",s:"A quick look on the way out",q:"Tsutenkaku"}],
+     {tm:"2:30",ic:"🗼",n:"Shinsekai and Tsutenkaku",s:"A quick look on the way out",q:"Tsutenkaku",d:"Daytime only. Stay on the busy streets around Tsutenkaku and keep bags zipped. The streets south of Dobutsuen-mae and Shin-Imamiya stations are rougher, so skip those."}],
   ev:[{tm:"4:30",ic:"🌇",n:"Harukas 300",s:"Watch the city light up",q:"Harukas 300 observation deck",d:"Sunset is around 4:55pm. Pray Maghrib once you're back down."},
-      {tm:"6:00",ic:"🍛",n:"Aarti, Abeno Lucias",s:"Halal Indian dinner",q:"Aarti Abeno Lucias"},
+      {tm:"6:00",ic:"🍛",sg:1,n:"Aarti, Abeno Lucias",s:"Halal Indian dinner",q:"Aarti Abeno Lucias"},
       {tm:"7:00",ic:"🏠",n:"Head home",s:"Only a short ride",q:HOMEQ}],
   r:"Rain or very cold: skip the zoo and spend the day at Abeno Harukas.",rq:"Abeno Harukas",tip:"Dress the kids in layers and bring the stroller rain cover."},
  {d:27,w:"Sun",t:"Osaka Castle and Midosuji lights",e:"🏯",g:["#e0605a","#f0a04b"],k:"out",q:"Osaka Castle Park",hrs:"Castle tower 9:00–17:00",nt:"Adam's last day. He flies home today.",mt:"the castle tower entrance. Tonight, the Glico sign at Ebisubashi",
@@ -589,7 +593,7 @@ var DAYS = [
      {tm:"1:30",ic:"🏠",n:"Home for the nap",s:"Zohor and Asar at home",q:HOMEQ}],
   ev:[{tm:"4:30",ic:"✨",n:"Midosuji Illumination",s:"Walk from Shinsaibashi to Namba",q:"Shinsaibashi Station",d:"The trees along Midosuji are lit every evening until 31 Dec. Start at Shinsaibashi and stroll south."},
       {pr:["Maghrib"],n:"Namba City, B1F",q:"Namba City",d:NC},
-      {tm:"5:45",ic:"🥞",n:"Chibo, Dotonbori",s:"Muslim-friendly okonomiyaki, 7F",q:"Chibo Dotonbori"},
+      {tm:"5:45",ic:"🥞",sg:1,n:"Chibo, Dotonbori",s:"Muslim-friendly okonomiyaki, 7F",q:"Chibo Dotonbori"},
       {tm:"7:00",ic:"🏠",n:"Head home",s:"Via the Glico sign",q:HOMEQ}],
   r:"Rain: go to Grand Front Osaka in Umeda. Check that its kids' play centre is open.",rq:"Grand Front Osaka"},
  {d:28,w:"Mon",t:"Universal Studios Japan",e:"🎢",g:["#7c4dff","#ec4899"],k:"out",q:"Universal Studios Japan",hrs:"Hours vary by day",l:"https://www.usj.co.jp/web/en/us",lt:"USJ site",mt:"the Universal Globe at the entrance",
@@ -599,29 +603,30 @@ var DAYS = [
   a:[{pr:["Zohor","Asar"],n:"Ask Guest Services",q:"Universal Studios Japan",d:"Ask Guest Services where you can pray."},
      {tm:"4:00",ic:"👋",n:"Leave the park",s:"You'll miss the evening shows",q:"Universal City Station"}],
   ev:[{pr:["Maghrib"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN},
-      {tm:"5:30",ic:"🥩",n:"Shinjuku-tei Umeda",s:"Halal wagyu and gyukatsu",q:"Shinjuku-tei Umeda halal"},
+      {tm:"5:30",ic:"🥩",sg:1,n:"Shinjuku-tei Umeda",s:"Halal wagyu and gyukatsu",q:"Shinjuku-tei Umeda halal"},
       {tm:"7:00",ic:"🏠",n:"Head home",q:HOMEQ}],
   alt:{t:"Kaiyukan Aquarium",e:"🐠",g:["#0ea5c6","#2563eb"],k:"in",q:"Osaka Aquarium Kaiyukan",hrs:"Usually 9:30–20:00 over the holidays",l:"",lt:"",mt:"the Kaiyukan main entrance",r:"Everything's indoors. Skip the Ferris wheel in bad weather.",rq:"",
    m:[{tm:"9:30",ic:"🐠",n:"Kaiyukan Aquarium",s:"Go at opening, before the crowds",q:"Osaka Aquarium Kaiyukan",d:"A spiral walk down around the giant central tank. Easy with a stroller or carrier. Under-3s are free. Check the calendar for the exact hours."}],
    a:[{pr:["Zohor","Asar"],n:"Tempozan Marketplace, 3F",q:"Tempozan Marketplace",d:"The prayer room is on 3F, right next to Kaiyukan."},
-      {tm:"12:30",ic:"🍤",n:"Tempozan Marketplace",s:"Lunch and shops",q:"Tempozan Marketplace",d:"Naniwa Kuishinbo Yokocho is the retro food alley. Check labels or stick to seafood."},
+      {tm:"12:30",ic:"🍤",sg:1,n:"Tempozan Marketplace",s:"Lunch and shops",q:"Tempozan Marketplace",d:"Naniwa Kuishinbo Yokocho is the retro food alley. Check labels or stick to seafood."},
       {tm:"4:30",ic:"🎡",n:"Tempozan Ferris wheel",s:"Ride at sunset",q:"Tempozan Ferris Wheel",d:"Sunset is around 4:55pm. Skip it if it's pouring or very windy."}],
    ev:[{pr:["Maghrib"],n:"Tempozan Marketplace, 3F",q:"Tempozan Marketplace"},
-       {tm:"6:00",ic:"🥩",n:"OCAT, Namba",s:"Halal yakiniku or rice bowls",q:"OCAT Namba",d:"Zerohachi yakiniku or Diner585. Diner585 has a prayer room for its diners. About 25 minutes by train from Tempozan."},
+       {tm:"6:00",ic:"🥩",sg:1,n:"OCAT, Namba",s:"Halal yakiniku or rice bowls",q:"OCAT Namba",d:"Zerohachi yakiniku or Diner585. Diner585 has a prayer room for its diners. About 25 minutes by train from Tempozan."},
        {tm:"7:15",ic:"🏠",n:"Head home",q:HOMEQ}]},
   r:"Cold or wet? Kaiyukan is all indoors, so vote for it instead."},
  {d:29,w:"Tue",t:"Kuromon, mochi and Shinsaibashi",e:"🍡",g:["#ec6f8a","#f59e6b"],k:"in",q:"Mochi Pounding Experience Osaka Oh Mochi, 2-4-11 Dotonbori, Chuo Ward, Osaka",hrs:"Mochi class at 11:30am",b:"Booked ✓",mt:"the Oh Mochi entrance. Later, the Glico sign at Ebisubashi",
   m:[{tm:"9:30",ic:"🐟",n:"Kuromon Market",s:"Breakfast snacks at opening",q:"Kuromon Ichiba Market",d:"Osaka's kitchen. Grilled seafood, fruit and tamagoyaki. It gets packed later in the week, so go early."},
      {tm:"11:30",ic:"🍡",n:"Oh Mochi class",s:"About an hour. Booked ✓",who:["Umar","Neveen"],q:"Mochi Pounding Experience Osaka Oh Mochi, 2-4-11 Dotonbori, Chuo Ward, Osaka",d:"About 10 minutes' walk from Kuromon. The entrance is on the riverside, at basement level (B1F). Keep the booking confirmation handy. Mochi is a choking risk: keep it away from the baby and ask staff what your toddler can taste."}],
   a:[{pr:["Zohor"],n:"Namba City, B1F",q:"Namba City",d:NC},
-     {tm:"1:15",ic:"🍔",n:"MOMO's Cafe & Halal",s:"Lunch",q:"MOMO's Cafe Halal Restaurant Namba"},
-     {tm:"2:30",ic:"🛍",n:"Shinsaibashi-suji",s:"Covered shopping arcade",q:"Shinsaibashi-suji",d:"Walk north via Ebisubashi-suji. It's covered, so light rain is fine."},
+     {tm:"1:15",ic:"🍔",sg:1,n:"MOMO's Cafe & Halal",s:"Lunch",q:"MOMO's Cafe Halal Restaurant Namba"},
+     {tm:"2:00",ic:"🍳",n:"Doguyasuji arcade",s:"Kitchenware street. Short and covered",q:"Sennichimae Doguyasuji",d:"Pots, knives, lanterns and plastic food samples along about 150 metres, a few minutes from Namba. Hours and closing days vary by shop, and some start year-end breaks around now. Many small shops take cash only. Eating while you walk isn't welcome here."},
+     {tm:"2:45",ic:"🛍",n:"Shinsaibashi-suji",s:"Covered shopping arcade",q:"Shinsaibashi-suji",d:"Walk north via Ebisubashi-suji. It's covered, so light rain is fine."},
      {pr:["Asar"],n:"Namba City, B1F",q:"Namba City",d:NC}],
   ev:[{tm:"4:45",ic:"🌃",n:"Dotonbori",s:"The signs switch on at dusk",q:"Dotonbori"},
       {pr:["Maghrib"],n:"Namba City, B1F",q:"Namba City",d:NC},
-      {tm:"6:00",ic:"🍔",n:"Namba-tei",s:"Halal wagyu burgers and steak",q:"Namba-tei halal wagyu Soemoncho Osaka"},
+      {tm:"6:00",ic:"🍔",sg:1,n:"Namba-tei",s:"Halal wagyu burgers and steak",q:"Namba-tei halal wagyu Soemoncho Osaka"},
       {tm:"7:15",ic:"🏠",n:"Head home",s:"Last night. Start packing",q:HOMEQ}],
-  r:"Shinsaibashi-suji is covered, so light rain is fine. Very cold: Daimaru Shinsaibashi.",rq:"Daimaru Shinsaibashi"},
+  r:"Doguyasuji and Shinsaibashi-suji are both covered, so light rain is fine. Heavy rain or very cold: Daimaru Shinsaibashi.",rq:"Daimaru Shinsaibashi"},
  {d:30,w:"Wed",t:"Departure day",e:"✈️",g:["#64748b","#334155"],k:"in",q:HOME,hrs:"Adjust to your flight",mt:"the airline check-in counter",
   m:[{ic:"🧳",n:"Pack and check out"},
      {ic:"🍙",n:"Last snack run",s:"Onigiri for the journey",q:"convenience store near Yata Higashisumiyoshi Osaka"}],
@@ -874,7 +879,7 @@ function stopHtml(st, day){
     return '<' + tag + ' pr" data-i="' + i + '"><span class="ic">🕌</span><span class="tx"><b>' + esc(times) + '</b><small>' + esc(st.n) + '</small></span>' + (tap ? '<span class="chev">›</span>' : '') + '</' + tag.split(" ")[0] + '>';
   }
   var sub = [st.tm, st.s].filter(Boolean).join(" · "), who = st.who ? '<span class="avs-in">' + st.who.map(av).join("") + '</span>' : '';
-  return '<' + tag + '" data-i="' + i + '"><span class="ic">' + (st.ic || "📍") + '</span><span class="tx"><b>' + esc(st.n) + who + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (tap ? '<span class="chev">›</span>' : '') + '</' + tag.split(" ")[0] + '>';
+  return '<' + tag + '" data-i="' + i + '"><span class="ic">' + (st.ic || "📍") + '</span><span class="tx"><b>' + esc(st.n) + (st.sg ? '<span class="sug">Suggestion</span>' : '') + who + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (tap ? '<span class="chev">›</span>' : '') + '</' + tag.split(" ")[0] + '>';
 }
 
 function wxClock(t){ if(!t) return ""; var a = t.split(":"); return fmt(+a[0] * 60 + +a[1]); }
@@ -1102,10 +1107,11 @@ NEAR.forEach(function(n){
 function rowLink(p){ return '<a class="row" target="_blank" rel="noopener" href="' + srch(p[1]) + '"><div>' + esc(p[0]) + (p[2] ? '<small>' + esc(p[2]) + '</small>' : '') + '</div></a>'; }
 var EATS = [
  {h:"Halal and Muslim-friendly",n:"Status can change. Look for the certificate or ask.",i:[["Chibo, Dotonbori","Chibo Dotonbori Muslim friendly okonomiyaki","Muslim-friendly okonomiyaki, 7F"],["Namba-tei","Namba-tei halal wagyu Soemoncho Osaka","Halal wagyu burgers and steak"],["MOMO's Cafe & Halal Restaurant","MOMO's Cafe Halal Restaurant Namba","Namba"],["Zerohachi and Diner585, OCAT","OCAT Namba halal Diner585","Halal yakiniku and bowls. Prayer room for diners"],["Naritaya Osaka","Naritaya Osaka halal ramen","Halal ramen near Dotonbori"],["Shinjuku-tei Umeda","Shinjuku-tei Umeda halal wagyu","Halal wagyu and gyukatsu, Sonezaki"],["Osaka Halal Mughal","Osaka Halal Mughal Higobashi","Near Higobashi and Nakanoshima"],["Aarti Abeno Lucias","Aarti Abeno Lucias","Halal Indian, Tennoji"]]},
- {h:"Onigiri",i:[["Onigiri Gorichan","Onigiri Gorichan"],["Musubi Zushi, Nankai Namba","Musubi Zushi Nankai Namba"],["Onigiri-ya Hitotsubu, Namba Walk","Onigiri-ya Hitotsubu Namba Walk"],["Konbini near me","convenience store near me"]]},
+ {h:"Onigiri",i:[["Onigiri Gorichan","Onigiri Gorichan","Main shop, 1 min from Nakazakicho Station"],["Musubi Zushi, Nankai Namba","Musubi Zushi Nankai Namba"],["Onigiri-ya Hitotsubu, Namba Walk","Onigiri-ya Hitotsubu Namba Walk"],["Konbini near me","convenience store near me"]]},
  {h:"Takoyaki",n:"Cool it and cut it small for your toddler.",i:[["Aizuya, Namba","Aizuya Namba"],["Takoyaki Doraku Wanaka, Dotonbori","Takoyaki Doraku Wanaka Dotonbori"],["Takoya Dotonbori Kukuru","Takoya Dotonbori Kukuru Honten"],["Honke Otako, Hozenji","Honke Otako Hozenji"],["Takoriki, Amerikamura","Takoriki Amerikamura"]]},
- {h:"Markets and street food",i:[["Kuromon Ichiba Market","Kuromon Ichiba Market"],["Naniwa Kuishinbo Yokocho, Tempozan","Naniwa Kuishinbo Yokocho Tempozan Marketplace"],["Shinsekai","Shinsekai Osaka"]]},
- {h:"Shopping",i:[["Shinsaibashi-suji arcade","Shinsaibashi-suji"],["Daimaru Shinsaibashi","Daimaru Shinsaibashi"],["Don Quijote Dotonbori","Don Quijote Dotonbori"],["Doguyasuji kitchenware arcade","Doguyasuji Arcade"],["Namba Parks","Namba Parks"],["Abeno Harukas","Abeno Harukas"],["Akachan Honpo baby goods","Akachan Honpo"]]}
+ {h:"Markets and street food",i:[["Kuromon Ichiba Market","Kuromon Ichiba Market"],["Naniwa Kuishinbo Yokocho, Tempozan","Naniwa Kuishinbo Yokocho Tempozan Marketplace"],["Shinsekai","Shinsekai Osaka","Daytime only. Stay near Tsutenkaku"]]},
+ {h:"Street shopping",n:"Covered arcades keep you dry. Many small shops take cash only.",i:[["Shinsaibashi-suji arcade","Shinsaibashi-suji","Long, covered and lively"],["Ebisubashi-suji","Ebisubashi-suji","Covered, ends at the Glico sign"],["Tenjinbashisuji","Tenjinbashisuji Shopping Street","Very long covered local arcade"],["Doguyasuji kitchenware arcade","Doguyasuji Arcade","About 150 m, covered"],["Nakazakicho","Nakazakicho","Vintage and craft shops on quiet lanes"]]},
+ {h:"Rainy-day indoor shopping",i:[["Grand Front Osaka","Grand Front Osaka","Umeda"],["Daimaru Shinsaibashi","Daimaru Shinsaibashi"],["Namba Parks","Namba Parks"],["Abeno Harukas","Abeno Harukas"],["Don Quijote Dotonbori","Don Quijote Dotonbori"],["Akachan Honpo baby goods","Akachan Honpo"]]}
 ];
 var el = document.getElementById("eatsList");
 EATS.forEach(function(g, gi){
@@ -1258,7 +1264,7 @@ document.querySelectorAll("nav button").forEach(function(b){
     {to:"packingSection", ic:"🧳", t:"Packing", id:"jcPack"},
     {to:"tk-yearend", ic:"🗓", t:"Year-end"}
   ]);
-  var EJ = [["🕌", "Halal"], ["🍙", "Onigiri"], ["🐙", "Takoyaki"], ["🏮", "Markets"], ["🛍", "Shopping"]];
+  var EJ = [["🕌", "Halal"], ["🍙", "Onigiri"], ["🐙", "Takoyaki"], ["🏮", "Markets"], ["🛍", "Street shops"], ["☔", "Rainy day"]];
   build("eatsJump", EATS.map(function(g, i){ return {to:"eats-" + i, ic:(EJ[i] || ["🍽", ""])[0], t:(EJ[i] || [0, g.h])[1] || g.h}; }));
   window.addEventListener("scroll", spy, {passive:true});
   window.addEventListener("resize", spy);
@@ -1662,7 +1668,7 @@ function nextUpHtml(x){
   var left = nx.m - now, when = left <= 0 ? "Now" : "In " + leftTxt(left), st = nx.st, i = STOPS.push(st) - 1;
   var name = st.pr ? st.pr.join(" and ") : st.n, sub = st.pr ? st.n : [fmt(nx.m), st.s].filter(Boolean).join(" · ");
   h += '<div class="nx-cap">Next up · ' + when + '</div>';
-  h += '<button class="nx-row" data-i="' + i + '"><span class="ic">' + (st.pr ? "🕌" : (st.ic || "📍")) + '</span><span class="tx"><b>' + esc(name) + '</b><small>' + esc(sub) + '</small></span><span class="chev">›</span></button>';
+  h += '<button class="nx-row" data-i="' + i + '"><span class="ic">' + (st.pr ? "🕌" : (st.ic || "📍")) + '</span><span class="tx"><b>' + esc(name) + (st.sg && !st.pr ? '<span class="sug">Suggestion</span>' : '') + '</b><small>' + esc(sub) + '</small></span><span class="chev">›</span></button>';
   return h + '<a class="cta" target="_blank" rel="noopener" href="' + dir(st.q) + '">Directions</a></div>';
 }
 
@@ -1742,7 +1748,7 @@ function loadRate(force){
 function openConv(){
   logEv("v", "used the currency converter");
   var from = CDIR === "jpy" ? "¥" : "RM", quick = CDIR === "jpy" ? [500, 1000, 3000, 10000] : [10, 50, 100, 500];
-  var h = '<div class="sh-ic">💱</div><h3>' + (CDIR === "jpy" ? "Yen to ringgit" : "Ringgit to yen") + '</h3>';
+  var h = '<div class="sh-ic">💱</div><h3>' + (CDIR === "jpy" ? "Yen to Ringgit" : "Ringgit to Yen") + '</h3>';
   h += '<div class="cv"><div class="cv-row"><span>' + from + '</span><input id="cv_in" inputmode="decimal" placeholder="0" aria-label="Amount in ' + (CDIR === "jpy" ? "yen" : "ringgit") + '"></div>';
   h += '<button class="cv-swap" id="cv_swap" aria-label="Swap direction">⇅</button><div class="cv-out" id="cv_out"></div></div>';
   h += '<div class="chips2 cv-q">' + quick.map(function(q){ return '<a href="#" data-q="' + q + '">' + from + (from === "RM" ? " " : "") + q.toLocaleString("en-US") + '</a>'; }).join("") + '</div>';
