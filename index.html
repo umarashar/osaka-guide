@@ -51,6 +51,19 @@ main{max-width:560px;margin:0 auto;padding:0 16px}
 .strip::-webkit-scrollbar{display:none}
 #greet{font-size:clamp(27px,8vw,34px);text-wrap:balance}
 .nw{white-space:nowrap}
+.jump{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;margin:8px -16px 0;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jc{flex:0 0 auto;height:34px;padding:0 13px;border-radius:999px;border:.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px -apple-system,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.jc[hidden]{display:none}
+.jc.on{background:var(--ink);color:var(--bg);border-color:transparent}
+.jc.em{background:rgba(255,59,48,.12);color:#d70015;border-color:rgba(255,59,48,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jc.em{color:#ff6961}}
+:root[data-theme="dark"] .jc.em{color:#ff6961}
+.jc.em.on{background:#ff3b30!important;color:#fff!important;border-color:transparent!important}
+.jsec{scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
+.emrow{margin-top:12px}
+.cta small{display:block;font-size:12px;font-weight:400;margin-top:2px;opacity:.9}
+.two .cta{padding:11px 15px}
 .wxd{margin:12px 0 0}
 .wxd summary{padding:12px 0;font-weight:500;font-size:15px;gap:10px}
 .wxd .wxs{display:flex;align-items:center;gap:10px;min-width:0}
@@ -449,6 +462,7 @@ body.kidmode .fab,body.kidmode nav{display:none}
 <section id="eats" class="sec">
 <h2 class="st">Eats and shops</h2>
 <p class="sub">Tap a place to open it in Maps. Bring your passport for tax-free shopping.</p>
+<div class="jump" id="eatsJump"></div>
 <div id="eatsList"></div>
 </section>
 
@@ -467,16 +481,9 @@ body.kidmode .fab,body.kidmode nav{display:none}
 
 <section id="tools" class="sec">
 <h2 class="st">Toolkit</h2>
-<h3 class="cap">Getting around</h3>
-<div class="grp">
-<div class="row txt">Trains are easiest with a stroller. Use the lifts and avoid 7:30–9:30am and 5–7pm.</div>
-<div class="row txt">Get an IC card (ICOCA or Suica). Children under 6 ride free.</div>
-<div class="row txt">Pack a baby carrier too. Some stations have only stairs.</div>
-<a class="row" target="_blank" rel="noopener" href="https://www.google.com/search?q=osaka+weather+forecast">Osaka weather</a>
-</div>
-<h3 class="cap">Places to pray</h3>
-<div class="grp" id="prayList"></div>
-<h3 class="cap">Useful phrases</h3>
+<div class="jump" id="toolsJump"></div>
+<div class="jsec emrow" id="tk-emergency" role="group" aria-label="Emergency calls"><div class="two"><a class="cta red" href="tel:119">Call 119<small>Ambulance and fire</small></a><a class="cta g" href="tel:110">Call 110<small>Police</small></a></div></div>
+<div class="jsec" id="tk-phrases"><h3 class="cap">Useful phrases</h3>
 <div class="grp">
 <div class="row"><div>Prayer room?<small>Reihaishitsu wa doko desu ka</small></div><div class="jp">礼拝室はどこですか</div></div>
 <div class="row"><div>Pork or alcohol in this?<small>Butaniku ya arukōru wa haitte imasu ka</small></div><div class="jp">豚肉やアルコールは入っていますか</div></div>
@@ -486,14 +493,23 @@ body.kidmode .fab,body.kidmode nav{display:none}
 <div class="row"><div>Baby chair please<small>Bebī chea o kudasai</small></div><div class="jp">ベビーチェアをください</div></div>
 <div class="row"><div>Stroller OK?<small>Bebīkā de ii desu ka</small></div><div class="jp">ベビーカーで大丈夫ですか</div></div>
 </div>
-<h3 class="cap">Emergency</h3>
-<div class="two"><a class="cta red" href="tel:119">Call 119</a><a class="cta g" href="tel:110">Call 110</a></div>
-<p class="sub" style="margin-top:8px">119 for ambulance and fire. 110 for police.</p>
-<div id="packingSection">
+</div>
+<div class="jsec" id="tk-pray"><h3 class="cap">Places to pray</h3>
+<div class="grp" id="prayList"></div>
+</div>
+<div class="jsec" id="tk-transit"><h3 class="cap">Getting around</h3>
+<div class="grp">
+<div class="row txt">Trains are easiest with a stroller. Use the lifts and avoid 7:30–9:30am and 5–7pm.</div>
+<div class="row txt">Get an IC card (ICOCA or Suica). Children under 6 ride free.</div>
+<div class="row txt">Pack a baby carrier too. Some stations have only stairs.</div>
+<a class="row" target="_blank" rel="noopener" href="https://www.google.com/search?q=osaka+weather+forecast">Osaka weather</a>
+</div>
+</div>
+<div id="packingSection" class="jsec">
 <h3 class="cap">Packing</h3>
 <div class="grp" id="check"></div>
 </div>
-<h3 class="cap">Year-end</h3>
+<div class="jsec" id="tk-yearend"><h3 class="cap">Year-end</h3>
 <div class="grp">
 <div class="row txt">Kids Plaza Osaka is closed 28 Dec–2 Jan.</div>
 <div class="row txt">Osaka Castle tower is closed 28 Dec–1 Jan, so the plan has it on the 27th.</div>
@@ -501,6 +517,7 @@ body.kidmode .fab,body.kidmode nav{display:none}
 <div class="row txt">Nakanoshima projection shows run until 25 Dec. Midosuji Illumination runs until 31 Dec.</div>
 <div class="row txt">Many shops close from 30 Dec. Konbini stay open. Kuromon and Shinsekai get packed, so go at opening.</div>
 <div class="row txt">Hours change. Check each official site the day before.</div>
+</div>
 </div>
 </section>
 </main>
@@ -971,6 +988,7 @@ function delItem(id){
 function renderCheck(){
   var section = document.getElementById("packingSection"), c = document.getElementById("check");
   var allowed = canUsePacking(); section.hidden = !allowed; c.innerHTML = "";
+  var jp = document.getElementById("jcPack"); if(jp) jp.hidden = !allowed;
   if(!allowed) return;
   var list = [];
   ITEMS.forEach(function(t, i){ var id = "c" + i; if(!S.hidden[id]) list.push([id, t]); });
@@ -1090,10 +1108,10 @@ var EATS = [
  {h:"Shopping",i:[["Shinsaibashi-suji arcade","Shinsaibashi-suji"],["Daimaru Shinsaibashi","Daimaru Shinsaibashi"],["Don Quijote Dotonbori","Don Quijote Dotonbori"],["Doguyasuji kitchenware arcade","Doguyasuji Arcade"],["Namba Parks","Namba Parks"],["Abeno Harukas","Abeno Harukas"],["Akachan Honpo baby goods","Akachan Honpo"]]}
 ];
 var el = document.getElementById("eatsList");
-EATS.forEach(function(g){
-  var h = '<h3 class="cap">' + esc(g.h) + '</h3>' + (g.n ? '<p class="sub" style="margin-top:-2px">' + esc(g.n) + '</p>' : '') + '<div class="grp">';
+EATS.forEach(function(g, gi){
+  var h = '<div class="jsec" id="eats-' + gi + '"><h3 class="cap">' + esc(g.h) + '</h3>' + (g.n ? '<p class="sub" style="margin-top:-2px">' + esc(g.n) + '</p>' : '') + '<div class="grp">';
   g.i.forEach(function(p){ h += rowLink(p); });
-  el.insertAdjacentHTML("beforeend", h + "</div>");
+  el.insertAdjacentHTML("beforeend", h + "</div></div>");
 });
 var PRAY = [["Namba City, B1F","Namba City Osaka","11:30am–8pm. Get the door code at the B1F info desk"],["Tempozan Marketplace, 3F","Tempozan Marketplace","Next to Kaiyukan"],["Osaka Station City","Osaka Station City prayer room","Separate rooms with wudu area"],["Kansai Airport","Kansai International Airport prayer room","Several rooms. Ask at information"],["Osaka Masjid","Osaka Masjid","Mosque with a halal grocery downstairs"]];
 document.getElementById("prayList").innerHTML = PRAY.map(rowLink).join("");
@@ -1183,6 +1201,68 @@ document.querySelectorAll("nav button").forEach(function(b){
     var s = st; st = null;
     if(s && s.lock === "h") snapBack();
   }, {passive:true});
+})();
+
+/* ---------- Jump chips (Toolkit and Eats): tap to scroll, highlight follows the page ---------- */
+(function(){
+  var bars = [], lock = 0, touching = false;
+  function reduce(){ return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function mark(rec, i){
+    if(rec.on === i) return; rec.on = i;
+    rec.chips.forEach(function(b, k){ b.classList.toggle("on", k === i); if(k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    var b = rec.chips[i]; if(!b || touching) return;
+    var a = b.getBoundingClientRect(), r = rec.bar.getBoundingClientRect();
+    if(a.left < r.left + 8 || a.right > r.right - 8) rec.bar.scrollTo({left: rec.bar.scrollLeft + (a.left + a.width / 2) - (r.left + r.width / 2), behavior: reduce() ? "auto" : "smooth"});
+  }
+  function spy(){
+    if(Date.now() < lock) return;
+    var rec = null;
+    bars.forEach(function(x){ var sc = x.bar.closest(".sec"); if(sc && sc.classList.contains("on")) rec = x; });
+    if(!rec) return;
+    var r = rec.bar.getBoundingClientRect();
+    if(r.top > 1){ mark(rec, -1); return; }
+    var line = r.bottom + 8, pick = -1, last = -1;
+    rec.items.forEach(function(it, i){
+      var c = rec.chips[i], el = document.getElementById(it.to);
+      if(c.hidden || !el || el.hidden) return;
+      last = i;
+      if(el.getBoundingClientRect().top <= line) pick = i;
+    });
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) pick = last;
+    mark(rec, pick);
+  }
+  function build(barId, items){
+    var bar = document.getElementById(barId); if(!bar) return;
+    bar.innerHTML = items.map(function(it, i){
+      return '<button type="button" class="jc' + (it.em ? ' em' : '') + '" data-i="' + i + '"' + (it.id ? ' id="' + it.id + '"' : '') + '><span aria-hidden="true">' + it.ic + '</span>' + esc(it.t) + '</button>';
+    }).join("");
+    var rec = {bar:bar, items:items, chips:[].slice.call(bar.querySelectorAll(".jc")), on:-2};
+    rec.chips.forEach(function(b, i){
+      b.onclick = function(){
+        var el = document.getElementById(items[i].to); if(!el) return;
+        mark(rec, i); lock = Date.now() + 800;
+        el.scrollIntoView({behavior: reduce() ? "auto" : "smooth", block: "start"});
+        setTimeout(spy, 850);
+      };
+    });
+    bar.addEventListener("touchstart", function(){ touching = true; }, {passive:true});
+    bar.addEventListener("touchend", function(){ touching = false; }, {passive:true});
+    bar.addEventListener("touchcancel", function(){ touching = false; }, {passive:true});
+    rec.on = -1; bars.push(rec);
+  }
+  build("toolsJump", [
+    {to:"tk-emergency", ic:"🚑", t:"Emergency", em:true},
+    {to:"tk-phrases", ic:"💬", t:"Phrases"},
+    {to:"tk-pray", ic:"🕌", t:"Pray"},
+    {to:"tk-transit", ic:"🚆", t:"Transit"},
+    {to:"packingSection", ic:"🧳", t:"Packing", id:"jcPack"},
+    {to:"tk-yearend", ic:"🗓", t:"Year-end"}
+  ]);
+  var EJ = [["🕌", "Halal"], ["🍙", "Onigiri"], ["🐙", "Takoyaki"], ["🏮", "Markets"], ["🛍", "Shopping"]];
+  build("eatsJump", EATS.map(function(g, i){ return {to:"eats-" + i, ic:(EJ[i] || ["🍽", ""])[0], t:(EJ[i] || [0, g.h])[1] || g.h}; }));
+  window.addEventListener("scroll", spy, {passive:true});
+  window.addEventListener("resize", spy);
+  document.querySelectorAll("nav button").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(spy, 60); }); });
 })();
 
 var root = document.documentElement, tb = document.getElementById("theme");
