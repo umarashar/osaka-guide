@@ -49,6 +49,10 @@ main{max-width:560px;margin:0 auto;padding:0 16px}
 .sub{color:var(--mut);margin:0 4px 16px;font-size:15px}
 .strip{display:flex;gap:4px;overflow-x:auto;margin:14px -16px;padding:0 12px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
+@keyframes dayInL{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes dayInR{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+#day.in-l{animation:dayInL .22s ease-out}#day.in-r{animation:dayInR .22s ease-out}
+@media (prefers-reduced-motion:reduce){#day.in-l,#day.in-r{animation:none}}
 .dc{flex:0 0 auto;width:52px;border:0;background:none;color:var(--mut);font:500 12px -apple-system,system-ui,sans-serif;text-align:center;padding:0;cursor:pointer}
 .dc b{display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin:4px auto 0;border-radius:50%;font-size:19px;font-weight:600;color:var(--ink)}
 .dc .wx{display:block;height:20px;font-size:15px;line-height:20px;margin-top:3px}
@@ -1041,6 +1045,36 @@ document.querySelectorAll("nav button").forEach(function(b){
     if(b.getAttribute("data-t") !== "log") logEv("v", "opened the " + b.lastChild.textContent.trim() + " tab"); else renderLog();
   };
 });
+/* ---------- Swipe between days (Plan tab, whole page) ---------- */
+(function(){
+  var sx = null, sy = null, skip = false;
+  function goDay(i, dir){
+    sel = i; renderStrip(); renderDay();
+    var on = strip.querySelector(".dc.on");
+    if(on){ var a = on.getBoundingClientRect(), b = strip.getBoundingClientRect(); strip.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2); }
+    var r = strip.getBoundingClientRect(); if(r.top < 0) window.scrollTo(0, window.scrollY + r.top - 8);
+    dayEl.classList.remove("in-l", "in-r"); void dayEl.offsetWidth; dayEl.classList.add(dir > 0 ? "in-l" : "in-r");
+    logEv("v", "looked at " + dayName(DAYS[i].d));
+  }
+  dayEl.addEventListener("animationend", function(){ dayEl.classList.remove("in-l", "in-r"); });
+  document.addEventListener("touchstart", function(e){
+    sx = sy = null;
+    if(e.touches.length !== 1 || editing || sheet.classList.contains("on")) return;
+    if(!document.getElementById("plan").classList.contains("on")) return;
+    if(e.target.closest && e.target.closest("input,textarea,select,.strip,.notes-row,#sheet")) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive:true});
+  document.addEventListener("touchend", function(e){
+    if(sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = sy = null;
+    if(Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    var n = sel + (dx < 0 ? 1 : -1);
+    if(n < 0 || n >= DAYS.length) return;
+    goDay(n, dx < 0 ? 1 : -1);
+  }, {passive:true});
+  document.addEventListener("touchcancel", function(){ sx = sy = null; }, {passive:true});
+})();
+
 var root = document.documentElement, tb = document.getElementById("theme");
 function setTheme(t){ root.setAttribute("data-theme", t); tb.textContent = t === "dark" ? "☀️" : "🌙"; lsSet("osaka-theme", t); }
 setTheme(lsGet("osaka-theme", "light"));
