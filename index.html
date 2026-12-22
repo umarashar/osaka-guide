@@ -398,6 +398,7 @@ body.kidmode .fab,body.kidmode nav{display:none}
 .cp{margin-left:10px;min-height:36px;padding:6px 14px;border-radius:18px;border:1px solid rgba(128,128,128,.4);background:transparent;color:var(--acc);font:600 14px inherit;font-family:inherit;cursor:pointer}
 .fabm{position:fixed;right:76px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:8px}.fabm[hidden],body.kidmode .fabm{display:none}
 .fabm button{height:52px;padding:0 16px;border:0;border-radius:26px;background:var(--acc);color:#fff;font-family:inherit;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#faNote{position:fixed;right:40px;bottom:calc(146px + env(safe-area-inset-bottom,0px))}
 </style></head>
 <body>
 
@@ -1758,7 +1759,7 @@ function openStay(){
 function openWifi(){
   var W = Object.assign({}, STAYD, S.wallet);
   logEv("v", "opened Wi-Fi in the Wallet");
-  sBody.innerHTML = '<div class="sh-ic">📶</div><h3>Airbnb Wi-Fi</h3><div class="ar"><span>Network</span><b>' + esc(W.wn) + '</b></div><div class="ar"><span>Password</span><span><b>' + esc(W.wp) + '</b>' + (W.wp ? '<button type="button" class="cp" id="copyWp">Copy</button>' : '') + '</span></div><button class="cta" id="wifiEdit">Edit Wi-Fi</button>';
+  sBody.innerHTML = '<div class="sh-ic">📶</div><h3>Airbnb Wi-Fi</h3><div class="ar"><span>Network</span><b>' + esc(W.wn) + '</b></div><div class="ar"><span>Password</span><span><b>' + esc(W.wp) + '</b>' + (W.wp ? '<button type="button" class="cp" id="copyWp">Copy</button>' : '') + '</span></div>' + (isAdmin() ? '<button class="cta" id="wifiEdit">Edit Wi-Fi</button>' : '');
   sheet.scrollTop = 0; scrim.classList.add("on"); sheet.classList.add("on"); document.body.style.overflow = "hidden";
   var cp = document.getElementById("copyWp");
   if(cp) cp.onclick = function(){
@@ -1766,7 +1767,7 @@ function openWifi(){
     function old(){ var t = document.createElement("textarea"); t.value = W.wp; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99); var ok = false; try{ ok = document.execCommand("copy"); }catch(e){} t.remove(); done(ok); }
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(W.wp).then(function(){ done(true); }, old); else old();
   };
-  document.getElementById("wifiEdit").onclick = function(){ guard(function(){ editStay(true); }); };
+  var we = document.getElementById("wifiEdit"); if(we) we.onclick = function(){ guard(function(){ editStay(true); }); };
 }
 function editStay(wifi){
   var F = STAYF.filter(function(f){ return (f[0] === "wn" || f[0] === "wp") === (wifi === true); });
