@@ -580,7 +580,7 @@ var DAYS = [
       {tm:"6:00",ic:"🍛",sg:1,n:"Osaka Halal Mughal",s:"Halal-certified Pakistani, near Higobashi",q:"Osaka Halal Mughal Higobashi",d:"A halal-certified Pakistani restaurant with a prayer room, in the Dojima underground arcade."},
       {tm:"7:00",ic:"🏠",n:"Head Home",s:"Isyak at home. Early night",q:HOMEQ}],
   r:"If it's wet, skip Nakazakicho and the open-air deck. Browse indoors at Grand Front Osaka instead.",rq:"Grand Front Osaka",tip:"Ask your host about the nearest nursing room and supermarket."},
- {d:25,w:"Fri",t:"Osaka Castle and the Last Night of the Lights",e:"🏯",g:["#e0605a","#f0a04b"],k:"out",q:"Osaka Castle Park",hrs:"Castle tower 9:00–17:00",mt:"the castle tower entrance. Tonight, the front steps of the Central Public Hall",
+ {d:25,w:"Fri",t:"Osaka Castle and Night of Lights",e:"🏯",g:["#e0605a","#f0a04b"],k:"out",q:"Osaka Castle Park",hrs:"Castle tower 9:00–17:00",mt:"the castle tower entrance. Tonight, the front steps of the Central Public Hall",
   m:[{tm:"9:00",ic:"🏯",n:"Osaka Castle Tower",s:"The tower closes 28 Dec for year-end",q:"Osaka Castle Main Tower",d:"The tower is closed 28 Dec–1 Jan, so today's the day. There's a lift inside."},
      {tm:"10:30",ic:"🚶",n:"Moat Walk",s:"Slow stroller loop",q:"Osaka Castle Park"}],
   a:[{tm:"12:00",ic:"🧺",n:"Picnic in the Park",s:"Onigiri and bento. Room to run",q:"Osaka Castle Park"},
@@ -1887,7 +1887,7 @@ document.addEventListener("click", function(e){ if(!e.target.closest("#fab, #fab
 addEventListener("online", function(){ loadRate(true); });
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) loadRate(); });
 /* New-version check */
-var APP_VERSION = "2026-12-23.8";
+var APP_VERSION = "2026-12-23.9";
 function checkUpdate(){
   if(!navigator.onLine || location.protocol === "file:") return;
   fetch("./index.html?check=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
