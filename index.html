@@ -400,6 +400,8 @@ body.kidmode .fab,body.kidmode nav{display:none}
 .fabm button{height:52px;padding:0 16px;border:0;border-radius:26px;background:var(--acc);color:#fff;font-family:inherit;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
 #faNote{position:fixed;right:40px;bottom:calc(146px + env(safe-area-inset-bottom,0px))}
 .qr{display:block;width:100%;max-width:340px;margin:12px auto;background:#fff;border-radius:8px;image-rendering:pixelated}
+.qrpick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 14px}.qrpick button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(128,128,128,.35);background:transparent;color:var(--acc);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.qr{touch-action:pan-y}.qrnav{display:flex;align-items:center;justify-content:center;gap:18px}.qrnav button{width:48px;height:48px;border-radius:24px;border:1px solid rgba(128,128,128,.35);background:transparent;color:var(--acc);font-size:26px;cursor:pointer}.qrnav span{color:var(--acc);font-size:12px}
 </style></head>
 <body>
 
@@ -564,7 +566,7 @@ var DAYS = [
   ph:"ev", phFor:AA,
   ev:[{ic:"✈️",n:"Overnight flight from KL",s:"MH052, 10:40pm. Lands 5:50am on the 24th",who:UNJ}]},
  {d:24,w:"Thu",t:"Everyone's here. Christmas Eve in Umeda",e:"🎄",g:["#f59e6b","#ec6f8a"],k:"out",q:"Umeda Sky Building",hrs:"Full day out",mt:"the JR Central Gate at Osaka Station City. Tonight, the Umeda Sky Building entrance",
-  m:[{ic:"🛬",tm:"5:50",n:"Land at Kansai Airport",s:"Buy ICOCA cards. Under-6s ride free",q:"Kansai International Airport",who:UNJ,w:"flight",d:"Buy ICOCA cards at the station. Children under 6 ride free. There are prayer rooms in the terminal if you need one."},
+  m:[{ic:"🛬",tm:"5:50",n:"Land at Kansai Airport",s:"Tap for your QR code. Under-6s ride free",q:"Kansai International Airport",who:UNJ,w:"flight",d:"Buy ICOCA cards at the station. Children under 6 ride free. There are prayer rooms in the terminal if you need one."},
      {tm:"10:30",ic:"🏠",n:"Check in at the Airbnb",s:"Freshen up. Adam and Akhidah have already checked in",q:HOMEQ,w:"stay"}],
   a:[{pr:["Zohor"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN},
      {tm:"12:45",ic:"🥩",sg:1,n:"Shinjuku-tei Umeda",s:"Halal wagyu gyukatsu, close to Nakazakicho",q:"Shinjuku-tei Umeda halal",d:"On the 7th floor of Pont Nouveau, about 260 m from Higashi-Umeda Station and a couple of minutes by train from Nakazakicho. Halal wagyu cutlet and yakiniku, with no alcohol served. It has no confirmed prayer room, so pray Zohor first. Book ahead for Christmas Eve."},
@@ -575,36 +577,34 @@ var DAYS = [
       {tm:"6:00",ic:"🍛",sg:1,n:"Osaka Halal Mughal",s:"Halal-certified Pakistani, near Higobashi",q:"Osaka Halal Mughal Higobashi",d:"A halal-certified Pakistani restaurant with a prayer room, in the Dojima underground arcade."},
       {tm:"7:00",ic:"🏠",n:"Head home",s:"Isyak at home. Early night",q:HOMEQ}],
   r:"If it's wet, skip Nakazakicho and the open-air deck. Browse indoors at Grand Front Osaka instead.",rq:"Grand Front Osaka",tip:"Ask your host about the nearest nursing room and supermarket."},
- {d:25,w:"Fri",t:"Kids Plaza and the last night of the lights",e:"🧸",g:["#4f8cff","#7a5cff"],k:"in",q:"Kids Plaza Osaka",hrs:"Kids Plaza 9:30–17:00",mt:"the Kids Plaza ticket counter. Tonight, the front steps of the Central Public Hall",
-  m:[{tm:"9:30",ic:"🧸",n:"Kids Plaza Osaka",s:"Quietest hour at opening",q:"Kids Plaza Osaka",d:"Padded toddler zones and a climbing castle. The nursing room is on 4F, in the Peek-a-boo area. Closed 28 Dec–2 Jan."}],
-  a:[{tm:"11:45",ic:"🍙",sg:1,n:"Onigiri Gorichan",s:"Lunch. Expect a queue",q:"Onigiri Gorichan",d:"The main shop is a minute from Nakazakicho Station. From Kids Plaza, ride the Tanimachi line from Tenjinbashisuji 6-chome. Go early."},
-     {tm:"1:30",ic:"🏮",n:"Tenjinbashisuji shopping street",s:"A long covered arcade next to Kids Plaza",q:"Tenjinbashisuji Shopping Street",d:"Snacks, small shops and plenty of local life. It's covered, so it works in any weather."},
+ {d:25,w:"Fri",t:"Osaka Castle and the last night of the lights",e:"🏯",g:["#e0605a","#f0a04b"],k:"out",q:"Osaka Castle Park",hrs:"Castle tower 9:00–17:00",mt:"the castle tower entrance. Tonight, the front steps of the Central Public Hall",
+  m:[{tm:"9:00",ic:"🏯",n:"Osaka Castle tower",s:"The tower closes 28 Dec for year-end",q:"Osaka Castle Main Tower",d:"The tower is closed 28 Dec–1 Jan, so today's the day. There's a lift inside."},
+     {tm:"10:30",ic:"🚶",n:"Moat walk",s:"Slow stroller loop",q:"Osaka Castle Park"}],
+  a:[{tm:"12:00",ic:"🧺",n:"Picnic in the park",s:"Onigiri and bento. Room to run",q:"Osaka Castle Park"},
+     {tm:"1:30",ic:"🏮",n:"Tenjinbashisuji shopping street",s:"Tanimachi line from the castle area",q:"Tenjinbashisuji Shopping Street",d:"A long covered arcade with snacks and small shops. Leave about 3:30 for prayers. Tenma to Osaka Station is one stop on the JR Loop Line."},
      {pr:["Zohor","Asar"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN},
      {pr:["Maghrib"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN}],
   ev:[{tm:"5:30",ic:"✨",n:"Nakanoshima light show",s:"Last night. Shows every 12 min",q:"Osaka City Central Public Hall",d:"Tonight is the final night of the projection shows on the Central Public Hall. Each lasts 10 minutes. Walk on past the lit-up City Hall and the tree-lined Nakanoshima street."},
       {tm:"6:30",ic:"🥩",sg:1,n:"Shinjuku-tei Umeda",s:"Halal wagyu and gyukatsu",q:"Shinjuku-tei Umeda halal"},
       {tm:"7:15",ic:"🏠",n:"Head home",s:"Isyak at home",q:HOMEQ}],
   r:"The lights are outdoors. In heavy rain, watch one show and go straight to dinner."},
- {d:26,w:"Sat",t:"Tennoji Zoo",e:"🦒",g:["#2e9d63","#6cb43a"],k:"out",q:"Tennoji Zoo",hrs:"9:30–17:00, closed Mondays",mt:"the zoo gate we came in by. Tonight, the Abeno Harukas main entrance",
-  m:[{tm:"9:30",ic:"🦒",n:"Tennoji Zoo",s:"Preschoolers are free",q:"Tennoji Zoo",d:"Do the savanna zone and the elephants first, while the animals are active. Closed Mondays and 29 Dec–1 Jan."}],
+ {d:26,w:"Sat",t:"USJ with Zehan and Udin",allDay:true,e:"🎢",g:["#4f8cff","#7a5cff"],k:"out",q:"Universal Studios Japan",hrs:"Full day",mt:"the park entrance",
+  m:[{ic:"🎢",n:"Universal Studios Japan",s:"Umar, Neveen and the kids, with express passes",q:"Universal Studios Japan",who:["Umar","Neveen"],d:"Buy your park tickets before the day. Express Passes don’t include entry."}],
+  a:[],
+  ev:[],
+  r:"Dress warmly and bring a rain layer."},
+ {d:27,w:"Sun",t:"Tennoji Zoo and Midosuji lights",e:"🦒",g:["#2e9d63","#6cb43a"],k:"out",q:"Tennoji Zoo",hrs:"Zoo 9:30–17:00",nt:"Adam's last day. He flies home today.",mt:"the zoo gate we came in by. Tonight, the Glico sign at Ebisubashi",
+  m:[{tm:"9:30",ic:"🦒",n:"Tennoji Zoo",s:"Preschoolers are free",q:"Tennoji Zoo",d:"Do the savanna zone and the elephants first, while the animals are active. Closed Mondays and 29 Dec–1 Jan."},
+     {ic:"👋",n:"Adam heads to the airport",q:"Kansai International Airport",who:["Adam"],w:"flight"}],
   a:[{tm:"12:00",ic:"🧺",n:"Tennoji Park picnic",s:"Konbini onigiri on the lawn",q:"Tennoshiba Tennoji Park",d:"Tennoshiba has a big lawn and a playground for the toddler to run around."},
      {pr:["Zohor","Asar"],n:"Ask at Abeno Harukas",q:"Abeno Harukas",d:"There's no confirmed prayer room here. The information desk may offer a quiet room."},
      {tm:"2:30",ic:"🗼",n:"Shinsekai and Tsutenkaku",s:"A quick look on the way out",q:"Tsutenkaku",d:"Daytime only. Stay on the busy streets around Tsutenkaku and keep bags zipped. The streets south of Dobutsuen-mae and Shin-Imamiya stations are rougher, so skip those."}],
-  ev:[{tm:"4:30",ic:"🌇",n:"Harukas 300",s:"Watch the city light up",q:"Harukas 300 observation deck",d:"Sunset is around 4:55pm. Pray Maghrib once you're back down."},
-      {tm:"6:00",ic:"🍛",sg:1,n:"Aarti, Abeno Lucias",s:"Halal Indian dinner",q:"Aarti Abeno Lucias"},
-      {tm:"7:00",ic:"🏠",n:"Head home",s:"Only a short ride",q:HOMEQ}],
-  r:"Rain or very cold: skip the zoo and spend the day at Abeno Harukas.",rq:"Abeno Harukas",tip:"Dress the kids in layers and bring the stroller rain cover."},
- {d:27,w:"Sun",t:"Osaka Castle and Midosuji lights",e:"🏯",g:["#e0605a","#f0a04b"],k:"out",q:"Osaka Castle Park",hrs:"Castle tower 9:00–17:00",nt:"Adam's last day. He flies home today.",mt:"the castle tower entrance. Tonight, the Glico sign at Ebisubashi",
-  m:[{tm:"9:00",ic:"🏯",n:"Osaka Castle tower",s:"Last day before year-end closure",q:"Osaka Castle Main Tower",d:"The tower is closed 28 Dec–1 Jan, so today's the day. There's a lift inside."},
-     {tm:"10:30",ic:"🚶",n:"Moat walk",s:"Slow stroller loop",q:"Osaka Castle Park"},
-     {ic:"👋",n:"Adam heads to the airport",q:"Kansai International Airport",who:["Adam"],w:"flight"}],
-  a:[{tm:"12:00",ic:"🧺",n:"Picnic in the park",s:"Onigiri and bento. Room to run",q:"Osaka Castle Park"},
-     {tm:"1:30",ic:"🏠",n:"Home for the nap",s:"Zohor and Asar at home",q:HOMEQ}],
-  ev:[{tm:"4:30",ic:"✨",n:"Midosuji Illumination",s:"Walk from Shinsaibashi to Namba",q:"Shinsaibashi Station",d:"The trees along Midosuji are lit every evening until 31 Dec. Start at Shinsaibashi and stroll south."},
+  ev:[{tm:"3:45",ic:"🌇",n:"Harukas 300",s:"Daylight turning to city lights",q:"Harukas 300 observation deck",d:"About 15 to 20 minutes from Shinsekai with the stroller. Head down by 4:45, then take the Midosuji line from Tennoji to Namba."},
       {pr:["Maghrib"],n:"Namba City, B1F",q:"Namba City",d:NC},
-      {tm:"5:45",ic:"🥞",sg:1,n:"Chibo, Dotonbori",s:"Muslim-friendly okonomiyaki, 7F",q:"Chibo Dotonbori"},
+      {tm:"5:30",ic:"✨",n:"Midosuji Illumination",s:"A short stretch from Namba",q:"Namba Station",d:"The trees along Midosuji are lit every evening until 31 Dec. Stroll north from Namba, then cut across to Dotonbori for dinner."},
+      {tm:"6:00",ic:"🥞",sg:1,n:"Chibo, Dotonbori",s:"Muslim-friendly okonomiyaki, 7F",q:"Chibo Dotonbori"},
       {tm:"7:00",ic:"🏠",n:"Head home",s:"Via the Glico sign",q:HOMEQ}],
-  r:"Rain: go to Grand Front Osaka in Umeda. Check that its kids' play centre is open.",rq:"Grand Front Osaka"},
+  r:"Rain: skip the zoo and go to Grand Front Osaka in Umeda. Check that its kids' play centre is open.",rq:"Grand Front Osaka"},
  {d:28,w:"Mon",t:"Universal Studios Japan",e:"🎢",g:["#7c4dff","#ec4899"],k:"out",q:"Universal Studios Japan",hrs:"Hours vary by day",l:"https://www.usj.co.jp/web/en/us",lt:"USJ site",mt:"the Universal Globe at the entrance. Tonight, the JR Central Gate at Osaka Station City",
   vote:{q:"USJ or Kaiyukan on Monday?",opts:[["usj","🎢 USJ"],["aqua","🐠 Kaiyukan"]]},
   m:[{ic:"🍳",n:"Big breakfast first",s:"Halal options in the park are limited"},
@@ -614,8 +614,8 @@ var DAYS = [
   ev:[{pr:["Maghrib"],n:"Osaka Station City",q:"Osaka Station City prayer room",d:PRN},
       {tm:"5:30",ic:"🥩",sg:1,n:"Shinjuku-tei Umeda",s:"Halal wagyu and gyukatsu",q:"Shinjuku-tei Umeda halal"},
       {tm:"7:00",ic:"🏠",n:"Head home",q:HOMEQ}],
-  alt:{t:"Kaiyukan Aquarium",e:"🐠",g:["#0ea5c6","#2563eb"],k:"in",q:"Osaka Aquarium Kaiyukan",hrs:"Usually 9:30–20:00 over the holidays",l:"",lt:"",mt:"the Kaiyukan main entrance. Tonight, the OCAT main entrance",r:"Everything's indoors. Skip the Ferris wheel in bad weather.",rq:"",
-   m:[{tm:"9:30",ic:"🐠",n:"Kaiyukan Aquarium",s:"Go at opening, before the crowds",q:"Osaka Aquarium Kaiyukan",d:"A spiral walk down around the giant central tank. Easy with a stroller or carrier. Under-3s are free. Check the calendar for the exact hours."}],
+  alt:{t:"Kaiyukan Aquarium",e:"🐠",g:["#0ea5c6","#2563eb"],k:"in",q:"Osaka Aquarium Kaiyukan",hrs:"Usually 9:00–20:00 from 26 Dec",l:"",lt:"",mt:"the Kaiyukan main entrance. Tonight, the OCAT main entrance",r:"Everything's indoors. Skip the Ferris wheel in bad weather.",rq:"",
+   m:[{tm:"9:00",ic:"🐠",n:"Kaiyukan Aquarium",s:"Go at opening, before the crowds",q:"Osaka Aquarium Kaiyukan",d:"A spiral walk down around the giant central tank. Easy with a stroller or carrier. Under-3s are free. Check the calendar for the exact hours."}],
    a:[{pr:["Zohor","Asar"],n:"Tempozan Marketplace, 3F",q:"Tempozan Marketplace",d:"The prayer room is on 3F, right next to Kaiyukan."},
       {tm:"12:30",ic:"🍤",sg:1,n:"Tempozan Marketplace",s:"Lunch and shops",q:"Tempozan Marketplace",d:"Naniwa Kuishinbo Yokocho is the retro food alley. Check labels or stick to seafood."},
       {tm:"4:30",ic:"🎡",n:"Tempozan Ferris wheel",s:"Ride at sunset",q:"Tempozan Ferris Wheel",d:"Sunset is around 4:55pm. Skip it if it's pouring or very windy."}],
@@ -637,10 +637,10 @@ var DAYS = [
       {tm:"7:15",ic:"🏠",n:"Head home",s:"Last night. Start packing",q:HOMEQ}],
   r:"Doguyasuji and Shinsaibashi-suji are both covered, so light rain is fine. Heavy rain or very cold: Daimaru Shinsaibashi.",rq:"Daimaru Shinsaibashi"},
  {d:30,w:"Wed",t:"Departure day",e:"✈️",g:["#64748b","#334155"],k:"in",q:HOME,hrs:"Leave by 5:45am",mt:"the airline check-in counter",
-  m:[{tm:"5:45",ic:"🧳",n:"Check out",s:"Pack the night before. Return the key",q:HOMEQ,who:UNJ,w:"stay"},
-     {tm:"5:45",ic:"🚐",n:"Car to Kansai Airport",s:"About an hour. Book ahead",q:"Kansai International Airport",who:UNJ,d:"Book a car big enough for five, the luggage and the stroller, and ask for child seats. Aim to reach Terminal 1 by about 7am."},
-     {tm:"9:25",ic:"✈️",n:"Flight home",s:"Lands in KL at 3:55pm",who:UNJ}],
-  a:[{pr:["Zohor","Asar"],n:"Airport prayer rooms",q:"Kansai International Airport prayer room",d:"Several prayer rooms in the terminal. Ask at an information counter."}],
+  m:[{tm:"5:45",ic:"🧳",n:"Check out",s:"Pack the night before. Return the key",q:HOMEQ,who:UNJ.concat(["Akhidah"]),w:"stay"},
+     {tm:"5:45",ic:"🚐",n:"Car to Kansai Airport",s:"About an hour. Book ahead",q:"Kansai International Airport",who:UNJ.concat(["Akhidah"]),d:"Book a car big enough for six, the luggage and the stroller, and ask for child seats. Aim to reach Terminal 1 by about 7am."},
+     {tm:"9:25",ic:"✈️",n:"Flight home",s:"Lands in KL at 3:55pm",who:UNJ.concat(["Akhidah"])}],
+  a:[],
   ev:[],
   tip:"Many shops start year-end breaks around now."}
 ];
@@ -652,6 +652,7 @@ var SLOTS = [["m","Morning"],["a","Afternoon"],["ev","Evening"]];
 var TRIP = "osaka-3d7c210301f0a7c47762462f";
 var CFG = {apiKey:"AIzaSyDXlIOOvcFfiX_SgLvI7OtheKNWfpQcfhg",authDomain:"osaka-travel-guide.firebaseapp.com",projectId:"osaka-travel-guide",storageBucket:"osaka-travel-guide.firebasestorage.app",messagingSenderId:"790760514108",appId:"1:790760514108:web:8ecc774d32fe2fda455939"};
 var ITEMS = ["Passports and visas","Travel insurance details","Warm layers, hats and gloves","Stroller, rain cover and baby carrier","Nappies, wipes and changing mat","Formula, bottles and sterilising kit","Baby food and toddler snacks","Medicines the kids need","Power bank and Japan plug adapter","Pocket Wi-Fi or eSIM","Spare outfits and zip bags","Yen for small shops","Offline map of Osaka","Prayer mats and telekung"];
+DAYS.forEach(function(b){ if(b.d === 28){ Object.assign(b, b.alt); delete b.alt; delete b.vote; } });
 var S = {d:{}, checked:{}, custom:{}, hidden:{}, vote:{}, wallet:{}, notes:{}}, editing = false, db = null, ref = null, fs = null, LOCK = "osaka-local-v3";
 try{ var L = JSON.parse(lsGet(LOCK, "{}")); if(L.checked) S.checked = L.checked; }catch(e){}
 function persist(){ lsSet(LOCK, JSON.stringify({checked:S.checked})); }
@@ -723,8 +724,14 @@ var strip = document.getElementById("strip"), dayEl = document.getElementById("d
 function findToday(){ var o = osaka(), t = -1; if(o.y === 2026 && o.mo === 12){ DAYS.forEach(function(x, i){ if(x.d === o.d) t = i; }); } return t; }
 td = findToday(); if(td >= 0) sel = td;
 var RETIRED = {23:["Dotonbori","Naritaya Osaka"]}, RETIRED_ANY = {23:["Supermarket run"]};
+var USJ26 = ["Umar","Neveen"];
+function blank26(b){
+  if(b.d !== 26 || USJ26.indexOf(ME) >= 0) return b;
+  return Object.assign({}, b, {t:"What’s your plan today?", e:"✏️", g:["#0ea5c6","#7a5cff"], k:"out", q:"", hrs:"Open day", m:[], a:[], ev:[], r:"", rq:"", mt:"", nt:"Umar, Neveen and the kids are at USJ. Add what you’ll be doing.", open26:true});
+}
 function getDay(i){
-  var b = DAYS[i], o = S.d[b.d]; if(b.alt && b.vote && winner(b.vote) === b.vote.opts[1][0]) b = Object.assign({}, b, b.alt);
+  var b = blank26(DAYS[i]), o = S.d[b.d];
+  if(b.d === 26 && !(b.open26 && o && o.open26)) return b; if(b.alt && b.vote && winner(b.vote) === b.vote.opts[1][0]) b = Object.assign({}, b, b.alt);
   if(!o) return b;
   var x = Object.assign({}, b, o), gone = RETIRED[b.d] || [], any = RETIRED_ANY[b.d] || [];
   SLOTS.forEach(function(sl){ if(x[sl[0]]) x[sl[0]] = x[sl[0]].filter(function(st){ return !(st.who && gone.indexOf(st.n) >= 0) && any.indexOf(st.n) < 0; }); });
@@ -772,14 +779,14 @@ function highlight(x){
   var st = allStops(x), h = st.filter(function(s){ return s.hl && !s.pr; })[0];
   return h || st.filter(function(s){ return !s.pr && s.q && s.q !== HOME && !s.who && ["✈️","🛬","🚉"].indexOf(s.ic) < 0; })[0] || null;
 }
-function baseDay(i){ var b = DAYS[i]; if(b.alt && b.vote && winner(b.vote) === b.vote.opts[1][0]) b = Object.assign({}, b, b.alt); return b; }
+function baseDay(i){ var b = blank26(DAYS[i]); if(b.alt && b.vote && winner(b.vote) === b.vote.opts[1][0]) b = Object.assign({}, b, b.alt); return b; }
 function sortSlot(arr, day){
   var last = -1;
   return arr.map(function(st, i){ var m = st.pr ? stopMin(st, day) : tmMin(st.tm); if(m !== null) last = m; return {st:st, k:m !== null ? m : last + 0.001 * (i + 1), i:i}; })
     .sort(function(a, b){ return a.k - b.k || a.i - b.i; }).map(function(o){ return o.st; });
 }
 var DR = null;
-function draftOf(x){ var o = {}; ["t","hrs","mt","r","tip","e","g","k","tEd"].forEach(function(k){ if(x[k] !== undefined) o[k] = x[k]; }); SLOTS.forEach(function(s){ o[s[0]] = JSON.parse(JSON.stringify(x[s[0]] || [])); }); return o; }
+function draftOf(x){ var o = {}; ["t","hrs","mt","r","tip","e","g","k","tEd","open26"].forEach(function(k){ if(x[k] !== undefined) o[k] = x[k]; }); SLOTS.forEach(function(s){ o[s[0]] = JSON.parse(JSON.stringify(x[s[0]] || [])); }); return o; }
 function saveDraft(desc){
   if(desc) logEv("e", desc + " (" + dayName(DAYS[sel].d) + ")");
   var base = baseDay(sel), nh = highlight(DR), oh = highlight(base), d = DAYS[sel].d;
@@ -912,12 +919,14 @@ function wxHtml(w){
 }
 function renderDay(){
   var x = getDay(sel), w = wxFor(x.d); STOPS = [];
+  if(editing && ((!canEdit() && !x.open26) || (x.d === 26 && !x.open26))){ editing = false; document.getElementById("editBtn").textContent = "✏️"; }
+  var fill = !editing && x.open26 && !allStops(x).length;
   var h = (sel === td && !editing) ? nextUpHtml(x) : '';
-  var hs = editing ? null : highlight(x), canOpen = !!(hs && hs.q);
+  var hs = editing ? null : highlight(x), canOpen = fill || !!(hs && hs.q);
   h += '<article class="hero' + (canOpen ? ' tap' : '') + '"' + (canOpen ? ' role="button" tabindex="0" aria-label="' + ev(x.t) + ', open details"' : '') + ' style="background:linear-gradient(145deg,' + x.g[0] + ',' + x.g[1] + ')"><div class="art">' + x.e + '</div>';
-  h += '<div class="tags"><span class="tag">' + (x.k === "in" ? "Indoor" : "Outdoor") + '</span>' + (x.b ? '<span class="tag">' + esc(x.b) + '</span>' : '');
+  h += '<div class="tags"><span class="tag">' + (x.open26 ? "Open" : x.k === "in" ? "Indoor" : "Outdoor") + '</span>' + (x.b ? '<span class="tag">' + esc(x.b) + '</span>' : '');
   if(w) h += '<span class="tag">' + wxIcon(w.c)[0] + ' ' + w.hi + '° / ' + w.lo + '°' + (w.p != null ? ' · ' + w.p + '% rain' : '') + '</span>';
-  h += '</div><h2>' + esc(x.t) + '</h2><p>' + x.w + ' ' + x.d + ' Dec · ' + esc(x.hrs) + '</p>' + (canOpen ? '<span class="hcue">Details <i>›</i></span>' : '') + '</article>';
+  h += '</div><h2>' + esc(x.t) + '</h2><p>' + x.w + ' ' + x.d + ' Dec · ' + esc(x.hrs) + '</p>' + (canOpen ? '<span class="hcue">' + (fill ? "Fill it in" : "Details") + ' <i>›</i></span>' : '') + '</article>';
   if(editing){
     h += editHtml(x);
   } else {
@@ -930,7 +939,7 @@ function renderDay(){
     if(DAYS[sel].vote) h += voteHtml(DAYS[sel].vote);
     SLOTS.forEach(function(s){
       var arr = x[s[0]] || []; if(!arr.length) return;
-      h += '<h3 class="cap">' + s[1] + (isToday && cs === s[0] ? ' <span class="now">NOW</span>' : '') + '</h3><div class="grp">';
+      h += '<h3 class="cap">' + (x.allDay && !x.open26 ? "All day" : s[1]) + (isToday && cs === s[0] ? ' <span class="now">NOW</span>' : '') + '</h3><div class="grp">';
       var showPh = DAYS[sel].ph === s[0] && arr.every(function(st){ return st.who && (DAYS[sel].phFor || []).every(function(n){ return st.who.indexOf(n) < 0; }); });
       h += (showPh ? '<button class="stop ph" data-ph="' + s[0] + '"><span class="ic">＋</span><span class="tx"><b>Add an evening plan</b><small>' + esc((DAYS[sel].phFor || []).join(" and ")) + ': tap to add what you\'ll do</small></span></button>' : '') + arr.map(function(st){ return stopHtml(st, x.d); }).join("") + '</div>';
     });
@@ -946,8 +955,11 @@ function renderDay(){
   if(wxEl) wxEl.addEventListener("toggle", function(){ wxOpen = wxEl.open; });
   var heroEl = dayEl.querySelector(".hero.tap");
   if(heroEl){
-    heroEl.onclick = function(){ openSheet(hs, x); };
-    heroEl.onkeydown = function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openSheet(hs, x); } };
+    heroEl.onclick = function(){ if(!fill) return openSheet(hs, x);
+      if(!db){ setStat("Needs a connection", "#ff3b30"); return; }
+      if(!ME){ toast("👋", "Choose your name first", "Then you can add your plan."); return; }
+      editing = true; document.getElementById("editBtn").textContent = "✓"; renderDay(); };
+    heroEl.onkeydown = function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); heroEl.onclick(); } };
   }
   dayEl.querySelectorAll("button.stop,button.nx-row").forEach(function(b){ b.onclick = function(){ openSheet(STOPS[+b.getAttribute("data-i")], x); }; });
   dayEl.querySelectorAll("[data-ph]").forEach(function(b){ b.onclick = function(){ addFromPlaceholder(b.getAttribute("data-ph"), x); }; });
@@ -971,6 +983,9 @@ function openSheet(st, day){
   if(st.q === HOME) h += '<a class="sh-link" href="#" data-wl="addr">Show the taxi driver</a>';
   if(st.w && st.w !== "flight") h += '<a class="sh-link" href="#" data-wl="' + st.w + '">' + (st.w === "flight" ? "Flight details" : "Booking details") + '</a>';
   sBody.innerHTML = h; sheet.scrollTop = 0;
+  var mine = (day.d === 24 && st.w === "flight") ? (QRSEE[ME] || []) : [];
+  if(mine.length) sBody.querySelector(".sh-sub").insertAdjacentHTML("afterend", '<p class="sh-sub" style="margin-top:14px">Arrival QR code for immigration and customs</p><div class="qrpick">' + mine.map(function(n){ return '<button type="button" data-q24="' + n + '">' + (n === ME ? "My QR" : n) + '</button>'; }).join("") + '</div>');
+  sBody.querySelectorAll("[data-q24]").forEach(function(b){ b.onclick = function(){ openQR(b.getAttribute("data-q24")); }; });
   sBody.querySelectorAll("[data-wl]").forEach(function(a){ a.onclick = function(e){ e.preventDefault(); openNote(a.getAttribute("data-wl"), false); }; });
   scrim.classList.add("on"); sheet.classList.add("on"); document.body.style.overflow = "hidden";
 }
@@ -1707,9 +1722,25 @@ var QR = {"Umar":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAmYAAAJnAQAAAAAV
 var QRSEE = {Umar:["Umar","Neveen","Rayyan","Zara","Jemilah"], Neveen:["Neveen","Rayyan","Zara"], Jemilah:["Jemilah"]};
 function openQR(n){
   if((QRSEE[ME] || []).indexOf(n) < 0) return;
-  sBody.innerHTML = '<h3>' + n + '</h3><p class="sh-sub">Immigration and Customs QR Code</p><img class="qr" alt="Arrival QR code for ' + n + '" src="' + QR[n] + '">';
+  sBody.innerHTML = '<h3>' + n + '</h3><p class="sh-sub">Immigration and Customs QR Code</p><img class="qr" alt="Arrival QR code for ' + n + '" src="' + QR[n] + '">' + qrNav(n);
   sheet.scrollTop = 0; scrim.classList.add("on"); sheet.classList.add("on"); document.body.style.overflow = "hidden";
 }
+
+function qrStep(n, d){ var L = QRSEE[ME] || []; openQR(L[(L.indexOf(n) + d + L.length) % L.length]); }
+function qrNav(n){
+  var L = QRSEE[ME] || []; if(L.length < 2) return "";
+  return '<div class="qrnav"><button type="button" data-qs="-1" data-n="' + n + '" aria-label="Previous QR code">‹</button><span>' + L.map(function(m){ return m === n ? "●" : "○"; }).join(" ") + '</span><button type="button" data-qs="1" data-n="' + n + '" aria-label="Next QR code">›</button></div>';
+}
+(function(){
+  var x = null, y = 0;
+  sBody.addEventListener("click", function(e){ var b = e.target.closest("[data-qs]"); if(b) qrStep(b.getAttribute("data-n"), +b.getAttribute("data-qs")); });
+  sBody.addEventListener("touchstart", function(e){ x = sBody.querySelector(".qr") ? e.touches[0].clientX : null; y = e.touches[0].clientY; }, {passive:true});
+  sBody.addEventListener("touchend", function(e){
+    if(x === null) return;
+    var dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y, h = sBody.querySelector("h3"); x = null;
+    if(h && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) qrStep(h.textContent, dx < 0 ? 1 : -1);
+  });
+})();
 
 /* ---------- Wallet ---------- */
 var WALLET = [["stay","🏠","Airbnb","Add check-in time, door instructions and the host's contact."]];
