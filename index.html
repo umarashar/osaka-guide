@@ -404,7 +404,7 @@ body.kidmode .fab,body.kidmode nav{display:none}
 #faNote{position:fixed;right:40px;bottom:calc(146px + env(safe-area-inset-bottom,0px))}
 .qr{display:block;width:100%;max-width:340px;margin:12px auto;background:#fff;border-radius:8px;image-rendering:pixelated}
 .qrpick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 14px}.qrpick button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(128,128,128,.35);background:transparent;color:var(--acc);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
-.qr{touch-action:pan-y}.qrnav{display:flex;align-items:center;justify-content:center;gap:18px}.qrnav button{width:48px;height:48px;border-radius:24px;border:1px solid rgba(128,128,128,.35);background:transparent;color:var(--acc);font-size:26px;cursor:pointer}.qrnav span{color:var(--acc);font-size:12px}
+.qr{touch-action:pan-y}.qrpick button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 </style></head>
 <body>
 
@@ -1725,18 +1725,18 @@ var QR = {"Umar":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAmYAAAJnAQAAAAAV
 var QRSEE = {Umar:["Umar","Neveen","Rayyan","Zara","Jemilah"], Neveen:["Neveen","Rayyan","Zara"], Jemilah:["Jemilah"]};
 function openQR(n){
   if((QRSEE[ME] || []).indexOf(n) < 0) return;
-  sBody.innerHTML = '<h3>' + n + '</h3><p class="sh-sub">Immigration and Customs QR Code</p><img class="qr" alt="Arrival QR code for ' + n + '" src="' + QR[n] + '">' + qrNav(n);
+  sBody.innerHTML = '<h3>' + n + '</h3><p class="sh-sub">Immigration and Customs QR Code</p>' + qrNav(n) + '<img class="qr" alt="Arrival QR code for ' + n + '" src="' + QR[n] + '">';
   sheet.scrollTop = 0; scrim.classList.add("on"); sheet.classList.add("on"); document.body.style.overflow = "hidden";
 }
 
 function qrStep(n, d){ var L = QRSEE[ME] || []; openQR(L[(L.indexOf(n) + d + L.length) % L.length]); }
 function qrNav(n){
   var L = QRSEE[ME] || []; if(L.length < 2) return "";
-  return '<div class="qrnav"><button type="button" data-qs="-1" data-n="' + n + '" aria-label="Previous QR code">‹</button><span>' + L.map(function(m){ return m === n ? "●" : "○"; }).join(" ") + '</span><button type="button" data-qs="1" data-n="' + n + '" aria-label="Next QR code">›</button></div>';
+  return '<div class="qrpick">' + L.map(function(m){ return '<button type="button" data-qn="' + m + '"' + (m === n ? ' class="on" aria-pressed="true"' : '') + '>' + m + '</button>'; }).join("") + '</div>';
 }
 (function(){
   var x = null, y = 0;
-  sBody.addEventListener("click", function(e){ var b = e.target.closest("[data-qs]"); if(b) qrStep(b.getAttribute("data-n"), +b.getAttribute("data-qs")); });
+  sBody.addEventListener("click", function(e){ var b = e.target.closest("[data-qn]"); if(b) openQR(b.getAttribute("data-qn")); });
   sBody.addEventListener("touchstart", function(e){ x = sBody.querySelector(".qr") ? e.touches[0].clientX : null; y = e.touches[0].clientY; }, {passive:true});
   sBody.addEventListener("touchend", function(e){
     if(x === null) return;
@@ -1756,7 +1756,8 @@ function renderWallet(){
   });
   h += '<button class="stop" data-w="wifi"><span class="ic">📶</span><span class="tx"><b>Wi-Fi</b><small>' + esc(Object.assign({}, STAYD, S.wallet).wn) + '</small></span><span class="chev">›</span></button>';
   if(canSeeIns()) h += '<button class="stop" data-w="ins"><span class="ic">🛡️</span><span class="tx"><b>Travel Insurance</b><small>Etiqa Gold: helpline and cover limits</small></span><span class="chev">›</span></button>';
-  (QRSEE[ME] || []).forEach(function(n){ h += '<button class="stop" data-qr="' + n + '"><span class="ic">🛂</span><span class="tx"><b>Arrival QR: ' + n + '</b><small>Immigration and customs</small></span><span class="chev">›</span></button>'; });
+  var QL = QRSEE[ME] || [];
+  if(QL.length) h += '<button class="stop" data-qr="' + QL[0] + '"><span class="ic">🛂</span><span class="tx"><b>' + (QL.length > 1 ? "Arrival QR Codes" : "Arrival QR Code") + '</b><small>' + (QL.length > 1 ? QL.join(", ") : "Immigration and customs") + '</small></span><span class="chev">›</span></button>';
   var el = document.getElementById("wallet"); el.innerHTML = h;
   el.querySelectorAll("button.stop").forEach(function(b){ b.onclick = function(){ var n = b.getAttribute("data-qr"); if(n) openQR(n); else openNote(b.getAttribute("data-w"), false); }; });
 }
@@ -1910,7 +1911,7 @@ document.addEventListener("click", function(e){ if(!e.target.closest("#fab, #fab
 addEventListener("online", function(){ loadRate(true); });
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) loadRate(); });
 /* New-version check */
-var APP_VERSION = "2026-12-23.11";
+var APP_VERSION = "2026-12-23.12";
 function checkUpdate(){
   if(!navigator.onLine || location.protocol === "file:") return;
   fetch("./index.html?check=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
