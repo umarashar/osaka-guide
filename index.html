@@ -1576,7 +1576,7 @@ function enter(name){
   if(name !== ADMIN) lsSet("osaka-admin", "");
   ME = name; lsSet("osaka-me", name); if(name === KID) showKid(); else hideKid(); wel.classList.add("out");
   setTimeout(function(){ wel.hidden = true; }, 400);
-  tick(true); renderCheck(); window.scrollTo(0, 0); startLogWatch(); logEv("v", "opened the app");
+  tick(true); renderCheck(); renderWallet(); window.scrollTo(0, 0); startLogWatch(); logEv("v", "opened the app");
 }
 function showWelcome(){
   whoSel.value = "";
@@ -1755,6 +1755,7 @@ function renderWallet(){
     h += '<button class="stop" data-w="' + w[0] + '"><span class="ic">' + w[1] + '</span><span class="tx"><b>' + esc(w[2]) + '</b><small>' + (w[0] === "stay" ? "Getting in and house rules" : v ? esc(v.split("\n")[0]) : "Tap to add details") + '</small></span><span class="chev">›</span></button>';
   });
   h += '<button class="stop" data-w="wifi"><span class="ic">📶</span><span class="tx"><b>Wi-Fi</b><small>' + esc(Object.assign({}, STAYD, S.wallet).wn) + '</small></span><span class="chev">›</span></button>';
+  if(canSeeIns()) h += '<button class="stop" data-w="ins"><span class="ic">🛡️</span><span class="tx"><b>Travel Insurance</b><small>Etiqa Gold: helpline and cover limits</small></span><span class="chev">›</span></button>';
   (QRSEE[ME] || []).forEach(function(n){ h += '<button class="stop" data-qr="' + n + '"><span class="ic">🛂</span><span class="tx"><b>Arrival QR: ' + n + '</b><small>Immigration and customs</small></span><span class="chev">›</span></button>'; });
   var el = document.getElementById("wallet"); el.innerHTML = h;
   el.querySelectorAll("button.stop").forEach(function(b){ b.onclick = function(){ var n = b.getAttribute("data-qr"); if(n) openQR(n); else openNote(b.getAttribute("data-w"), false); }; });
@@ -1762,6 +1763,7 @@ function renderWallet(){
 function openNote(id, edit){
   if(id === "stay" && !edit) return openStay();
   if(id === "wifi") return openWifi();
+  if(id === "ins") return openIns();
   if(!edit) logEv("v", id === "addr" ? "opened the taxi card" : "opened " + ((WALLET.filter(function(x){ return x[0] === id; })[0] || [0,0,id])[2]) + " in the Wallet");
   var isAddr = id === "addr", w = WALLET.filter(function(x){ return x[0] === id; })[0] || [id, "🚕", "Show the Taxi Driver", ""];
   var v = (S.wallet || {})[id] || (isAddr ? ADDR0 : ""), h = '<div class="sh-ic">' + w[1] + '</div>';
@@ -1776,6 +1778,27 @@ function openNote(id, edit){
   var e = document.getElementById("noteEdit"); if(e) e.onclick = function(ev2){ ev2.preventDefault(); if(!db){ setStat("Needs a connection", "#ff3b30"); return; } openNote(id, true); };
   var s = document.getElementById("noteSave"); if(s) s.onclick = function(){ var t = document.getElementById("noteTx").value.trim(); S.wallet[id] = t; put({["wallet." + id]: t}); logEv("e", id === "addr" ? "changed the taxi address" : "updated " + ((WALLET.filter(function(x){ return x[0] === id; })[0] || [0,0,id])[2]) + " in the Wallet"); renderWallet(); openNote(id, false); };
   var c = document.getElementById("noteCancel"); if(c) c.onclick = function(ev2){ ev2.preventDefault(); openNote(id, false); };
+}
+
+/* ---------- Travel insurance (Umar and Neveen only). General policy terms only: this file is public, so no policy, IC or passport numbers ---------- */
+function canSeeIns(){ return ME === "Umar" || ME === "Neveen"; }
+function openIns(){
+  if(!canSeeIns()) return;
+  logEv("v", "opened Travel Insurance in the Wallet");
+  function row(a, b, note){ return '<div class="ar"><span>' + a + (note ? '<small style="display:block;opacity:.65">' + note + '</small>' : '') + '</span><b style="white-space:nowrap">' + b + '</b></div>'; }
+  function head(t){ return '<h4 class="ah">' + t + '</h4>'; }
+  function list(a){ return '<ul class="rl"><li>' + a.join('</li><li>') + '</li></ul>'; }
+  var h = '<h3>Travel Insurance</h3><p class="sh-sub">Etiqa TripCare 360, International Gold. Japan, 23 to 30 Dec. Covers Umar, Neveen, Rayyan and Zara.</p>';
+  h += '<a class="cta red" href="tel:+60327856565">Call +603 2785 6565</a><p class="sh-sub">24-hour medical and travel assistance. Call before any emergency transport, and to arrange a hospital admission.</p>';
+  h += head("Medical") + row("Treatment", "RM300,000", "Accident or illness (infections: see Not Covered). Hospital stay: cashless. Clinic visit up to RM3,000: pay, then claim. First RM100 is yours") + row("Evacuation home", "RM1,000,000") + row("Hospital allowance", "RM250 a day", "Up to 20 days") + row("Follow-up in Malaysia", "RM10,000", "Within 3 months. If not seen in Japan, see a doctor within 24 hours of landing");
+  h += head("Travel") + row("Trip cancelled or cut short", "RM20,000", "Only for reasons listed in the policy") + row("Flight delay", "RM2,000", "RM100 after 2 hours, then RM250 per 6 hours") + row("Bags delayed in Japan", "RM800", "6 hours or more") + row("Bags delayed coming home", "RM150", "6 hours or more") + row("Missed connection", "RM500", "6 hours or more");
+  h += head("Belongings") + row("Bags and personal items", "RM3,000", "Theft or carrier negligence. First RM100 is yours") + row("Of which: suitcases", "RM800") + row("Of which: personal items", "RM1,200", "RM500 per item") + row("Of which: phone, tablet, laptop", "RM1,000") + row("Cash stolen", "RM500", "First RM100 is yours") + row("Passport or visa stolen", "RM1,000");
+  h += head("Other Cover") + row("Personal liability", "RM1,000,000") + row("Accidental death or disability", "RM300,000", "RM100,000 per child");
+  h += '<p class="sh-sub">Amounts are the most per person. Family limits also apply.</p>';
+  h += head("To Claim") + list(["Theft or loss: police report within 24 hours", "Delays: written proof from the airline", "Keep receipts, medical reports and boarding passes", "Tell Etiqa within 30 days", "Policy number: on your schedule PDF", "Claims line, from Malaysia: 1300 88 1007"]);
+  h += head("Not Covered") + list(["Infectious illness such as flu or a stomach bug: the schedule excludes it. Check with Etiqa", "COVID-19 and adventurous activities: add-ons not bought", "Existing health conditions", "Pregnancy and childbirth", "Electronics or jewellery in checked bags", "Items that go missing without explanation"]);
+  h += head("Cover Period") + '<p class="sh-sub" style="text-align:left">23 to 30 December 2026. Starts 6 hours before the flight out and ends when you get home, at most 6 hours after landing.</p>';
+  sBody.innerHTML = h; sheet.scrollTop = 0; scrim.classList.add("on"); sheet.classList.add("on"); document.body.style.overflow = "hidden";
 }
 
 /* ---------- Airbnb arrival guide ---------- */
@@ -1887,7 +1910,7 @@ document.addEventListener("click", function(e){ if(!e.target.closest("#fab, #fab
 addEventListener("online", function(){ loadRate(true); });
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) loadRate(); });
 /* New-version check */
-var APP_VERSION = "2026-12-23.9";
+var APP_VERSION = "2026-12-23.11";
 function checkUpdate(){
   if(!navigator.onLine || location.protocol === "file:") return;
   fetch("./index.html?check=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
