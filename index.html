@@ -278,6 +278,9 @@ button.stop:active{background:var(--soft)}
 .packing-delete{position:absolute;right:0;top:0;bottom:0;width:116px;border:0;border-radius:0;background:#ff3b30;color:#fff;font:600 14px -apple-system,system-ui,sans-serif;cursor:pointer}
 .packing-front{position:relative;z-index:1;margin:0;border:0!important;background:var(--card);touch-action:pan-y;will-change:transform;transition:transform .22s ease}
 .packing-front.dragging{transition:none}
+.grp[data-slot] .stop[data-es]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stop.drag-gap{opacity:.3}
+.stop.drag-tile{opacity:1!important;box-shadow:0 12px 30px rgba(0,0,0,.28);border-radius:14px;z-index:50}
 .packing-front span{flex:1;min-width:0}
 #packingSection[hidden]{display:none}
 /* Rayyan mode */
@@ -549,6 +552,7 @@ body.kidmode .fab,body.kidmode nav{display:none}
 <button data-t="log" id="logTab" hidden><i>📋</i>Activity</button>
 </nav>
 
+<script src="./Sortable.min.js"></script>
 <script>
 var HOME = "Yata, Higashisumiyoshi Ward, Osaka, 546-0023, Japan", enc = encodeURIComponent;
 function dir(d, o){ if(d === HOME) d = "2-3-15 Yata, Higashisumiyoshi Ward, Osaka 546-0023, Japan"; var u = "https://www.google.com/maps/dir/?api=1&destination=" + enc(d) + "&travelmode=transit"; if(o) u += "&origin=" + enc(o); return u; }
@@ -802,12 +806,13 @@ function saveDraft(desc){
 }
 function editHtml(x){
   DR = draftOf(x); var h = '<div class="card ed"><label>Day title</label><input id="e_t" value="' + ev(x.t) + '" placeholder="Follows the main stop"><label>If we get separated, meet at</label><input id="e_mt" value="' + ev(x.mt) + '"></div>';
+  h += '<p class="dnote">Press and hold a stop to move it. Booked and prayer stops can’t be picked up.</p>';
   SLOTS.forEach(function(s){
-    h += '<h3 class="cap">' + s[1] + '</h3><div class="grp">';
+    h += '<h3 class="cap">' + s[1] + '</h3><div class="grp" data-slot="' + s[0] + '">';
     (DR[s[0]] || []).forEach(function(st, i){
       var hl = highlight(DR) === st;
       if(st.pr) h += '<button class="stop pr" data-es="' + s[0] + ':' + i + '"><span class="ic">🕌</span><span class="tx"><b>' + esc(st.pr.join(", ")) + '</b><small>' + esc(st.n) + '</small></span><span class="chev">›</span></button>';
-      else h += '<button class="stop" data-es="' + s[0] + ':' + i + '"><span class="ic">' + (st.ic || "📍") + '</span><span class="tx"><b>' + esc(st.n) + (hl ? ' <span class="star">Main</span>' : '') + '</b>' + (st.tm || st.s ? '<small>' + esc([st.tm, st.s].filter(Boolean).join(" · ")) + '</small>' : '') + '</span><span class="chev">›</span></button>';
+      else h += '<button class="stop' + (st.bk ? ' bk' : '') + '" data-es="' + s[0] + ':' + i + '"><span class="ic">' + (st.ic || "📍") + '</span><span class="tx"><b>' + esc(st.n) + (hl ? ' <span class="star">Main</span>' : '') + (st.bk ? '<span class="bkd">Booked</span>' : '') + '</b>' + (st.tm || st.s ? '<small>' + esc([st.tm, st.s].filter(Boolean).join(" · ")) + '</small>' : '') + '</span><span class="chev">›</span></button>';
     });
     h += '<button class="stop add" data-add="' + s[0] + '"><span class="ic">＋</span><span class="tx"><b>Add a stop</b></span></button></div>';
   });
@@ -823,12 +828,41 @@ function bindEdit(){
   document.getElementById("e_r").onchange = function(){ DR.r = this.value.trim(); saveDraft("changed the weather backup"); };
   document.getElementById("e_tip").onchange = function(){ DR.tip = this.value.trim(); saveDraft("changed Good to know"); };
   document.getElementById("done").onclick = exitEdit;
+  bindDrag();
   var rst = document.getElementById("rst"), armed = false;
   if(rst) rst.onclick = function(){
     if(!armed){ armed = true; rst.textContent = "Tap again to reset " + dayName(DAYS[sel].d); rst.style.color = "#ff3b30"; return; }
     var d = DAYS[sel].d; delete S.d[d]; DR = null; put({["s" + d]: fs.deleteField()});
     exitEdit(); toast("↩️", "Day Reset", dayName(d) + " is back to the original plan.");
   };
+}
+/* Drag to reorder. A moved stop loses its time only if that time no longer fits. */
+function bindDrag(){
+  if(!window.Sortable) return;
+  dayEl.querySelectorAll(".grp[data-slot]").forEach(function(g){
+    new Sortable(g, {
+      group:"stops", draggable:"[data-es]", filter:".pr, .bk", preventOnFilter:false,
+      delay:220, delayOnTouchOnly:true, touchStartThreshold:5, animation:160,
+      forceFallback:true, fallbackOnBody:true, fallbackTolerance:4, ghostClass:"drag-gap", fallbackClass:"drag-tile",
+      onMove:function(e){ return !(e.related.hasAttribute("data-add") && e.willInsertAfter); },
+      onEnd:function(e){
+        var from = e.from.getAttribute("data-slot"), to = e.to.getAttribute("data-slot");
+        if(from === to && e.oldDraggableIndex === e.newDraggableIndex) return;
+        moveStop(from, e.oldDraggableIndex, to, e.newDraggableIndex);
+      }
+    });
+  });
+}
+function moveStop(from, i, to, j){
+  var day = DAYS[sel].d, st = DR[from].splice(i, 1)[0];
+  (DR[to] = DR[to] || []).splice(j, 0, st);
+  var m = tmMin(st.tm), all = allStops(DR), at = all.indexOf(st);
+  var late = function(o){ var v = stopMin(o, day); return v !== null && v > m; };
+  var early = function(o){ var v = stopMin(o, day); return v !== null && v < m; };
+  var cleared = m !== null && (all.slice(0, at).some(late) || all.slice(at + 1).some(early));
+  if(cleared) delete st.tm;
+  saveDraft("moved " + st.n);
+  if(cleared) toast("🕒", "Time Cleared", st.n + " no longer fits its old time. Tap it to set a new one.");
 }
 function openStopEditor(slot, idx){
   var lib = placeLib(), old = idx >= 0 ? DR[slot][idx] : {}, st = JSON.parse(JSON.stringify(old));
@@ -868,7 +902,7 @@ function openStopEditor(slot, idx){
       if(!n){ document.getElementById("f_n").focus(); return; }
       var L = lib[n], same = old.n === n && !old.pr;
       out = {n:n, tm:st.tm, s:(st.s || "").trim(), ic:ic, q:L ? L.q : (same ? old.q : n + ", Osaka"), d:L ? L.d : (same ? old.d : "")};
-      if(same){ if(old.who) out.who = old.who; if(old.w) out.w = old.w; }
+      if(same){ if(old.who) out.who = old.who; if(old.bk) out.bk = old.bk; if(old.w) out.w = old.w; }
       if(st.hl){ out.hl = true; SLOTS.forEach(function(s){ (DR[s[0]] || []).forEach(function(o){ delete o.hl; }); }); }
     } else {
       if(!prs.length) return;

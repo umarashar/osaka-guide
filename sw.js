@@ -1,6 +1,6 @@
 // Keeps the guide working with weak or no signal.
-const CACHE = "osaka-v12";
-const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./apple-touch-icon.png"];
+const CACHE = "osaka-v13";
+const CORE = ["./", "./index.html", "./Sortable.min.js", "./manifest.json", "./icon-192.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
