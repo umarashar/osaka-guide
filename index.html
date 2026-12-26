@@ -702,7 +702,14 @@ function wxIcon(c){
   if(c >= 71 && c <= 77) return ["🌨","Snow"]; if(c >= 80 && c <= 82) return ["🌦","Showers"]; if(c === 85 || c === 86) return ["🌨","Snow showers"];
   if(c >= 95) return ["⛈","Thunderstorm"]; return ["🌡",""];
 }
-function wxFor(day){ return WX["2026-12-" + day]; }
+/* Pinned from tenki.jp (27 Dec, 4am) so the figures match the daily notes. c = icon code, wd = km/h */
+var PIN = {
+  27:{c:0, hi:6, lo:2, p:0, wd:18, s:{m:{t:3,p:0,c:0}, a:{t:6,p:0,c:0}, ev:{t:4,p:0,c:0}}},
+  28:{c:61, hi:9, lo:1, p:50, wd:14, s:{m:{t:4,p:30,c:0}, a:{t:9,p:50,c:3}, ev:{t:8,p:40,c:61}}},
+  29:{c:1, hi:10, lo:6, p:30, wd:14, s:{m:{t:8,p:20,c:0}, a:{t:10,p:30,c:3}, ev:{t:8,p:0,c:0}}},
+  30:{c:2, hi:10, lo:3, p:20, s:null}
+};
+function wxFor(day){ var w = WX["2026-12-" + day]; return PIN[day] ? Object.assign({}, w, PIN[day]) : w; }
 function loadWeather(){
   try{ var c = JSON.parse(lsGet(WXKEY, "null")); if(c && c.days){ WX = c.days; if(Date.now() - c.t < 3 * 3600e3) return; } }catch(e){}
   fetch("https://api.open-meteo.com/v1/forecast?latitude=34.6937&longitude=135.5023&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code&timezone=Asia%2FTokyo&forecast_days=16")
@@ -953,7 +960,7 @@ function wxHtml(w){
   if(w.s){
     h += '<div class="wxg">' + SLOTS.map(function(sl){
       var z = w.s[sl[0]]; if(!z) return "";
-      return '<div><small>' + sl[1] + '</small><span class="wxi2">' + wxIcon(z.c)[0] + '</span><b>' + z.t + '°</b><small>Feels ' + z.f + '°</small><small>' + z.p + '% rain</small></div>';
+      return '<div><small>' + sl[1] + '</small><span class="wxi2">' + wxIcon(z.c)[0] + '</span><b>' + z.t + '°</b>' + (z.f != null ? '<small>Feels ' + z.f + '°</small>' : '') + '<small>' + z.p + '% rain</small></div>';
     }).join("") + '</div>';
   }
   var f = [];
