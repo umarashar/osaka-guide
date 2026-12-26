@@ -651,6 +651,14 @@ var DAYS = [
   ev:[],
   tip:"Many shops start year-end breaks around now."}
 ];
+/* Forecast notes: kept outside the editable plan, so in-app edits don't hide them */
+var FC = {
+  27:"Cold and windy: about 6° high, 2° low, little chance of rain. Wrap the kids in layers, hats and gloves. Consider an indoor lunch instead of the lawn picnic.",
+  28:"Rain likely from the afternoon (up to 50%), about 9° high. Bring the stroller rain cover and umbrellas. Kaiyukan is indoors; skip the Ferris wheel if it's wet or windy.",
+  29:"Mostly dry, clearing during the day, about 10° high. Good for Kuromon and walking. Early morning may see a passing shower.",
+  30:"Cold early start, about 3° at dawn and 10° later. Small chance of rain. Keep the kids' warm layers out of the suitcases."
+};
+DAYS.forEach(function(b){ if(FC[b.d]) b.fc = FC[b.d]; });
 /* Who is in Osaka when */
 var STAY = {Umar:[24,30], Neveen:[24,30], Jemilah:[24,30], Adam:[23,27], Akhidah:[23,30]};
 function here(n, d){ var r = STAY[n]; return !r || (d >= r[0] && d <= r[1]); }
@@ -968,6 +976,7 @@ function renderDay(){
     h += editHtml(x);
   } else {
     h += wxHtml(w);
+    if(DAYS[sel].fc) h += '<p class="dnote">🧥 ' + esc(DAYS[sel].fc) + ' <small>Forecast from tenki.jp, 27 Dec, 4am.</small></p>';
     var isToday = sel === td, cs = curSlot();
     var r0 = STAY[ME], nt = x.nt || "";
     if(ME && r0 && r0[0] === 23 && x.d === 23) nt = "You land on 23 Dec. Everyone else lands tomorrow morning.";
