@@ -600,18 +600,20 @@ var DAYS = [
   a:[],
   ev:[],
   r:"Dress warmly and bring a rain layer."},
- {d:27,w:"Sun",t:"Tennoji Zoo and Midosuji Lights",e:"🦒",g:["#2e9d63","#6cb43a"],k:"out",q:"Tennoji Zoo",hrs:"Zoo 9:30–17:00",nt:"Adam's last day. He flies home today.",mt:"the zoo gate we came in by. Tonight, the Glico sign at Ebisubashi",
-  m:[{tm:"9:30",ic:"🦒",n:"Tennoji Zoo",s:"Preschoolers are free",q:"Tennoji Zoo",d:"Do the savanna zone and the elephants first, while the animals are active. Closed Mondays and 29 Dec–1 Jan."},
+ {d:27,w:"Sun",rev:2,t:"Diggers, Thrifting and Harukas Sunset",e:"🚜",g:["#f59e0b","#db2777"],k:"in",q:"AEON Mall Sakaikitahanada",hrs:"10:00am to about 5:30pm",nt:"Adam's last day. He flies home today.",mt:"the excavator cafe entrance. Later, the Harukas 300 ticket counter",
+  m:[{tm:"10:00",ic:"🛍",n:"AEON Mall Sakaikitahanada",s:"Jackets at Uniqlo and GU (2F), then baby formula",q:"AEON Mall Sakaikitahanada",d:"Taxi from the Airbnb. Uniqlo and GU are both on 2F. Get formula at AEON, check the tin suits a 9-month-old, and follow its own mixing instructions."},
+     {tm:"11:30",ic:"🚉",n:"Train to Namba",s:"Midosuji line from Kita-Hanada",q:"Namba Station"},
      {ic:"👋",n:"Adam Heads to the Airport",q:"Kansai International Airport",who:["Adam"],w:"flight"}],
-  a:[{tm:"12:00",ic:"🧺",n:"Tennoji Park Picnic",s:"Konbini onigiri on the lawn",q:"Tennoshiba Tennoji Park",d:"Tennoshiba has a big lawn and a playground for the toddler to run around."},
-     {pr:["Zohor","Asar"],n:"Ask at Abeno Harukas",q:"Abeno Harukas",d:"There's no confirmed prayer room here. The information desk may offer a quiet room."},
-     {tm:"2:30",ic:"🗼",n:"Shinsekai and Tsutenkaku",s:"A quick look on the way out",q:"Tsutenkaku",d:"Daytime only. Stay on the busy streets around Tsutenkaku and keep bags zipped. The streets south of Dobutsuen-mae and Shin-Imamiya stations are rougher, so skip those."}],
-  ev:[{tm:"3:45",ic:"🌇",n:"Harukas 300",s:"Daylight turning to city lights",q:"Harukas 300 observation deck",d:"About 15 to 20 minutes from Shinsekai with the stroller. Head down by 4:45, then take the Midosuji line from Tennoji to Namba."},
-      {pr:["Maghrib"],n:"Namba City, B1F",q:"Namba City",d:NC},
-      {tm:"5:30",ic:"✨",n:"Midosuji Illumination",s:"A short stretch from Namba",q:"Namba Station",d:"The trees along Midosuji are lit every evening until 31 Dec. Stroll north from Namba, then cut across to Dotonbori for dinner."},
-      {tm:"6:00",ic:"🥞",sg:1,n:"Chibo, Dotonbori",s:"Muslim-friendly okonomiyaki, 7F",q:"Chibo Dotonbori"},
-      {tm:"7:00",ic:"🏠",n:"Head Home",s:"Via the Glico sign",q:HOMEQ}],
-  r:"Rain: skip the zoo and go to Grand Front Osaka in Umeda. Check that its kids' play centre is open.",rq:"Grand Front Osaka"},
+  a:[{tm:"12:00",ic:"🚜",hl:1,n:"RC Excavator Cafe",s:"Remote-control diggers",q:"RC重機カフェ なんば 大阪市浪速区難波中2-1-17",d:"Cosmo Building 4F, 2-1-17 Namba-naka. Opens 11:00 at weekends. Listed prices vary, so check at the counter."},
+     {pr:["Zohor"],n:"Namba City, B1F",q:"Namba City",d:NC},
+     {tm:"1:00",ic:"🍽",sg:1,n:"MOMO's Cafe & Halal",s:"Proper sit-down lunch",q:"MOMO's Cafe Halal Restaurant Namba",d:"2-3-31 Shinsaibashisuji. Listed as halal, about ¥1,500 for lunch."},
+     {tm:"2:15",ic:"🛍",n:"RAGTAG Namba Parks",s:"Secondhand designer fashion, 4F",q:"RAGTAG Namba Parks",d:"Open 11:00 to 21:00."},
+     {pr:["Asar"],n:"Namba City, B1F",q:"Namba City",d:NC},
+     {tm:"3:30",ic:"🚉",n:"Train to Tennoji",s:"Midosuji line",q:"Tennoji Station"}],
+  ev:[{tm:"3:45",ic:"🌇",n:"Harukas 300",s:"Stay for sunset, just before 5pm",q:"Harukas 300 observation deck",d:"Stick to the indoor deck if the outdoor areas are windy or closed."},
+      {tm:"5:15",ic:"🏠",n:"Head Home",s:"Kintetsu from Osaka-Abenobashi to Yata",q:HOMEQ},
+      {pr:["Maghrib"],n:"At the Airbnb",q:HOMEQ}],
+  r:"Everything today is mostly indoors. If the wind is strong, take taxis between stops."},
  {d:28,w:"Mon",t:"Universal Studios Japan",e:"🎢",g:["#7c4dff","#ec4899"],k:"out",q:"Universal Studios Japan",hrs:"Hours vary by day",l:"https://www.usj.co.jp/web/en/us",lt:"USJ site",mt:"the Universal Globe at the entrance. Tonight, the JR Central Gate at Osaka Station City",
   vote:{q:"USJ or Kaiyukan on Monday?",opts:[["usj","🎢 USJ"],["aqua","🐠 Kaiyukan"]]},
   m:[{ic:"🍳",n:"Big Breakfast First",s:"Halal options in the park are limited"},
@@ -653,7 +655,7 @@ var DAYS = [
 ];
 /* Forecast notes: kept outside the editable plan, so in-app edits don't hide them */
 var FC = {
-  27:"Cold and windy: about 6° high, 2° low, little chance of rain. Wrap the kids in layers, hats and gloves. Consider an indoor lunch instead of the lawn picnic.",
+  27:"Cold and windy: about 6° high, 2° low, little chance of rain. Get jackets first, then wrap the kids in layers, hats and gloves.",
   28:"Rain likely from the afternoon (up to 50%), about 9° high. Bring the stroller rain cover and umbrellas. Kaiyukan is indoors; skip the Ferris wheel if it's wet or windy.",
   29:"Mostly dry, clearing during the day, about 10° high. Good for Kuromon and walking. Early morning may see a passing shower.",
   30:"Cold early start, about 3° at dawn and 10° later. Small chance of rain. Keep the kids' warm layers out of the suitcases."
@@ -754,7 +756,7 @@ function blank26(b){
 function getDay(i){
   var b = blank26(DAYS[i]), o = S.d[b.d];
   if(b.d === 26 && !(b.open26 && o && o.open26)) return b; if(b.alt && b.vote && winner(b.vote) === b.vote.opts[1][0]) b = Object.assign({}, b, b.alt);
-  if(!o) return b;
+  if(!o || (b.rev && o.rev !== b.rev)) return b;
   var x = Object.assign({}, b, o), gone = RETIRED[b.d] || [], any = RETIRED_ANY[b.d] || [];
   SLOTS.forEach(function(sl){ if(x[sl[0]]) x[sl[0]] = x[sl[0]].filter(function(st){ return !(st.who && gone.indexOf(st.n) >= 0) && any.indexOf(st.n) < 0; }); });
   return x;
@@ -808,7 +810,7 @@ function sortSlot(arr, day){
     .sort(function(a, b){ return a.k - b.k || a.i - b.i; }).map(function(o){ return o.st; });
 }
 var DR = null;
-function draftOf(x){ var o = {}; ["t","hrs","mt","r","tip","e","g","k","tEd","open26"].forEach(function(k){ if(x[k] !== undefined) o[k] = x[k]; }); SLOTS.forEach(function(s){ o[s[0]] = JSON.parse(JSON.stringify(x[s[0]] || [])); }); return o; }
+function draftOf(x){ var o = {}; ["t","hrs","mt","r","tip","e","g","k","tEd","open26","rev"].forEach(function(k){ if(x[k] !== undefined) o[k] = x[k]; }); SLOTS.forEach(function(s){ o[s[0]] = JSON.parse(JSON.stringify(x[s[0]] || [])); }); return o; }
 function saveDraft(desc){
   if(desc) logEv("e", desc + " (" + dayName(DAYS[sel].d) + ")");
   var base = baseDay(sel), nh = highlight(DR), oh = highlight(base), d = DAYS[sel].d;
